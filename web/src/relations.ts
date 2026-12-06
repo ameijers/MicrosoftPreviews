@@ -43,6 +43,8 @@ export interface RGraph {
 
 /** Most features drawn at once (the design asks for smooth at about 1,000 nodes). */
 export const MAX_FEATURES = 1000;
+/** `max` for every feature that passes the filters. */
+export const ALL_FEATURES = 0;
 /** Similar edges between drawn features, and the extra neighbours pinned around the focus. */
 const SIMILAR_MIN = 0.7;
 const SIMILAR_PER_FEATURE = 4;
@@ -109,7 +111,10 @@ export interface GraphInput {
   /** The related links drawn as content nodes beside their feature. */
   content?: { feature: string; links: ResourceLink[] };
   max?: number;
-  /** Spreads families apart and their features out: 1 is the compact layout, up to 3. */
+  /**
+   * Spreads each family's features out (by this factor) more than it moves the families apart (by its
+   * square root): the map still fits the screen, and the clusters are looser. 1 is compact, up to 3.
+   */
   spacing?: number;
 }
 
@@ -134,7 +139,7 @@ export function buildGraph({
       nearestDays(a, now) - nearestDays(b, now) ||
       a.id.localeCompare(b.id),
   );
-  const top = ranked.slice(0, max);
+  const top = max > 0 ? ranked.slice(0, max) : ranked;
   const chosen = new Set(top.map((i) => i.id));
   if (focus && byId.has(focus)) {
     chosen.add(focus);
@@ -156,6 +161,7 @@ export function buildGraph({
 
   // Families on an orbit, alternately a little above and below.
   // From every filtered feature, so pinning the focus never moves the layout.
+  const apart = Math.sqrt(spacing);
   const families = [...new Set(items.map((f) => f.productFamily))].sort(
     (a, b) => familyRank(a) - familyRank(b) || a.localeCompare(b),
   );
@@ -166,7 +172,7 @@ export function buildGraph({
       kind: 'family',
       label: f,
       family: f,
-      pos: [Math.cos(a) * ORBIT * spacing, (i % 2 ? 1 : -1) * 80 * spacing, Math.sin(a) * ORBIT * spacing],
+      pos: [Math.cos(a) * ORBIT * apart, (i % 2 ? 1 : -1) * 80 * apart, Math.sin(a) * ORBIT * apart],
     });
   });
 

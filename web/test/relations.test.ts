@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ItemSummary, RelationsGraph, ResourceLink } from '@radar/shared';
-import { buildGraph, contentId, familyId, hopsFrom } from '../src/relations';
+import { ALL_FEATURES, buildGraph, contentId, familyId, hopsFrom, MAX_FEATURES } from '../src/relations';
 
 const TODAY = '2026-12-06';
 
@@ -112,12 +112,31 @@ describe('relations graph', () => {
     expect(hopsFrom(g.adj, focus, 99).size).toBe(3);
   });
 
-  it('spreads the layout out with spacing, keeping its shape', () => {
+  it('spreads features out with spacing more than it moves families apart', () => {
     const one = buildGraph({ items, graph: meaning, today: TODAY });
-    const two = buildGraph({ items, graph: meaning, today: TODAY, spacing: 2 });
+    const four = buildGraph({ items, graph: meaning, today: TODAY, spacing: 4 });
+    const at = (g: typeof one, id: string) => g.nodes[g.index.get(id)!]!.pos;
     for (const n of one.nodes) {
-      const m = two.nodes[two.index.get(n.id)!]!;
-      n.pos.forEach((v, d) => expect(m.pos[d]).toBeCloseTo(v * 2, 6));
+      const m = at(four, n.id);
+      if (n.kind === 'family') {
+        // Families: twice as far out (the square root of 4).
+        n.pos.forEach((v, d) => expect(m[d]).toBeCloseTo(v * 2, 6));
+      } else if (n.kind === 'feature') {
+        // Features: four times as far from where their family's cluster is centred.
+        const c1 = at(one, familyId(n.family));
+        const c4 = at(four, familyId(n.family));
+        const off1 = [n.pos[0] - c1[0] * 1.12, n.pos[1] - c1[1], n.pos[2] - c1[2] * 1.12];
+        const off4 = [m[0] - c4[0] * 1.12, m[1] - c4[1], m[2] - c4[2] * 1.12];
+        off1.forEach((v, d) => expect(off4[d]).toBeCloseTo(v * 4, 6));
+      }
     }
+  });
+
+  it('draws every feature with ALL_FEATURES', () => {
+    const many = Array.from({ length: MAX_FEATURES + 20 }, (_, k) => ({ ...items[0]!, id: `x${k}` }));
+    const count = (max: number) =>
+      buildGraph({ items: many, today: TODAY, max }).nodes.filter((n) => n.kind === 'feature').length;
+    expect(count(MAX_FEATURES)).toBe(MAX_FEATURES);
+    expect(count(ALL_FEATURES)).toBe(MAX_FEATURES + 20);
   });
 });

@@ -10,7 +10,15 @@ import { fetchGraph, fetchResources } from '../api';
 import { domainOf, LIFECYCLE_LABEL, relTypeOf, type RelType } from '../facets';
 import { lifecycleOf } from '../quarter';
 import { usePersistentState } from '../persist';
-import { buildGraph, familyId, hopsFrom, MAX_FEATURES, type RGraph, type RNode } from '../relations';
+import {
+  buildGraph,
+  familyId,
+  hopsFrom,
+  ALL_FEATURES,
+  MAX_FEATURES,
+  type RGraph,
+  type RNode,
+} from '../relations';
 import { serializeState, type ViewState } from '../state';
 import { monthDate } from '../timeline';
 import { Link } from './common';
@@ -27,7 +35,8 @@ const CONTENT_KIND: Record<RelType, string> = {
   community: 'Community answer',
 };
 /** How many features the map draws (the issue asks for smooth at about 1,000; fewer reads better). */
-const DENSITY = [150, 400, MAX_FEATURES];
+const DENSITY = [150, 400, MAX_FEATURES, ALL_FEATURES];
+const SPACING_DEFAULT = 1.6;
 const isDensity = (v: unknown): v is number => typeof v === 'number' && DENSITY.includes(v);
 const isSpacing = (v: unknown): v is number => typeof v === 'number' && v >= 1 && v <= 3;
 
@@ -99,7 +108,11 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
   const [hops, setHops] = useState(2);
   // Layout, kept in this browser: how many features are drawn, and how far apart.
   const [density, setDensity] = usePersistentState<number>('radar.relations.density', 400, isDensity);
-  const [spacing, setSpacing] = usePersistentState<number>('radar.relations.spacing', 1.6, isSpacing);
+  const [spacing, setSpacing] = usePersistentState<number>(
+    'radar.relations.spacing',
+    SPACING_DEFAULT,
+    isSpacing,
+  );
   const [legendOpen, setLegendOpen] = usePersistentState<boolean>(
     'radar.relations.legend',
     false,
@@ -448,11 +461,13 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
               aria-pressed={density === d}
               onClick={() => setDensity(d)}
             >
-              {d.toLocaleString()}
+              {d === ALL_FEATURES ? 'All' : d.toLocaleString()}
             </button>
           ))}
         </div>
-        <span className="rel-hint">Features drawn: the rest stay one search away.</span>
+        <span className="rel-hint">
+          Features drawn: the rest stay one search away. All is slower on older computers.
+        </span>
         <label className="rel-spacing">
           <span>Spacing</span>
           <input

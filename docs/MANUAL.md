@@ -183,9 +183,11 @@ alike, and the selected feature's related content sits beside it.
 **Making it calmer or busier** (in the left panel, under **Layout**)
 
 - **Neighbourhood of focus:** 1 hop, 2 hops or everything; what's further away fades back.
-- **Features drawn:** 150, 400 (the default) or 1,000. Fewer reads more easily and runs faster on slow
-  computers. Features left out are still reachable with Go to and Fly to.
-- **Spacing:** spreads families and their features further apart (1× to 3×).
+- **Features drawn:** 150, 400 (the default), 1,000 or **All**. Fewer reads more easily and runs faster on
+  slow computers; All draws every feature that passes your filters, which is busy unless you filter first.
+  Features left out are still reachable with Go to and Fly to.
+- **Spacing:** loosens each family's cluster, so its features sit further apart (1× to 3×). Families move
+  apart a little too, and the whole map still fits the screen.
 - **Auto-rotate the map:** the slow turn. Untick it to keep the map still. It pauses anyway while the
   pointer is over the map.
 
@@ -265,7 +267,7 @@ the next refresh.
 12 months, and a new feature's links take up to a day. When little is found, the panel shows links
 found for the most similar earlier features instead.
 
-**Relations 3D is slow or busy.** Set **Features drawn** to 150, lower the **Spacing**, or untick
+**Relations 3D is slow or busy.** Set **Features drawn** to 150, raise the **Spacing**, or untick
 **Auto-rotate**. The view needs WebGL; if your browser has it turned off, the map says so.
 
 **The data looks old.** Reload the page. If "Sources synced" in the top bar says more than 6 hours ago,

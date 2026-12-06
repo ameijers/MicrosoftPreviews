@@ -234,6 +234,11 @@ test('relations 3D: fly to, travel, path, neighbourhood and camera controls', as
   await expect(page.getByRole('slider', { name: /Spacing/ })).toHaveValue('2.5');
   await page.getByRole('button', { name: 'Auto-orbit' }).click();
   await expect(rotate).toBeChecked();
+  // All: every feature that passes the filters, so no "n of m" note.
+  const all = page.getByRole('group', { name: 'Features drawn' }).getByRole('button', { name: 'All' });
+  await all.click();
+  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  await expect(legend).not.toContainText(' of ');
 
   // Fly to a family with its jump button.
   const rail = page.getByRole('complementary', { name: 'Filters' });
