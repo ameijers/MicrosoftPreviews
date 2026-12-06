@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atlas — Relations 3D</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1218}
+a{color:#5EE0C1}a:hover{color:#9FF0DC}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #5EE0C1;outline-offset:2px}
+.eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8891A5}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 8px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-size:13.5px;color:#D5DAE3;text-align:left}
+.row:hover{background:#1A1F2B}
+.num{font-variant-numeric:tabular-nums;font-size:12px;color:#8891A5}
+.cb{width:16px;height:16px;border-radius:4px;border:1.5px solid #4A5266;display:flex;align-items:center;justify-content:center;flex:none;color:#0F1218}
+.cb-in{background:#5EE0C1;border-color:#5EE0C1}
+.cb-ex{background:#FF8A65;border-color:#FF8A65}
+.lbl-ex{text-decoration:line-through;color:#8891A5}
+.g{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.g-priv{border:1.5px dashed #C4B5FD}
+.g-pub{border:1.5px solid #F5A524;background:linear-gradient(90deg,#F5A524 50%,transparent 50%)}
+.g-ga{background:#5AA9FF}
+.g-ret{border:1.5px solid #8891A5;background:linear-gradient(135deg,transparent 43%,#8891A5 43%,#8891A5 57%,transparent 57%)}
+.g-fam{border:2px solid #C8CEDA}
+.g-content{border-radius:2px;width:10px;height:10px;background:#C8CEDA}
+.navlink{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:7px;color:#A3ACBE;text-decoration:none;font-size:13.5px;font-weight:500}
+.navlink:hover{color:#E7EAF0;background:#1A1F2B}
+.navlink[aria-current="page"]{background:#262C3A;color:#FFFFFF}
+.seg{flex:1;min-height:32px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#A3ACBE;cursor:pointer;font-size:13px}
+.seg[aria-pressed="true"]{background:#262C3A;color:#FFFFFF}
+.btn{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #2A3040;background:#161A22;color:#E7EAF0;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:#5EE0C1;color:#FFFFFF}
+.fchip{min-height:32px;padding:0 11px;border:1px solid #2A3040;border-radius:999px;background:#161A22;color:#D5DAE3;font-size:12.5px;cursor:pointer}
+.fchip:hover{border-color:#5EE0C1}
+.node{position:absolute;padding:0;cursor:pointer;transform:translate(-50%,-50%)}
+.node:focus-visible{outline-offset:4px}
+.ctl{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid #2A3040;border-radius:9px;background:rgba(22,26,34,0.92);color:#E7EAF0;cursor:pointer}
+.ctl:hover{border-color:#5EE0C1}
+.ctl[aria-pressed="true"]{background:#15302B;border-color:#2F6F62;color:#5EE0C1}
+.crumb{border:0;background:none;color:#A3ACBE;font-size:12.5px;cursor:pointer;padding:4px 2px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb:hover{color:#FFFFFF;text-decoration:underline}
+.conn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;border:1px solid #232938;border-radius:9px;background:#161A22;cursor:pointer;text-align:left}
+.conn:hover{border-color:#5EE0C1}
+input::placeholder{color:#8891A5}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0F1218; color: #E7EAF0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 20px; border-bottom: 1px solid #232938; background: #12161E">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="none" stroke="#5EE0C1" stroke-width="1.6"></circle><ellipse cx="15" cy="15" rx="13" ry="4.8" fill="none" stroke="#5AA9FF" stroke-width="1.6" transform="rotate(-28 15 15)"></ellipse><circle cx="15" cy="15" r="3.2" fill="#E7EAF0"></circle></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.15">
+      <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Atlas</span>
+      <span style="font-size: 11.5px; color: #A3ACBE">Microsoft product radar</span>
+    </div>
+  </div>
+  <nav aria-label="Views" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #0F1218; border: 1px solid #232938; border-radius: 10px">
+    <a class="navlink" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M5.8 2.5v11M10.2 2.5v11" stroke="currentColor" stroke-width="1.4"></path></svg>Quarter</a>
+    <a class="navlink" href="Compare.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="5.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect><rect x="9" y="2.5" width="5.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect></svg>Compare</a>
+    <a class="navlink" href="Timeline.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M5 8h9M3 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Timeline</a>
+    <a class="navlink" href="Relations.dc.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="12" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="7" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M5.9 5 10 5.6M5 6.3l1.3 3.9M10.7 7.6 8.4 10.6" stroke="currentColor" stroke-width="1.4"></path></svg>Relations 3D</a>
+    <a class="navlink" href="Watchlist.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a4 4 0 0 0-4 4v2.6L2.8 11h10.4L12 8.8V6.2a4 4 0 0 0-4-4ZM6.5 13a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>Watchlist<span style="min-width: 18px; padding: 1px 5px; border-radius: 999px; background: #FF8A65; color: #0F1218; font-size: 11px; font-weight: 700; text-align: center">3</span></a>
+  </nav>
+  <div style="flex: 1 1 280px"></div>
+  <div style="display: flex; align-items: center; gap: 12px; margin-left: auto">
+    <span style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #A3ACBE"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5EE0C1"></span>Sources synced [LAST SYNC]</span>
+    <button class="btn" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 1.5h6a1 1 0 0 1 1 1v10l-4-2.6-4 2.6v-10a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>Save view</button>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <aside aria-label="Navigate and filter" style="flex: 1 1 272px; min-width: 0; padding: 20px 14px 28px; border-right: 1px solid #232938; display: flex; flex-direction: column; gap: 22px">
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="eyebrow" style="padding: 0 8px">Fly to</h2>
+      <label style="display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border: 1px solid #2A3040; border-radius: 10px; background: #0F1218; color: #A3ACBE">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="m10.6 10.6 3.4 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Find a product, family or source</span>
+        <input type="search" placeholder="Product, family or source…" onInput="{{onSearch}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #E7EAF0; font: inherit; font-size: 14px">
+      </label>
+      <sc-if value="{{hasResults}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column">
+          <sc-for list="{{results}}" as="r" hint-placeholder-count="4">
+            <button class="row" type="button" onClick="{{r.go}}">
+              <span class="g g-{{r.glyph}}"></span>
+              <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.label}}</span>
+              <span class="num">{{r.kind}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{noQuery}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 0 4px">
+          <sc-for list="{{famJumps}}" as="fj" hint-placeholder-count="8">
+            <button class="fchip" type="button" onClick="{{fj.go}}">{{fj.label}}</button>
+          </sc-for>
+        </div>
+      </sc-if>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <h2 class="eyebrow" style="padding: 0 8px">Neighbourhood of focus</h2>
+      <div role="group" aria-label="Neighbourhood depth" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #232938; border-radius: 8px; background: #12161E">
+        <sc-for list="{{hopOpts}}" as="h" hint-placeholder-count="3">
+          <button class="seg" type="button" onClick="{{h.pick}}" aria-pressed="{{h.pressed}}">{{h.label}}</button>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; color: #8891A5; padding: 0 8px">Everything further away fades back.</span>
+    </section>
+
+    <sc-for list="{{groups}}" as="grp" hint-placeholder-count="3">
+      <section style="display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; align-items: center; justify-content: space-between; min-height: 24px; padding: 0 8px 4px">
+          <h2 class="eyebrow">{{grp.label}}</h2>
+          <sc-if value="{{grp.active}}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{grp.reset}}" style="border: 0; background: none; color: #5EE0C1; font-size: 12px; cursor: pointer; padding: 4px">Reset</button>
+          </sc-if>
+        </div>
+        <sc-for list="{{grp.items}}" as="it" hint-placeholder-count="4">
+          <button class="row" type="button" onClick="{{it.toggle}}" aria-label="{{it.aria}}">
+            <span class="cb {{it.cbc}}">
+              <sc-if value="{{it.inc}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.2 4.1 7.3 8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+              <sc-if value="{{it.exc}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5h5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></sc-if>
+            </span>
+            <sc-if value="{{it.glyph}}" hint-placeholder-val="{{ false }}"><span class="g g-{{it.id}}"></span></sc-if>
+            <span class="{{it.lc}}" style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.label}}</span>
+            <span class="num">{{it.count}}</span>
+          </button>
+        </sc-for>
+      </section>
+    </sc-for>
+  </aside>
+
+  <main aria-label="3D relation map" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" onPointerEnter="{{enter}}" onPointerLeave="{{leave}}" onWheel="{{wheel}}" style="flex: 999 1 560px; min-width: 0; min-height: 820px; position: relative; overflow: hidden; cursor: grab; touch-action: none; user-select: none; background-color: #0B0E13; background-image: radial-gradient(rgba(163, 172, 190, 0.11) 1px, transparent 1.2px), radial-gradient(ellipse at 50% 48%, rgba(90, 169, 255, 0.08), rgba(11, 14, 19, 0) 62%); background-size: 24px 24px, 100% 100%">
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+      <sc-for list="{{edges}}" as="e" hint-placeholder-count="0">
+        <span style="position: absolute; left: calc(50% + {{e.x}}px); top: calc(50% + {{e.y}}px); width: {{e.len}}px; height: 0; border-top: {{e.w}}px {{e.ls}} {{e.c}}; opacity: {{e.op}}; transform: rotate({{e.ang}}deg); transform-origin: 0 0"></span>
+      </sc-for>
+    </div>
+    <div style="position: absolute; inset: 0">
+      <sc-for list="{{nodes}}" as="n" hint-placeholder-count="0">
+        <button class="node" type="button" onClick="{{n.go}}" onPointerEnter="{{n.enter}}" onPointerLeave="{{n.leave}}" aria-label="{{n.aria}}" style="left: calc(50% + {{n.sx}}px); top: calc(50% + {{n.sy}}px); width: {{n.sz}}px; height: {{n.sz}}px; opacity: {{n.op}}; z-index: {{n.z}}; background: {{n.bg}}; border: {{n.bd}}; border-radius: {{n.rad}}; box-shadow: {{n.sh}}">
+          <sc-if value="{{n.showLbl}}" hint-placeholder-val="{{ false }}">
+            <span aria-hidden="true" style="position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: {{n.fs}}px; font-weight: {{n.fw}}; letter-spacing: {{n.ls}}; color: {{n.lc}}; padding: 2px 7px; border-radius: 5px; background: rgba(11, 14, 19, 0.78); pointer-events: none">{{n.label}}</span>
+          </sc-if>
+        </button>
+      </sc-for>
+    </div>
+
+    <nav aria-label="Path travelled" style="position: absolute; top: 16px; left: 16px; z-index: 9000; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: calc(100% - 380px); min-height: 40px; padding: 4px 12px; border: 1px solid #232938; border-radius: 10px; background: rgba(18, 22, 30, 0.9)">
+      <span class="eyebrow" style="margin-right: 6px">Path</span>
+      <button class="crumb" type="button" onClick="{{reset}}">Overview</button>
+      <sc-for list="{{trail}}" as="t" hint-placeholder-count="2">
+        <span aria-hidden="true" style="color: #4A5266">›</span>
+        <sc-if value="{{t.last}}" hint-placeholder-val="{{ false }}"><span aria-current="location" style="font-size: 12.5px; font-weight: 600; color: #FFFFFF; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.label}}</span></sc-if>
+        <sc-if value="{{t.notLast}}" hint-placeholder-val="{{ true }}"><button class="crumb" type="button" onClick="{{t.go}}">{{t.label}}</button></sc-if>
+      </sc-for>
+    </nav>
+    <div style="position: absolute; top: 16px; right: 16px; z-index: 9000; display: flex; align-items: center; gap: 14px; min-height: 40px; padding: 0 14px; border: 1px solid #232938; border-radius: 10px; background: rgba(18, 22, 30, 0.9); font-size: 12.5px; color: #A3ACBE">
+      <span><strong style="color: #E7EAF0; font-weight: 600">Drag</strong> to orbit</span>
+      <span><strong style="color: #E7EAF0; font-weight: 600">Scroll</strong> to zoom</span>
+      <span><strong style="color: #E7EAF0; font-weight: 600">Click</strong> a node to travel</span>
+    </div>
+
+    <div role="group" aria-label="Camera controls" style="position: absolute; left: 16px; bottom: 16px; z-index: 9000; display: flex; align-items: flex-end; gap: 10px">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+        <span></span>
+        <button class="ctl" type="button" onClick="{{tiltUp}}" aria-label="Tilt up"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 8.8 7 4.3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <span></span>
+        <button class="ctl" type="button" onClick="{{orbitL}}" aria-label="Orbit left"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.8 2.5 4.3 7l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button class="ctl" type="button" onClick="{{reset}}" aria-label="Back to overview"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h8V6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <button class="ctl" type="button" onClick="{{orbitR}}" aria-label="Orbit right"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.2 2.5 9.7 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <span></span>
+        <button class="ctl" type="button" onClick="{{tiltDown}}" aria-label="Tilt down"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 5.2 7 9.7l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <span></span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <button class="ctl" type="button" onClick="{{zoomIn}}" aria-label="Zoom in"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+        <button class="ctl" type="button" onClick="{{zoomOut}}" aria-label="Zoom out"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+        <button class="ctl" type="button" onClick="{{toggleAuto}}" aria-pressed="{{autoPressed}}" aria-label="Auto-orbit"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v2.8h-2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+      </div>
+    </div>
+
+    <div style="position: absolute; right: 16px; bottom: 16px; z-index: 9000; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid #232938; border-radius: 10px; background: rgba(18, 22, 30, 0.9); font-size: 12px; color: #A3ACBE">
+      <span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #C8CEDA"></span>Product family</span>
+      <span style="display: flex; align-items: center; gap: 8px"><span style="width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFFFFF, #5AA9FF 45%, #1D4F8F)"></span>Product, coloured by status</span>
+      <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #C8CEDA"></span>Microsoft source</span>
+      <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 2px; border: 1.5px solid #C8CEDA"></span>Community source</span>
+      <span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; border-top: 1.5px dashed #FF8A65"></span>Replaces</span>
+      <span style="font-size: 11.5px; color: #8891A5">{{shown}}</span>
+    </div>
+  </main>
+
+  <aside aria-label="Focus" style="flex: 1 1 320px; min-width: 0; border-left: 1px solid #232938; background: #12161E; padding: 22px 20px 28px; display: flex; flex-direction: column; gap: 18px">
+    <sc-if value="{{hasFocus}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span class="eyebrow">{{fKind}}</span>
+          <h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2">{{fName}}</h2>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #D5DAE3"><span class="g g-{{fGlyph}}"></span>{{fSub}}</span>
+        </div>
+        <sc-if value="{{fIsProd}}" hint-placeholder-val="{{ true }}">
+          <ol aria-label="Lifecycle" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+            <sc-for list="{{fStages}}" as="sg" hint-placeholder-count="3">
+              <li style="display: flex; align-items: center; gap: 10px; font-size: 12.5px"><span class="g g-{{sg.id}}"></span><span style="flex: 1">{{sg.label}}</span><span style="color: #A3ACBE">{{sg.date}}</span></li>
+            </sc-for>
+          </ol>
+        </sc-if>
+        <sc-if value="{{fIsContent}}" hint-placeholder-val="{{ false }}">
+          <a class="btn" href="{{fHref}}" target="_blank" rel="noopener" style="align-self: flex-start">Open on {{fSrc}}<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5h5v5M9.5 2.5 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+        </sc-if>
+        <sc-for list="{{connGroups}}" as="cg" hint-placeholder-count="2">
+          <section style="display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline">
+              <h3 class="eyebrow">{{cg.label}}</h3>
+              <span class="num">{{cg.count}}</span>
+            </div>
+            <sc-for list="{{cg.items}}" as="ci" hint-placeholder-count="3">
+              <button class="conn" type="button" onClick="{{ci.go}}">
+                <span class="g g-{{ci.glyph}}"></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+                  <span style="font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ci.label}}</span>
+                  <span style="font-size: 11.5px; color: #A3ACBE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ci.sub}}</span>
+                </span>
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex: none; color: #8891A5"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </button>
+            </sc-for>
+          </section>
+        </sc-for>
+        <a class="btn" href="Main.dc.html" style="align-self: flex-start">Open in quarter view</a>
+      </div>
+    </sc-if>
+    <sc-if value="{{noFocus}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span class="eyebrow">Overview</span>
+        <h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600">The whole map</h2>
+        <p style="margin: 0; font-size: 13.5px; line-height: 1.55; color: #A3ACBE">Families orbit the centre, their products cluster around them, and docs, samples and articles sit closest to the product they describe. Pick any node to travel there.</p>
+      </div>
+    </sc-if>
+  </aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+const TODAY = '2026-12-06';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function ut(s){ const a = s.split('-'); return Date.UTC(+a[0], +a[1]-1, +a[2]); }
+function fmt(s){ const a = s.split('-'); return MON[+a[1]-1] + ' ' + (+a[2]) + ', ' + a[0]; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const FAM = [
+  {id:'az', label:'Azure'}, {id:'m365', label:'Microsoft 365'}, {id:'pp', label:'Power Platform'},
+  {id:'d365', label:'Dynamics 365'}, {id:'sec', label:'Security'}, {id:'fab', label:'Fabric'},
+  {id:'win', label:'Windows'}, {id:'gh', label:'GitHub'}
+];
+const ST = [
+  {id:'priv', label:'Private preview'}, {id:'pub', label:'Public preview'},
+  {id:'ga', label:'Generally available'}, {id:'ret', label:'Retiring'}
+];
+const SRC = [
+  {id:'doc', label:'Microsoft Learn docs'}, {id:'blog', label:'Blogs & announcements'},
+  {id:'code', label:'Code samples'}, {id:'video', label:'Videos'}, {id:'community', label:'Community & third-party'}
+];
+const STLABEL = {priv:'Private preview', pub:'Public preview', ga:'Generally available', ret:'Retirement'};
+const TYPELABEL = {doc:'Documentation', blog:'Blog post', code:'Code sample', video:'Video', community:'Community article'};
+const COL = {priv:'#C4B5FD', pub:'#F5A524', ga:'#5AA9FF', ret:'#8891A5'};
+const DARK = {priv:'#4E3F8F', pub:'#7A4F0C', ga:'#1D4F8F', ret:'#3A4256'};
+const P = [
+  {id:'foundry', name:'Azure AI Foundry Agent Service', fam:'az', priv:'2024-11-19', pub:'2025-05-19', ga:'2026-10-14'},
+  {id:'sre', name:'Azure SRE Agent', fam:'az', priv:'2025-05-19', pub:'2025-11-18', ga:'2027-02-10'},
+  {id:'acagpu', name:'Container Apps serverless GPUs', fam:'az', pub:'2025-03-12', ga:'2026-11-18'},
+  {id:'aksauto', name:'AKS Automatic', fam:'az', pub:'2024-05-21', ga:'2025-09-16'},
+  {id:'redis', name:'Azure Managed Redis', fam:'az', pub:'2024-11-19', ga:'2025-05-19'},
+  {id:'redisold', name:'Azure Cache for Redis', fam:'az', ga:'2016-03-01', ret:'2028-09-30'},
+  {id:'notebooks', name:'Copilot Notebooks', fam:'m365', priv:'2025-01-15', pub:'2025-05-19', ga:'2026-12-09'},
+  {id:'pages', name:'Copilot Pages', fam:'m365', pub:'2024-09-16', ga:'2025-01-15'},
+  {id:'agentssdk', name:'Microsoft 365 Agents SDK', fam:'m365', pub:'2024-11-19', ga:'2025-05-19'},
+  {id:'tuning', name:'Copilot Tuning', fam:'m365', priv:'2025-06-02', pub:'2026-10-21'},
+  {id:'teamsclassic', name:'Teams classic', fam:'m365', ga:'2017-03-14', ret:'2025-07-01'},
+  {id:'cua', name:'Copilot Studio computer use', fam:'pp', priv:'2025-04-14', pub:'2025-09-17', ga:'2026-12-02'},
+  {id:'ppagents', name:'Power Pages agents', fam:'pp', priv:'2026-06-10', pub:'2026-11-12'},
+  {id:'plandesigner', name:'Power Apps plan designer', fam:'pp', pub:'2025-05-19', ga:'2026-02-18'},
+  {id:'erpagents', name:'Dynamics 365 ERP agents', fam:'d365', priv:'2025-10-08', pub:'2026-04-15', ga:'2026-11-04'},
+  {id:'ccagents', name:'Contact Center agents', fam:'d365', priv:'2026-09-09', pub:'2027-01-20'},
+  {id:'sentinellake', name:'Sentinel data lake', fam:'sec', pub:'2025-07-22', ga:'2026-10-06'},
+  {id:'seccopilot', name:'Security Copilot agents', fam:'sec', pub:'2025-04-24', ga:'2026-07-15'},
+  {id:'dspm', name:'Purview DSPM for AI', fam:'sec', pub:'2024-11-19', ga:'2025-08-12'},
+  {id:'fabsql', name:'SQL database in Fabric', fam:'fab', pub:'2024-11-19', ga:'2025-11-18'},
+  {id:'fabiq', name:'Fabric IQ', fam:'fab', priv:'2026-03-18', pub:'2026-11-18', ga:'2027-03-24'},
+  {id:'oramirror', name:'Mirroring for Oracle', fam:'fab', priv:'2026-01-21', pub:'2026-08-26'},
+  {id:'w365link', name:'Windows 365 Link', fam:'win', pub:'2024-11-19', ga:'2025-04-01'},
+  {id:'hotpatch', name:'Hotpatch for Windows 11', fam:'win', pub:'2025-01-28', ga:'2025-04-02'},
+  {id:'winml', name:'Windows ML', fam:'win', pub:'2025-05-19', ga:'2025-09-23'},
+  {id:'agentws', name:'Agent workspace in Windows', fam:'win', priv:'2025-11-18', pub:'2026-10-28'},
+  {id:'ghagent', name:'Copilot coding agent', fam:'gh', pub:'2025-05-19', ga:'2025-09-25'},
+  {id:'spark', name:'GitHub Spark', fam:'gh', priv:'2025-07-23', pub:'2025-10-28', ga:'2027-01-27'},
+  {id:'ghmcp', name:'GitHub MCP Registry', fam:'gh', pub:'2025-09-16', ga:'2026-12-16'}
+];
+const PM = {}; P.forEach(p => { PM[p.id] = p; });
+const LINKS = [
+  ['foundry','sre','integrates'],['foundry','cua','integrates'],['foundry','agentssdk','integrates'],['foundry','fabiq','integrates'],
+  ['foundry','acagpu','integrates'],['foundry','ghagent','integrates'],['foundry','winml','integrates'],['notebooks','pages','integrates'],
+  ['notebooks','tuning','integrates'],['agentssdk','cua','integrates'],['sentinellake','seccopilot','integrates'],['seccopilot','dspm','integrates'],
+  ['fabsql','oramirror','integrates'],['fabiq','fabsql','integrates'],['aksauto','acagpu','integrates'],['ghagent','spark','integrates'],
+  ['ghagent','ghmcp','integrates'],['erpagents','cua','integrates'],['ppagents','cua','integrates'],['ccagents','cua','integrates'],
+  ['redis','redisold','replaces'],['agentws','winml','integrates'],['w365link','hotpatch','integrates'],['dspm','tuning','integrates']
+];
+const REL = {
+  foundry: [
+    {type:'doc', t:'What is Foundry Agent Service?', src:'learn.microsoft.com', ms:true},
+    {type:'blog', t:'Agent Service release announcement', src:'techcommunity.microsoft.com', ms:true},
+    {type:'code', t:'Agent samples for Python and .NET', src:'github.com', ms:true},
+    {type:'video', t:'Build a multi-agent app end to end', src:'youtube.com', ms:true},
+    {type:'community', t:'Lessons from running agents in production', src:'dev.to', ms:false},
+    {type:'community', t:'Agent runtimes on Azure, compared', src:'medium.com', ms:false}
+  ]
+};
+const FAMBLOG = {az:'azure.microsoft.com', m365:'techcommunity.microsoft.com', pp:'microsoft.com', d365:'microsoft.com', sec:'techcommunity.microsoft.com', fab:'blog.fabric.microsoft.com', win:'blogs.windows.com', gh:'github.blog'};
+function related(p){
+  if (REL[p.id]) return REL[p.id];
+  return [
+    {type:'doc', t:p.name + ' overview', src:'learn.microsoft.com', ms:true},
+    {type:'code', t:p.name + ' samples', src:'github.com', ms:true},
+    {type:'blog', t:"What's new in " + p.name, src:FAMBLOG[p.fam], ms:true},
+    {type:'community', t:'Hands-on with ' + p.name, src:'dev.to', ms:false},
+    {type:'video', t:p.name + ' walkthrough', src:'youtube.com', ms:false},
+    {type:'doc', t:'Get started with ' + p.name, src:'learn.microsoft.com', ms:true}
+  ];
+}
+function curOf(p){ let c = null; ['priv','pub','ga','ret'].forEach(k => { if (p[k] && ut(p[k]) <= ut(TODAY)) c = k; }); return c || 'priv'; }
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function buildGraph(){
+  const r = rng(11); const nodes = []; const edges = []; const byId = {};
+  const add = n => { nodes.push(n); byId[n.id] = n; };
+  const dir = () => { const u = r() * 2 - 1, th = r() * Math.PI * 2, s = Math.sqrt(1 - u * u); return [s * Math.cos(th), u * 0.75, s * Math.sin(th)]; };
+  FAM.forEach((f, i) => { const a = i / FAM.length * Math.PI * 2; add({id:'f:' + f.id, kind:'fam', label:f.label, fam:f.id, x:Math.cos(a) * 420, y:(i % 2 ? 1 : -1) * 80, z:Math.sin(a) * 420}); });
+  P.forEach((p, i) => {
+    const h = byId['f:' + p.fam]; const d = dir(); const rad = 120 + r() * 70;
+    const n = {id:'p:' + p.id, kind:'prod', label:p.name, fam:p.fam, pid:p.id, st:curOf(p), x:h.x * 1.12 + d[0] * rad, y:h.y + d[1] * rad, z:h.z * 1.12 + d[2] * rad};
+    add(n); edges.push({a:h.id, b:n.id, k:'belongs'});
+    const rel = related(p);
+    const picks = (p.id === 'foundry' || p.id === 'notebooks') ? rel.slice(0, 6) : [rel[0], rel[1 + (i % 4)]];
+    picks.forEach((c, j) => {
+      const d2 = dir(); const rr = 50 + r() * 30;
+      add({id:'c:' + p.id + ':' + j, kind:'content', type:c.type, ms:c.ms, label:c.t, src:c.src, pid:p.id, fam:p.fam, x:n.x + d2[0] * rr, y:n.y + d2[1] * rr, z:n.z + d2[2] * rr});
+      edges.push({a:n.id, b:'c:' + p.id + ':' + j, k:'documents'});
+    });
+  });
+  LINKS.forEach(l => edges.push({a:'p:' + l[0], b:'p:' + l[1], k:l[2]}));
+  return {nodes, edges, byId};
+}
+const G = buildGraph();
+const LAB = {}; ST.concat(FAM, SRC).forEach(d => { LAB[d.id] = d.label; });
+const FAMLAB = {}; FAM.forEach(d => { FAMLAB[d.id] = d.label; });
+const EDGESTYLE = {belongs:{c:'#4A5266', ls:'solid', o:0.55}, integrates:{c:'#8891A5', ls:'solid', o:0.7}, documents:{c:'#4A5266', ls:'dotted', o:0.6}, replaces:{c:'#FF8A65', ls:'dashed', o:0.85}};
+const FOCAL = 720;
+
+class Component extends DCLogic {
+  constructor(...args){
+    super(...args);
+    const f = G.byId['p:foundry'];
+    this.cam = {yaw:0.7, pitch:-0.38, dist:1500, tx:0, ty:0, tz:0};
+    this.goal = {yaw:0.7, pitch:-0.38, dist:640, tx:f.x, ty:f.y, tz:f.z};
+    this.drag = null; this.lastMoved = 0; this.over = false;
+    this.state = {focus:'p:foundry', trail:['f:az', 'p:foundry'], hops:2, auto:true, q:'', hover:null, tick:0, f:{st:{},fam:{},src:{}}};
+  }
+  componentDidMount(){
+    const loop = () => { this.step(); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount(){ cancelAnimationFrame(this.raf); }
+  step(){
+    const c = this.cam, g = this.goal; let moving = false;
+    if (this.state.auto && !this.drag && !this.over) g.yaw += 0.0018;
+    [['yaw', 0.0004], ['pitch', 0.0004], ['dist', 0.3], ['tx', 0.2], ['ty', 0.2], ['tz', 0.2]].forEach(([k, eps]) => {
+      const d = g[k] - c[k];
+      if (Math.abs(d) > eps) { c[k] += d * 0.1; moving = true; } else c[k] = g[k];
+    });
+    if (moving) this.setState({tick:(this.state.tick + 1) % 1e6});
+  }
+  ok(g, v){ if (g[v] === -1) return false; for (const k in g){ if (g[k] === 1) return g[v] === 1; } return true; }
+  stOk(p, g){ if (g.ret === -1 && p.ret) return false; const c = curOf(p); if (g[c] === -1) return false;
+    const inc = Object.keys(g).filter(k => g[k] === 1); if (!inc.length) return true; return inc.indexOf(c) >= 0 || (g.ret === 1 && !!p.ret); }
+  setF(grp, id, val){ const f = JSON.parse(JSON.stringify(this.state.f)); if (val === 0) delete f[grp][id]; else f[grp][id] = val; this.setState({f}); }
+  cycle(grp, id){ const c = this.state.f[grp][id] || 0; this.setF(grp, id, c === 0 ? 1 : c === 1 ? -1 : 0); }
+  travel(id){
+    if (this.lastMoved > 4) { this.lastMoved = 0; return; }
+    const n = G.byId[id]; if (!n) return;
+    let trail = this.state.trail.slice(); const ix = trail.indexOf(id);
+    if (ix >= 0) trail = trail.slice(0, ix + 1); else trail.push(id);
+    if (trail.length > 6) trail = trail.slice(trail.length - 6);
+    this.goal.tx = n.x; this.goal.ty = n.y; this.goal.tz = n.z;
+    this.goal.dist = n.kind === 'fam' ? 860 : n.kind === 'prod' ? 600 : 420;
+    this.setState({focus:id, trail});
+  }
+  renderVals(){
+    const s = this.state; const c = this.cam;
+    const visible = n => {
+      if (!this.ok(s.f.fam, n.fam)) return false;
+      if (n.kind === 'fam') return true;
+      if (!this.stOk(PM[n.pid], s.f.st)) return false;
+      if (n.kind === 'content' && !this.ok(s.f.src, n.type)) return false;
+      return true;
+    };
+    const vis = G.nodes.filter(visible); const vset = {}; vis.forEach(n => { vset[n.id] = 1; });
+    const vedges = G.edges.filter(e => vset[e.a] && vset[e.b]);
+    const adj = {}; vis.forEach(n => { adj[n.id] = []; });
+    vedges.forEach(e => { adj[e.a].push({id:e.b, k:e.k}); adj[e.b].push({id:e.a, k:e.k}); });
+    const focus = s.focus && vset[s.focus] ? s.focus : null;
+    const hop = {};
+    if (focus) { hop[focus] = 0; let frontier = [focus];
+      for (let d = 1; d <= s.hops && frontier.length; d++) { const nx = []; frontier.forEach(id => adj[id].forEach(o => { if (hop[o.id] === undefined) { hop[o.id] = d; nx.push(o.id); } })); frontier = nx; } }
+
+    const cy = Math.cos(c.yaw), sy = Math.sin(c.yaw), cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
+    const proj = {};
+    vis.forEach(n => {
+      const x = n.x - c.tx, y = n.y - c.ty, z = n.z - c.tz;
+      const x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+      const depth = c.dist + z2;
+      if (depth < 60) return;
+      const f = FOCAL / depth;
+      const inN = !focus || hop[n.id] !== undefined;
+      const fog = clamp(1.15 - z2 / 1100, 0.28, 1);
+      proj[n.id] = {sx:x1 * f, sy:y2 * f, f, depth, op:fog * (inN ? 1 : 0.13), inN};
+    });
+
+    const nodes = [];
+    vis.forEach(n => {
+      const q = proj[n.id]; if (!q) return;
+      const isF = n.id === focus, isH = n.id === s.hover, near = focus && hop[n.id] === 1;
+      const base = n.kind === 'fam' ? 54 : n.kind === 'prod' ? 26 : 13;
+      const sz = Math.max(4, base * q.f);
+      let bg, bd = '0', rad = '50%';
+      if (n.kind === 'fam') { bg = 'rgba(231,234,240,0.06)'; bd = '2px solid rgba(231,234,240,0.8)'; }
+      else if (n.kind === 'prod') { bg = 'radial-gradient(circle at 35% 30%, rgba(255,255,255,0.9), ' + COL[n.st] + ' 42%, ' + DARK[n.st] + ' 100%)'; }
+      else { rad = '3px'; if (n.ms) bg = '#C8CEDA'; else { bg = 'rgba(11,14,19,0.7)'; bd = '1.5px solid #C8CEDA'; } }
+      const sh = isF ? '0 0 0 3px #0B0E13, 0 0 0 5px #5EE0C1, 0 0 28px rgba(94,224,193,0.5)' : isH ? '0 0 0 2px #0B0E13, 0 0 0 4px #E7EAF0' : 'none';
+      const showLbl = isF || isH || (n.kind === 'fam' && q.inN) || (near && q.inN) || (!focus && n.kind === 'prod' && q.f > 0.9);
+      const lbl = n.label.length > 38 ? n.label.slice(0, 36) + '…' : n.label;
+      const kindTxt = n.kind === 'fam' ? 'family' : n.kind === 'prod' ? STLABEL[n.st] : TYPELABEL[n.type] + ' on ' + n.src;
+      nodes.push({
+        sx:q.sx.toFixed(1), sy:q.sy.toFixed(1), sz:sz.toFixed(1), op:(isF || isH ? 1 : q.op).toFixed(3), z:Math.round(6000 - q.depth) + (isF ? 2000 : isH ? 2500 : 0),
+        bg, bd, rad, sh, showLbl, label: n.kind === 'fam' ? lbl.toUpperCase() : lbl,
+        fs: isF ? 14 : n.kind === 'fam' ? 11.5 : 12, fw: isF || n.kind === 'fam' ? 700 : 500, ls: n.kind === 'fam' ? '0.08em' : '0',
+        lc: isF ? '#FFFFFF' : n.kind === 'fam' ? '#C8CEDA' : '#D5DAE3',
+        aria: n.label + ', ' + kindTxt + '. Travel here',
+        go: () => this.travel(n.id),
+        enter: () => this.setState({hover:n.id}), leave: () => { if (this.state.hover === n.id) this.setState({hover:null}); }
+      });
+    });
+
+    const edges = [];
+    vedges.forEach(e => {
+      const a = proj[e.a], b = proj[e.b]; if (!a || !b) return;
+      const dx = b.sx - a.sx, dy = b.sy - a.sy; const len = Math.sqrt(dx * dx + dy * dy); if (len < 1) return;
+      const st = EDGESTYLE[e.k]; const hot = focus && (e.a === focus || e.b === focus);
+      const inN = a.inN && b.inN;
+      edges.push({x:a.sx.toFixed(1), y:a.sy.toFixed(1), len:len.toFixed(1), ang:(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2),
+        w: hot ? 2 : e.k === 'integrates' || e.k === 'replaces' ? 1.5 : 1,
+        ls: st.ls, c: hot && e.k !== 'replaces' ? '#5EE0C1' : st.c,
+        op: (Math.min(a.op, b.op) * (hot ? 1.4 : st.o) * (inN ? 1 : 0.6)).toFixed(3)});
+    });
+
+    const term = s.q.trim().toLowerCase();
+    const glyphOf = n => n.kind === 'prod' ? n.st : n.kind === 'fam' ? 'fam' : 'content';
+    const results = term ? vis.filter(n => n.label.toLowerCase().indexOf(term) >= 0 || (n.src && n.src.indexOf(term) >= 0)).slice(0, 7).map(n => ({
+      label:n.label, kind: n.kind === 'fam' ? 'Family' : n.kind === 'prod' ? 'Product' : TYPELABEL[n.type], glyph:glyphOf(n), go: () => { this.lastMoved = 0; this.travel(n.id); }})) : [];
+
+    const facet = (grp, label, defs, glyph, countFn) => {
+      const g = s.f[grp];
+      return { label, active:Object.keys(g).length > 0,
+        reset: () => { const f = JSON.parse(JSON.stringify(s.f)); f[grp] = {}; this.setState({f}); },
+        items: defs.map(d => { const v = g[d.id] || 0; return {
+          id:d.id, label:d.label, glyph, count:countFn(d.id), inc:v === 1, exc:v === -1,
+          cbc: v === 1 ? 'cb-in' : v === -1 ? 'cb-ex' : '', lc: v === -1 ? 'lbl-ex' : '',
+          aria: d.label + (v === 1 ? ', included' : v === -1 ? ', excluded' : '') + '. Activate to ' + (v === 0 ? 'include' : v === 1 ? 'exclude' : 'clear'),
+          toggle: () => this.cycle(grp, d.id)}; }) };
+    };
+    const groups = [
+      facet('st', 'Lifecycle status', ST, true, id => P.filter(p => id === 'ret' ? !!p.ret : curOf(p) === id).length),
+      facet('fam', 'Product family', FAM, false, id => P.filter(p => p.fam === id).length),
+      facet('src', 'Related content', SRC, false, id => G.nodes.filter(n => n.kind === 'content' && n.type === id).length)
+    ];
+
+    const fn = focus ? G.byId[focus] : null;
+    let fKind = '', fName = '', fSub = '', fGlyph = 'fam', fStages = [], connGroups = [], fHref = '', fSrc = '';
+    if (fn) {
+      fName = fn.label; fGlyph = glyphOf(fn);
+      if (fn.kind === 'fam') { fKind = 'Product family'; fSub = adj[fn.id].length + ' products tracked'; }
+      else if (fn.kind === 'prod') { const p = PM[fn.pid]; fKind = 'Product · ' + FAMLAB[p.fam]; fSub = STLABEL[fn.st];
+        fStages = ['priv','pub','ga','ret'].filter(k => p[k]).map(k => ({id:k, label:STLABEL[k] + (ut(p[k]) > ut(TODAY) ? ' (planned)' : ''), date:fmt(p[k])})); }
+      else { fKind = TYPELABEL[fn.type]; fSub = (fn.ms ? 'Microsoft' : 'Community') + ' · ' + fn.src; fHref = 'https://' + fn.src; fSrc = fn.src; }
+      const buckets = {};
+      adj[fn.id].forEach(o => {
+        const m = G.byId[o.id];
+        const key = m.kind === 'fam' ? 'Part of' : m.kind === 'content' ? 'Related content' : (fn.kind === 'fam' ? 'Products' : fn.kind === 'content' ? 'About' : o.k === 'replaces' ? 'Replaces or replaced by' : 'Works with');
+        (buckets[key] = buckets[key] || []).push({label:m.label, glyph:glyphOf(m),
+          sub: m.kind === 'prod' ? STLABEL[m.st] + ' · ' + FAMLAB[m.fam] : m.kind === 'fam' ? 'Product family' : TYPELABEL[m.type] + ' · ' + m.src,
+          go: () => { this.lastMoved = 0; this.travel(m.id); }});
+      });
+      connGroups = ['Part of', 'About', 'Works with', 'Replaces or replaced by', 'Products', 'Related content'].filter(k => buckets[k]).map(k => ({label:k, count:buckets[k].length, items:buckets[k]}));
+    }
+    const shownN = focus ? Object.keys(hop).length : vis.length;
+    return {
+      onSearch: e => this.setState({q:e.target.value}),
+      results, hasResults: results.length > 0, noQuery: !term,
+      famJumps: FAM.filter(f => vset['f:' + f.id]).map(f => ({label:f.label, go: () => { this.lastMoved = 0; this.travel('f:' + f.id); }})),
+      hopOpts: [{v:1, l:'1 hop'}, {v:2, l:'2 hops'}, {v:99, l:'Everything'}].map(h => ({label:h.l, pressed: s.hops === h.v ? 'true' : 'false', pick: () => this.setState({hops:h.v})})),
+      groups, nodes, edges,
+      trail: s.trail.filter(id => G.byId[id]).map((id, i, arr) => ({label:G.byId[id].label, last:i === arr.length - 1, notLast:i !== arr.length - 1, go: () => { this.lastMoved = 0; this.travel(id); }})),
+      down: e => { this.drag = {x:e.clientX, y:e.clientY, moved:0, id:e.pointerId, el:e.currentTarget, cap:false}; },
+      move: e => { const d = this.drag; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY; d.moved += Math.abs(dx) + Math.abs(dy);
+        if (d.moved > 4) { if (!d.cap) { try { d.el.setPointerCapture(d.id); } catch (err) {} d.cap = true; }
+          this.goal.yaw += dx * 0.006; this.goal.pitch = clamp(this.goal.pitch + dy * 0.005, -1.35, 1.35);
+          this.cam.yaw = this.goal.yaw; this.cam.pitch = this.goal.pitch; this.setState({tick:(s.tick + 1) % 1e6}); } },
+      up: () => { if (this.drag) this.lastMoved = this.drag.moved; this.drag = null; },
+      enter: () => { this.over = true; }, leave: () => { this.over = false; this.drag = null; },
+      wheel: e => { this.goal.dist = clamp(this.goal.dist * Math.exp(e.deltaY * 0.0012), 200, 2600); },
+      orbitL: () => { this.goal.yaw -= 0.4; }, orbitR: () => { this.goal.yaw += 0.4; },
+      tiltUp: () => { this.goal.pitch = clamp(this.goal.pitch - 0.22, -1.35, 1.35); }, tiltDown: () => { this.goal.pitch = clamp(this.goal.pitch + 0.22, -1.35, 1.35); },
+      zoomIn: () => { this.goal.dist = clamp(this.goal.dist * 0.78, 200, 2600); }, zoomOut: () => { this.goal.dist = clamp(this.goal.dist * 1.28, 200, 2600); },
+      reset: () => { Object.assign(this.goal, {tx:0, ty:0, tz:0, dist:1500, pitch:-0.42}); this.setState({focus:null, trail:[]}); },
+      toggleAuto: () => this.setState({auto:!s.auto}), autoPressed: s.auto ? 'true' : 'false',
+      shown: 'Showing ' + shownN + ' of ' + G.nodes.length + ' nodes in focus',
+      hasFocus: !!fn, noFocus: !fn, fKind, fName, fSub, fGlyph, fStages, fIsProd: !!fn && fn.kind === 'prod', fIsContent: !!fn && fn.kind === 'content', fHref, fSrc, connGroups
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="ms.date" content="2026-11-30T00:00:00Z" />
+<meta name="updated_at" content="2026-12-01T18:35:00Z" />
+<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/whats-new/in-development.md" />
+</head><body>
+<main
+					id="main"
+					role="main"
+					class="layout-body-main "
+					data-bi-name="content"
+					lang="en-us"
+					dir="ltr"
+				>
+					
+			<div
+		id="ms--content-header"
+		class="content-header default-focus border-bottom-none"
+		data-bi-name="content-header"
+	>
+		<div class="content-header-controls margin-xxs margin-inline-sm-tablet">
+			<button
+				type="button"
+				class="contents-button button button-sm margin-right-xxs"
+				data-bi-name="contents-expand"
+				aria-haspopup="true"
+				data-contents-button
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-menu"></span></span>
+				<span class="contents-expand-title"> Table of contents </span>
+			</button>
+			<button
+				type="button"
+				class="ap-collapse-behavior ap-expanded button button-sm"
+				data-bi-name="ap-collapse"
+				aria-controls="action-panel"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-exit-mode"></span></span>
+				<span>Exit editor mode</span>
+			</button>
+		</div>
+	</div> 
+		<div
+			id="action-panel"
+			role="region"
+			aria-label="Action Panel"
+			class="action-panel"
+			tabindex="-1"
+		></div>
+	
+			<div
+				data-main-column
+				class="reading-width margin-inline-auto layout-padding padding-top-none padding-top-sm-tablet padding-bottom-sm"
+			>
+				<div>
+					
+		<div id="article-header" class="background-color-body margin-bottom-xs display-none-print">
+			<div class="display-flex align-items-center justify-content-space-between">
+				
+		<details
+			id="article-header-breadcrumbs-overflow-popover"
+			class="popover popover-left"
+			data-for="article-header-breadcrumbs"
+		>
+			<summary
+				class="button button-clear button-primary button-sm inner-focus"
+				aria-label="All breadcrumbs"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-more"></span>
+				</span>
+			</summary>
+			<div id="article-header-breadcrumbs-overflow" class="popover-content"></div>
+		</details>
+
+		<bread-crumbs
+			id="article-header-breadcrumbs"
+			role="group"
+			aria-label="Breadcrumbs"
+			data-test-id="article-header-breadcrumbs"
+			class="overflow-hidden flex-grow-1 margin-right-sm margin-right-md-tablet margin-right-lg-desktop margin-left-negative-xxs padding-left-xxs"
+		></bread-crumbs>
+	 
+		<div
+			id="article-header-page-actions"
+			class="opacity-none margin-left-auto display-flex flex-wrap-no-wrap align-items-stretch"
+		>
+			
+		<button
+			class="button button-sm border-none inner-focus display-none-tablet flex-shrink-0 "
+			data-bi-name="ask-learn-assistant-entry"
+			data-test-id="ask-learn-assistant-modal-entry-mobile"
+			data-ask-learn-modal-entry
+			
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-none display-inline-flex-tablet display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-modal-entry-tablet"
+			data-ask-learn-modal-entry
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-flyout-entry"
+			data-ask-learn-flyout-entry
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	 
+
+			<details class="popover popover-right" id="article-header-page-actions-overflow">
+				<summary
+					class="justify-content-flex-start button button-clear button-sm button-primary inner-focus"
+					aria-label="More actions"
+					aria-expanded="false"
+					title="More actions"
+				>
+					<span class="icon" aria-hidden="true">
+						<span class="docon docon-more-vertical"></span>
+					</span>
+				</summary>
+				<div class="popover-content">
+					
+		<button
+			type="button"
+			id="ms--focus-mode-button"
+			data-focus-mode
+			data-bi-name="focus-mode-entry"
+			data-page-action-item="overflow-all"
+			data-popover-close
+			class="button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus display-none display-inline-flex-tablet"
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-glasses"></span>
+			</span>
+			<span>Reading mode</span>
+		</button>
+	 
+		<button
+			data-page-action-item="overflow-mobile"
+			type="button"
+			class="display-block-layout-menu-collapsed button-block button-sm inner-focus button button-clear display-none-tablet justify-content-flex-start text-align-left"
+			data-bi-name="contents-expand"
+			data-contents-button
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true"
+				><span class="docon docon-editor-list-bullet"></span
+			></span>
+			<span class="contents-expand-title">Table of contents</span>
+		</button>
+	 
+		<a
+			id="lang-link-overflow"
+			class="button-sm inner-focus button button-clear button-block justify-content-flex-start text-align-left"
+			data-bi-name="language-toggle"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-read-in-link
+			href="#"
+			hidden
+		>
+			<span class="icon" aria-hidden="true" data-read-in-link-icon>
+				<span class="docon docon-locale-globe"></span>
+			</span>
+			<span data-read-in-link-text>Read in English</span>
+		</a>
+	
+					
+		<button
+			type="button"
+			class="collection button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus"
+			data-list-type="collection"
+			data-bi-name="collection"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="collection-status">Add</span>
+		</button>
+	 
+		<button
+			type="button"
+			class="collection button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+			data-list-type="plan"
+			data-bi-name="plan"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="plan-status">Add to Plans</span>
+		</button>
+	 
+					
+		<a
+			data-contenteditbtn
+			class="button button-clear button-block button-sm inner-focus justify-content-flex-start text-align-left text-decoration-none"
+			data-bi-name="edit"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			hidden
+			href="https://github.com/MicrosoftDocs/memdocs/blob/main/intune/whats-new/in-development.md"
+			data-original_content_git_url="https://github.com/MicrosoftDocs/memdocs-pr/blob/live/intune/whats-new/in-development.md"
+			data-original_content_git_url_template="{repo}/blob/{branch}/intune/whats-new/in-development.md"
+			data-pr_repo=""
+			data-pr_branch=""
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-edit-outline"></span>
+			</span>
+			<span>Edit</span>
+		</a>
+	  
+		<hr class="margin-block-xxs" />
+		
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="copy-markdown"
+					data-page-action-item="overflow-all"
+					data-copy-markdown
+					data-copy-state="idle"
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span data-show-when="idle" class="docon docon-code-lang"></span>
+						<span data-show-when="loading" class="loader" hidden></span>
+						<span data-show-when="success" class="docon docon-check-mark" hidden></span>
+					</span>
+					<span>Copy Markdown</span>
+				</button>
+		   
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="print"
+					data-page-action-item="overflow-all"
+					data-popover-close
+					data-print-page
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span class="docon docon-print"></span>
+					</span>
+					<span>Print</span>
+				</button>
+		  
+	
+				</div>
+			</details>
+		</div>
+	
+			</div>
+		</div>
+	  
+		<!-- privateUnauthorizedTemplate is hidden by default -->
+		<div unauthorized-private-section data-bi-name="permission-content-unauthorized-private" hidden>
+			<hr class="hr margin-top-xs margin-bottom-sm" />
+			<div class="notification notification-info">
+				<div class="notification-content">
+					<p class="margin-top-none notification-title">
+						<span class="icon" aria-hidden="true"
+							><span class="docon docon-exclamation-circle-solid"></span
+						></span>
+						<span>Note</span>
+					</p>
+					<p class="margin-top-none authentication-determined not-authenticated">
+						Access to this page requires authorization. You can try <a class="docs-sign-in" href="#" data-bi-name="permission-content-sign-in">signing in</a> or <a  class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+					<p class="margin-top-none authentication-determined authenticated">
+						Access to this page requires authorization. You can try <a class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	
+					<div class="content"><h1 id="in-development-for-microsoft-intune">In development for Microsoft Intune</h1></div>
+					
+		<div
+			id="article-metadata"
+			data-bi-name="article-metadata"
+			data-test-id="article-metadata"
+			class="page-metadata-container display-flex gap-xxs justify-content-space-between align-items-center flex-wrap-wrap"
+		>
+			 
+				<div
+					id="user-feedback"
+					class="margin-block-xxs display-none display-none-print"
+					hidden
+					data-hide-on-archived
+				>
+					
+		<button
+			id="user-feedback-button"
+			data-test-id="conceptual-feedback-button"
+			class="button button-sm button-clear button-primary display-none"
+			type="button"
+			data-bi-name="user-feedback-button"
+			data-user-feedback-button
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-like"></span>
+			</span>
+			<span>Feedback</span>
+		</button>
+	
+				</div>
+		  
+		</div>
+	 
+		<div data-id="ai-summary" class="display-none-print">
+			<div id="ms--ai-summary-cta" class="margin-top-xs display-flex align-items-center">
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-sparkle-fill gradient-text-vivid"></span>
+				</span>
+				<button
+					id="ms--ai-summary"
+					type="button"
+					class="tag tag-sm tag-suggestion margin-left-xxs"
+					data-test-id="ai-summary-cta"
+					data-bi-name="ai-summary-cta"
+					data-an="ai-summary"
+				>
+					<span class="ai-summary-cta-text">
+						Summarize this article for me
+					</span>
+				</button>
+			</div>
+			<!-- Slot where the client will render the summary card after the user clicks the CTA -->
+			<div id="ms--ai-summary-header" class="margin-top-xs"></div>
+		</div>
+	 
+		<nav
+			id="center-doc-outline"
+			class="doc-outline display-none-desktop display-none-print margin-bottom-sm"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h2 id="ms--in-this-article" class="title is-6 margin-block-xs">
+				In this article
+			</h2>
+		</nav>
+	 <div class="content"><p>To help in your readiness and planning, this article lists Intune UI updates and features that are in development but not yet released. Also:</p>
+<ul>
+<li>If we anticipate that you need to take action before a change, we'll publish a complementary post in the Office message center.</li>
+<li>When a feature enters production, whether it's in preview or generally available, the feature description moves from this article to <a href="./" data-linktype="relative-path">What's new</a>.</li>
+<li>Refer to the <a href="https://www.microsoft.com/microsoft-365/roadmap?rtc=2&amp;filters=EMS" data-linktype="external">Microsoft 365 roadmap</a> for strategic deliverables and timelines.</li>
+</ul>
+<p>This article and the <a href="./" data-linktype="relative-path">What's new</a> article are updated periodically. Check back for more updates.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>This article reflects our current expectations about Intune capabilities in an upcoming release. Dates and individual features might change. This article doesn't describe all features in development. It was last updated on the date shown under the title.</p>
+</div>
+<p>You can use RSS to be notified when this article is updated. For more information, see <a href="../fundamentals/use-docs#notifications" data-linktype="relative-path">How to use the docs</a>.</p>
+<!-- **RSS feed**: Find out when this article is updated by copying and pasting the following URL into your feed reader: `https://learn.microsoft.com/api/search/rss?search=%22in+development+-+microsoft+intune%22&locale=en-us` -->
+<!-- Common categories: use this order:
+## Microsoft Intune Suite
+## App management
+## Device configuration
+## Device enrollment
+## Device management
+## Device security
+## Intune apps
+## Monitor and troubleshoot
+## Role-based access control
+## Tenant administration
+## Notices
+-->
+<!-- ***********************************************-->
+<h2 id="microsoft-intune-suite">Microsoft Intune Suite</h2>
+<h3 id="scope-tags-support-for-endpoint-privilege-management-reports">Scope tags support for Endpoint Privilege Management reports<!-- 34639681 --></h3>
+<p>We're fixing how scope tags work with Endpoint Privilege Management (EPM) reports. With this change, EPM reports will respect the report viewer's assigned scope and display the details for only the users and devices that the report user is scoped to view.</p>
+<!-- ***********************************************-->
+<h2 id="device-configuration">Device configuration</h2>
+<h3 id="view-esim-profiles-and-deployment-status-for-windows-devices-">View eSIM profiles and deployment status for Windows devices <!-- 36122302 --></h3>
+<p>Microsoft Intune will add Windows eSIM profile information and deployment status to the Properties Catalog. This visibility will make it easier to identify devices that require follow-up and validate profile deployment across your managed Windows estate.</p>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>Windows</li>
+</ul>
+</div>
+<h3 id="support-for-the-keyence-oemconfig-app-on-android-enterprise-">Support for the KEYENCE OEMConfig app on Android Enterprise <!-- 40008342 --></h3>
+<p>Microsoft Intune will add support for the KEYENCE OEMConfig app (<code>com.keyence.autoid.oemconfigs</code>) for Android Enterprise devices. You'll be able to use the app with Intune's OEMConfig workflow to configure the device settings that KEYENCE exposes through its app schema.</p>
+<p>The app will be included in Intune's supported OEMConfig apps list. This addition will extend OEM-specific configuration support for organizations that use compatible KEYENCE devices. The settings available to configure will depend on the schema provided by KEYENCE, rather than a new set of Intune-defined settings.</p>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>Android Enterprise</li>
+</ul>
+</div>
+<h3 id="disable-mac-address-randomization-on-macos-wi-fi-profiles">Disable MAC address randomization on macOS Wi-Fi profiles<!-- 8457343 --></h3>
+<p>On macOS devices, the <strong>Disable MAC address randomization</strong> setting will be available for Wi-Fi profiles. Use this setting to disable MAC address randomization on managed macOS devices.</p>
+<p>When connecting to a network, devices can present a randomized MAC address instead of the physical MAC address. Using randomized MAC addresses is recommended for privacy, as it's harder to track a device by its MAC address. However, randomized MAC addresses break functionality that relies on a static MAC address, including network access control (NAC).</p>
+<p>For more information, see:</p>
+<ul>
+<li><a href="../device-configuration/templates/ref-wifi-settings-apple" data-linktype="relative-path">Wi-Fi profile settings for Apple devices</a></li>
+<li><a href="../device-configuration/templates/configure-wifi" data-linktype="relative-path">Add and use Wi-Fi settings on your devices in Microsoft Intune</a></li>
+</ul>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>macOS 15 and later</li>
+</ul>
+</div>
+<!-- *********************************************** -->
+<h2 id="device-enrollment">Device enrollment</h2>
+<h3 id="just-in-time-registration-automatically-enabled-for-eligible-iosipados-tenants-">Just-in-time registration automatically enabled for eligible iOS/iPadOS tenants <!-- 39425741 --></h3>
+<p>Microsoft Intune will automatically enable just-in-time (JIT) registration for eligible iOS/iPadOS tenants with the 2611 release. This change will apply to tenants with Microsoft Authenticator deployed as a required app and an existing device single sign-on (SSO) extension policy that doesn't already include the required JIT registration configuration. Intune will add the required configuration to the existing policy, so no administrator action will be needed. Users will be able to complete device registration from a supported work or school app without an additional Company Portal sign-in.</p>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>iOS/iPadOS</li>
+</ul>
+</div>
+<!-- *********************************************** -->
+<h2 id="device-management">Device management</h2>
+<h3 id="updated-minimum-supported-version-for-macos">Updated minimum supported version for macOS<!-- 38259939 --></h3>
+<p>Microsoft Intune will update its minimum supported macOS version after Apple releases macOS 27. Intune, the Company Portal, and the Intune management agent will support macOS 15 and later. Devices running macOS 14 or earlier that are already enrolled will remain enrolled, but new devices on those versions won't be able to enroll. You'll be able to use Intune reporting to identify affected devices and plan upgrades. Devices enrolled without user affinity have a separate support statement.</p>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>macOS</li>
+</ul>
+</div>
+<h3 id="device-query-for-multiple-devices-for-app-inventory-on-windows">Device query for multiple devices for app inventory on Windows<!-- 25850932 --></h3>
+<p>Advanced Analytics will extend device query for multiple devices to cover app inventory data on Windows. Building on the existing multi-device query for hardware inventory, you'll be able to use Kusto Query Language (KQL) to investigate installed applications across your entire Windows fleet—identifying versions, surfacing outdated or unwanted software, and producing detailed reports without targeting devices one at a time. Multi-device app inventory queries will run against collected inventory data, so you get fleet-wide answers for compliance reviews, vulnerability triage, and license-tracking scenarios.</p>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>Windows</li>
+</ul>
+</div>
+<!-- *********************************************** -->
+<h2 id="device-security">Device security</h2>
+<h3 id="new-endpoint-security-template-for-microsoft-defender-for-endpoint-safe-deployment-settings">New endpoint security template for Microsoft Defender for Endpoint safe deployment settings<!-- 38049536 --></h3>
+<p>We're working on a new endpoint security template in Intune dedicated to Microsoft Defender for Endpoint (MDE) safe deployment settings. This will give you a focused, purpose-built policy for managing how MDE updates roll out across your Windows devices.</p>
+<p>Microsoft Defender for Endpoint follows a safe deployment practices approach to release updates. You can mirror this in your own environment by assigning devices to update channels that control when MDE platform updates, engine updates, and security intelligence updates are applied. Devices in earlier channels receive updates sooner, giving you an opportunity to validate behavior before changes reach your broader production fleet.</p>
+<p>With this new template, you'll be able to configure safe deployment settings as a standalone policy for Windows devices managed through Intune or through MDE security settings management.</p>
+<p>For more information, see:</p>
+<ul>
+<li><a href="/en-us/defender-endpoint/mde-sdp-strategy" data-linktype="absolute-path">Use safe deployment practices to safeguard and manage your environment</a></li>
+<li><a href="../device-security/microsoft-defender/security-settings-management" data-linktype="relative-path">Manage endpoint security policies in Microsoft Intune</a></li>
+</ul>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>Windows</li>
+</ul>
+</div>
+<h3 id="controlled-configuration-for-microsoft-defender-antivirus-on-windows">Controlled Configuration for Microsoft Defender Antivirus on Windows<!-- 26715847 --></h3>
+<p>Intune will support Controlled Configuration for Microsoft Defender Antivirus settings on Windows. When you enable it, antivirus settings delivered by Intune or Microsoft Defender for Endpoint security settings management will take precedence over conflicting settings from Group Policy, Configuration Manager, and local changes or scripts. You'll be able to protect administrator-defined antivirus settings from being overridden, rather than protecting only secure default values. This will help reduce configuration drift, maintain consistent device states, and simplify troubleshooting by making the cloud-delivered configuration authoritative.</p>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>Windows</li>
+</ul>
+</div>
+<h3 id="configure-quality-update-approvals-and-policies-for-quick-machine-recovery-qmr">Configure Quality Update approvals and policies for Quick Machine Recovery (QMR)<!-- 33856442, 32995296 --></h3>
+<p>Windows Autopatch currently offers limited control over the deployment of quality updates. Today, the <em>expedite mechanism</em> focuses on deploying the latest security update and doesn't let admins select specific quality update releases or apply different deployment schedules, which can limit compliance, validation, and operational planning scenarios.</p>
+<p>Soon, Windows Autopatch will let you explicitly approve, auto-approve, reject, and schedule quality updates by update type, using the same approval infrastructure used for driver updates. This unified model helps you control what content is deployed and when, so you can align rollout timing with testing, compliance, and business readiness requirements. You'll be able to independently manage:</p>
+<ul>
+<li>Monthly security updates</li>
+<li>Monthly non-security updates</li>
+<li>Out-of-band security updates</li>
+<li>Out-of-band non-security updates</li>
+</ul>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>Windows</li>
+</ul>
+</div>
+<h3 id="new-linux-antivirus-settings-for-microsoft-defender-for-endpoint">New Linux antivirus settings for Microsoft Defender for Endpoint<!-- 37379884 --></h3>
+<p>We're adding a new Microsoft Defender Updates template for Linux endpoint security antivirus policies. This template will include four new settings for managing Microsoft Defender for Endpoint agent auto-update behavior on Linux devices attached via MDE attach. You will be able to configure update channels and scheduling for Defender engine, platform, and security intelligence updates.</p>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>Linux</li>
+</ul>
+</div>
+<h3 id="mark-windows-devices-noncompliant-when-prohibited-ai-agents-are-discovered">Mark Windows devices noncompliant when prohibited AI agents are discovered<!-- 37387056 --></h3>
+<p>Automatically mark Windows devices as noncompliant when prohibited local AI agents, such as OpenClaw, are discovered on the device. As an admin, you'll be able to configure a list of prohibited agents in a Windows compliance policy. When a prohibited agent is detected, the device reports as noncompliant and Conditional Access takes effect. The device returns to a compliant state once the agent is removed.</p>
+<h3 id="support-for-intune-device-control-policy-for-devices-managed-by-microsoft-defender-for-endpoint">Support for Intune Device control policy for devices managed by Microsoft Defender for Endpoint<!-- 15466620 --></h3>
+<p>You'll be able to use the endpoint security policy for <em>Device control</em> (Attack surface reduction policy) from Microsoft Intune with the devices you manage through the <a href="../device-security/microsoft-defender/security-settings-management" data-linktype="relative-path">Microsoft Defender for Endpoint security settings management</a> capability.</p>
+<ul>
+<li><strong>Device control</strong> policies are part of endpoint security <a href="../device-configuration/endpoint-security/attack-surface-reduction" data-linktype="relative-path">Attack surface reduction policy</a>.</li>
+</ul>
+<div class="checklist">
+<p>Applies to the following when you use the <em>Windows</em> platform:</p>
+<ul>
+<li>Windows 10</li>
+<li>Windows 11</li>
+</ul>
+</div>
+<p>When this change takes effect, devices that are assigned this policy while managed by Defender for Endpoint but not enrolled with Intune, will now apply the settings from the policy. Check your policy to make sure only the devices you intend to receive this policy will get it.</p>
+<!-- *********************************************** -->
+<h2 id="tenant-administration">Tenant administration</h2>
+<h3 id="jit-registration-reminder-during-apple-mdm-push-certificate-renewal-for-ios-and-ipados-">JIT registration reminder during Apple MDM push certificate renewal for iOS and iPadOS <!-- 39714472 --></h3>
+<p>Beginning with the November 2026 release, Intune will display a new acknowledgment when you renew an Apple MDM push certificate in the Microsoft Intune admin center. The acknowledgment will remind you to configure just-in-time (JIT) registration for iOS and iPadOS devices and will appear for all tenants, regardless of their current JIT configuration.</p>
+<p>This reminder will help you prepare for web-based enrollment becoming the default for user-owned iOS and iPadOS devices in early 2027. You'll be able to review your enrollment configuration and configure JIT registration to help users complete registration and access protected organizational resources.</p>
+<div class="checklist">
+<p>Applies to:</p>
+<ul>
+<li>iOS/iPadOS</li>
+</ul>
+</div>
+<!-- ***********************************************-->
+<h2 id="notices">Notices</h2>
+<p>These notices provide important information that can help you prepare for future Intune changes and features.</p>
+<h3 id="plan-for-change-intune-is-moving-to-support-iosipados-18-and-later">Plan for Change: Intune is moving to support iOS/iPadOS 18 and later</h3>
+<p>Later in calendar year 2026, we expect iOS 27 and iPadOS 27 to be released by Apple. Microsoft Intune, including the Intune Company Portal and Intune app protection policies (APP, also known as MAM), requires <a href="../fundamentals/ref-supported-platforms" data-linktype="relative-path">iOS 17/iPadOS 17 and higher</a> shortly after the iOS/iPadOS 27 release.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users">How does this change affect you or your users?</h4>
+<p>If you're managing iOS/iPadOS devices, you might have devices that won't be able to upgrade to the minimum supported version (iOS 18/iPadOS 18).</p>
+<p>Given that Microsoft 365 mobile apps are supported on iOS 18/iPadOS 18 and higher, this change might not affect you. You likely already upgraded your OS or devices.</p>
+<p>To check which devices support iOS 18 or iPadOS 18 (if applicable), see the following Apple documentation:</p>
+<ul>
+<li><a href="https://support.apple.com/guide/iphone/iphone-models-compatible-with-ios-18-iphe3fa5df43/18.0/ios/18.0" data-linktype="external">Supported iPhone models</a></li>
+<li><a href="https://support.apple.com/guide/ipad/ipad-models-compatible-with-ipados-18-ipad213a25b2/18.0/ipados/18.0" data-linktype="external">Supported iPad models</a></li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>Userless iOS and iPadOS devices enrolled through Automated Device Enrollment (ADE) have a slightly nuanced support statement due to their shared usage. The minimum supported OS version changes to iOS 18/iPadOS 18 while the allowed OS version changes to iOS 16/iPadOS 16 and later. For more information, see <a href="https://aka.ms/ADE_userless_support" data-linktype="external">this statement about ADE Userless support</a>.</p>
+</div>
+<h4 id="how-can-you-prepare">How can you prepare?</h4>
+<p>Check your Intune reporting to see what devices or users might be affected. For devices with mobile device management (MDM), go to <strong>Devices</strong> &gt; <strong>All devices</strong> and filter by OS. For devices with app protection policies, go to <strong>Apps</strong> &gt; <strong>Monitor</strong> &gt; <strong>App protection status</strong> and use the <em>Platform</em> and <em>Platform version</em> columns to filter.</p>
+<p>To manage the supported OS version in your organization, you can use Microsoft Intune controls for both MDM and APP. For more information, see <a href="../device-updates/manage-os-versions" data-linktype="relative-path">Manage operating system versions with Intune</a>.</p>
+<h3 id="plan-for-change-intune-is-moving-to-support-macos-15-and-higher-later-this-year">Plan for change: Intune is moving to support macOS 15 and higher later this year</h3>
+<p>Later in calendar year 2026, we expect macOS Golden Gate 27 to be released by Apple. Microsoft Intune, the Company Portal app, and the Intune mobile device management agent support macOS 15 and later. Since the Company Portal app for iOS and macOS are a unified app, this change will occur shortly after the release of macOS 27. This change doesn't affect existing enrolled devices.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-1">How does this change affect you or your users?</h4>
+<p>This change only affects you if you currently manage, or plan to manage, macOS devices with Intune. If your users have likely already upgraded their macOS devices, then this change might not affect you. For a list of supported devices, refer to <a href="https://support.apple.com/120282" data-linktype="external">macOS Sequoia is compatible with these computers</a>.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Devices that are currently enrolled on macOS 14.x or below will continue to remain enrolled even when those versions are no longer supported. New devices are unable to enroll if they're running macOS 14.x or below.</p>
+</div>
+<h4 id="how-can-you-prepare-1">How can you prepare?</h4>
+<p>Check your Intune reporting to see what devices or users might be affected. Go to <strong>Devices</strong> &gt; <strong>All devices</strong> and filter by macOS. You can add more columns to help identify who in your organization has devices running macOS 14.x or earlier. Ask your users to upgrade their devices to a supported OS version.</p>
+<h3 id="warning-notifications-for-ios-apps-running-unsupported-sdk-versions">Warning notifications for iOS apps running unsupported SDK versions</h3>
+<p>We're continuing improvements to the Microsoft Intune mobile application management (MAM) service to ensure applications remain secure, reliable, and aligned with the latest platform capabilities.</p>
+<p>Starting in late June 2026, users opening iOS apps built with an Intune MAM SDK version earlier than 20.8.0 will see a warning message recommending they update to a supported app version for the best experience and continued compatibility.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-2">How does this change affect you or your users?</h4>
+<p>Users running iOS apps with an Intune MAM SDK version lower than 20.8.0 will see a warning message. The warning will appear in iOS apps such as Microsoft Teams, Outlook, Edge and OneDrive. Note that this notification is non-blocking, users can dismiss the message and continue using the app.</p>
+<h4 id="how-can-you-prepare-2">How can you prepare?</h4>
+<p>Notify users to update to the latest versions of Microsoft and third-party apps as soon as possible. The latest versions are available in Apple's <a href="https://www.apple.com/app-store/" data-linktype="external">App store</a>. For example, you can find the latest version of Microsoft Teams <a href="https://apps.apple.com/app/microsoft-teams/id1113153706" data-linktype="external">here</a> and Microsoft Outlook <a href="https://apps.apple.com/app/microsoft-outlook/id951937596" data-linktype="external">here</a>.</p>
+<p>If applicable, notify your helpdesk and support teams about the warning message. Additionally, as an IT admin you can use <a href="../app-management/protection/ref-settings-ios#conditional-launch" data-linktype="relative-path">Conditional Launch</a> settings to block unsupported app or SDK versions that are still in use:</p>
+<ul>
+<li>The <strong>Min SDK version</strong> setting to block users if the app is using Intune SDK for iOS older than 20.8.0.</li>
+<li>The <strong>Min app version</strong> setting to warn or block users on older Microsoft apps. Note, this setting must be in a policy targeted to only the targeted app.</li>
+</ul>
+<h3 id="update-to-the-latest-intune-company-portal-for-android-intune-app-sdk-for-ios-and-intune-app-wrapper-for-ios">Update to the latest Intune Company Portal for Android, Intune App SDK for iOS, and Intune App Wrapper for iOS</h3>
+<p>Starting <strong>January 19, 2026</strong>, or soon after, we're making updates to improve the Intune mobile application management (MAM) service. To stay secure and run smoothly, this update will require iOS wrapped apps, iOS SDK integrated apps, and the Intune Company Portal for Android to be updated to the latest versions.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>If you don't update to the latest versions, users will be blocked from launching your app.</p>
+</div>
+<p>The way Android updates, once one Microsoft application with the updated SDK is on the device and the Company Portal is updated to the latest version, Android apps will update, so this message is focused on iOS SDK/app wrapper updates. We recommend to always update your Android and iOS apps to the latest SDK or app wrapper to ensure that your app continues to run smoothly. Review the following GitHub announcements for more details on the specific effect:</p>
+<ul>
+<li>SDK for iOS: <a href="https://github.com/microsoftconnect/ms-intune-app-sdk-ios/discussions/598" data-linktype="external">Action Required: Update the MAM SDK in your application to avoid end user impact - microsoftconnect/ms-intune-app-sdk-ios Discussion #598 | GitHub</a></li>
+<li>Wrapper for iOS: <a href="https://github.com/microsoftconnect/intune-app-wrapping-tool-ios/discussions/143" data-linktype="external">Action Required: Wrap your application with version 20.8.1+ to avoid end user impact - microsoftconnect/intune-app-wrapping-tool-ios Discussion #143 | GitHub</a></li>
+</ul>
+<p>If you have questions, leave a comment on the applicable GitHub announcement.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-3">How does this change affect you or your users?</h4>
+<p>If your users haven't updated to the latest Microsoft or third-party app protection supported apps, they'll be blocked from launching their apps. If you have iOS line-of-business (LOB) applications that are using the Intune wrapper or Intune SDK, you must be on Wrapper/SDK version <strong>20.8.0</strong> or later for apps compiled with Xcode 16 and version <strong>21.1.0</strong> or later for apps compiled with Xcode 26 to avoid your users being blocked.</p>
+<h4 id="how-can-you-prepare-3">How can you prepare?</h4>
+<p>Plan to make the following changes before <strong>January 19, 2026</strong>:</p>
+<ul>
+<li><p>For apps using the Intune App SDK, you must update to the new version of the Intune App SDK for iOS:</p>
+<ul>
+<li>For apps built with XCode 16 use <a href="https://github.com/microsoftconnect/ms-intune-app-sdk-ios/releases/tag/20.8.0" data-linktype="external">v20.8.0 - Release 20.8.0 - microsoftconnect/ms-intune-app-sdk-ios | GitHub</a></li>
+<li>For apps built with XCode 26 use <a href="https://github.com/microsoftconnect/ms-intune-app-sdk-ios/releases/tag/21.1.0" data-linktype="external">v21.1.0 - Release 21.1.0 - microsoftconnect/ms-intune-app-sdk-ios | GitHub</a></li>
+</ul>
+</li>
+<li><p>For apps using the wrapper, you must update to the new version of the Intune App Wrapping Tool for iOS:</p>
+<ul>
+<li>For apps built with XCode 16 use <a href="https://github.com/microsoftconnect/intune-app-wrapping-tool-ios/releases/tag/20.8.1" data-linktype="external">v20.8.1 - Release 20.8.1 - microsoftconnect/intune-app-wrapping-tool-ios | GitHub</a></li>
+<li>For apps built with XCode 26 use <a href="https://github.com/microsoftconnect/intune-app-wrapping-tool-ios/releases/tag/21.1.0" data-linktype="external">v21.1.0 - Release 21.1.0 - microsoftconnect/intune-app-wrapping-tool-ios | GitHub</a></li>
+</ul>
+</li>
+<li><p>For tenants with policies targeted to iOS apps:</p>
+<ul>
+<li>Notify your users that they need to upgrade to the latest version of the Microsoft apps. You can find the latest version of the apps in the <a href="https://www.apple.com/app-store/" data-linktype="external">App store</a>. For example, you can find the latest version of Microsoft Teams <a href="https://apps.apple.com/app/microsoft-teams/id1113153706" data-linktype="external">here</a> and Microsoft Outlook <a href="https://apps.apple.com/app/microsoft-outlook/id951937596" data-linktype="external">here</a>.</li>
+<li>Additionally, you can enable the following <a href="../app-management/protection/ref-settings-ios#conditional-launch" data-linktype="relative-path">conditional launch</a> settings:
+<ul>
+<li>The <strong>Min SDK version</strong> setting to block users if the app is using Intune SDK for iOS older than 20.8.0.</li>
+<li>The <strong>Min app version</strong> setting to warn users on older Microsoft apps. Note, this setting must be in a policy targeted to only the targeted app.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>For tenants with policies targeted to Android apps:</p>
+<ul>
+<li><p>Notify your users that they need to upgrade to the latest version (v5.0.6726.0) of the <a href="https://play.google.com/store/apps/details?id=com.microsoft.windowsintune.companyportal" data-linktype="external">Intune Company Portal</a> app.</p>
+</li>
+<li><p>Additionally, you can enable the following <a href="../app-management/protection/ref-settings-ios#conditional-launch" data-linktype="relative-path">conditional launch</a> device condition setting:</p>
+<ul>
+<li>The <strong>Min Company Portal version</strong> setting to warn users using a Company Portal app version older than 5.0.6726.0.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>Use Conditional Access policy to ensure that only apps with app protection policies can access corporate resources. For more information, see the <a href="/en-us/entra/identity/conditional-access/policy-all-users-approved-app-or-app-protection#require-approved-client-apps-or-app-protection-policy-with-mobile-devices" data-linktype="absolute-path">Require approved client apps or app protection policy with mobile devices</a> on creating Conditional Access policies.</p>
+</div>
+<h3 id="update-firewall-configurations-to-include-new-intune-network-endpoints">Update firewall configurations to include new Intune network endpoints</h3>
+<p>As part of Microsoft's ongoing <a href="https://www.microsoft.com/trust-center/security/secure-future-initiative" data-linktype="external">Secure Future Initiative (SFI)</a>, starting on or shortly after <strong>December 2, 2025</strong>, the network service endpoints for Microsoft Intune  will also use the Azure Front Door IP addresses. This improvement supports better alignment with modern security practices and over time will make it easier for organizations using multiple Microsoft products to manage and maintain their firewall configurations. As a result, customers might be required to add these network (firewall) configurations in third-party applications to enable proper function of Intune device and app management. This change will affect customers using a firewall allowlist that allows outbound traffic based on IP addresses or Azure service tags.</p>
+<p>Don't remove any existing network endpoints required for Microsoft Intune. More network endpoints are documented as part of the Azure Front Door and service tags information referenced in the following files:</p>
+<ul>
+<li>Public clouds: Download Azure IP Ranges and Service Tags – <a href="https://www.microsoft.com/download/details.aspx?id=56519" data-linktype="external">Public Cloud from Official Microsoft Download Center</a></li>
+<li>Government clouds: Download Azure IP Ranges and Service Tags – <a href="https://www.microsoft.com/download/details.aspx?id=57063" data-linktype="external">US Government Cloud from Official Microsoft Download Center</a></li>
+</ul>
+<p>The other ranges are in the JSON files linked above and can be found by searching for "AzureFrontDoor.MicrosoftSecurity".</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-4">How does this change affect you or your users?</h4>
+<p>If you've configured an outbound traffic policy for Intune IP address ranges or Azure service tags for your firewalls, routers, proxy servers, client-based firewalls, VPN, or network security groups, you'll need to update them to include the new Azure Front Door ranges with the "AzureFrontDoor.MicrosoftSecurity" tag.</p>
+<p>Intune requires internet access for devices under Intune management, whether for mobile device management or mobile application management. If your outbound traffic policy doesn't include the new Azure Front Door IP address ranges, users can face sign-in issues, devices might lose connectivity with Intune, and access to apps like the Intune Company Portal or the apps protected by app protection policies could be disrupted.</p>
+<h4 id="how-can-you-prepare-4">How can you prepare?</h4>
+<p>Ensure that your firewall rules are updated and added to your firewall's allowlist with the other IP addresses documented under Azure Front Door by <strong>December 2, 2025</strong>.</p>
+<p>Alternatively, you can add the <code>AzureFrontDoor.MicrosoftSecurity</code> service tag to your firewall rules to allow outbound traffic on port 443 for the addresses in the tag.</p>
+<p>If you aren't the IT admin who can make this change, notify your networking team. If you're responsible for configuring internet traffic, see the following documentation for more details:</p>
+<ul>
+<li><a href="/en-us/azure/frontdoor/origin-security?tabs=app-service-functions&amp;pivots=front-door-classic" data-linktype="absolute-path">Azure Front Door</a></li>
+<li><a href="/en-us/azure/virtual-network/service-tags-overview" data-linktype="absolute-path">Azure service tags</a></li>
+<li><a href="../fundamentals/endpoints#intune-core-service" data-linktype="relative-path">Intune network endpoints</a></li>
+<li><a href="../fundamentals/endpoints-us-government" data-linktype="relative-path">US government network endpoints for Intune</a></li>
+</ul>
+<p>If you have a helpdesk, inform them about this upcoming change.</p>
+<h3 id="update-to-support-statement-for-windows-10-in-intune">Update to support statement for Windows 10 in Intune</h3>
+<p>Windows 10 has reached end of support on <strong>October 14, 2025</strong>. Windows 10 no longer receives quality or feature updates. Security updates are only available to commercial customers who have enrolled devices into the Extended Security Updates (ESU) program. For more details, review the following additional information.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-5">How does this change affect you or your users?</h4>
+<p>Microsoft Intune continues to maintain core management functionality for Windows 10, including:</p>
+<ul>
+<li>Continuity of device management.</li>
+<li>Support for updates and migration workflows to Windows 11.</li>
+<li>Ability for ESU customers to deploy Windows security updates and maintain secure patch levels.</li>
+</ul>
+<p>The final release of Windows 10 (version 22H2) is designated as an "allowed" version in Intune. While updates and new features are not available, devices running this version can still enroll in Intune and use eligible features, but functionality is not guaranteed and can vary.</p>
+<h4 id="how-can-you-prepare-5">How can you prepare?</h4>
+<p>Use the <strong>All devices</strong> report in the Intune admin center to identify devices still running Windows 10 and upgrade eligible devices to Windows 11.</p>
+<p>If devices cannot be upgraded in time, consider enrolling eligible devices in the Windows 10 ESU program to continue receiving critical security updates.</p>
+<h4 id="additional-information">Additional information</h4>
+<ul>
+<li><a href="https://blogs.windows.com/windowsexperience/2025/06/24/stay-secure-with-windows-11-copilot-pcs-and-windows-365-before-support-ends-for-windows-10/" data-linktype="external">Stay secure with Windows 11, Copilot+ PCs, and Windows 365 before support ends for Windows 10</a></li>
+<li><a href="/en-us/lifecycle/announcements/windows-10-end-of-support" data-linktype="absolute-path">Windows 10 reaching end of support</a></li>
+<li><a href="/en-us/windows/whats-new/enable-extended-security-updates" data-linktype="absolute-path">Enable Extended Security Updates (ESU)</a></li>
+<li><a href="/en-us/windows/release-health/release-information" data-linktype="absolute-path">Windows 10 release information</a></li>
+<li><a href="/en-us/windows/release-health/windows11-release-information" data-linktype="absolute-path">Windows 11 release information</a></li>
+<li><a href="/en-us/lifecycle/faq/windows" data-linktype="absolute-path">Lifecycle FAQ - Windows</a> </li>
+</ul>
+<h3 id="plan-for-change-google-play-strong-integrity-definition-update-for-android-13-or-above">Plan for Change: Google Play strong integrity definition update for Android 13 or above</h3>
+<p>Google recently updated the definition of "Strong Integrity" for devices running Android 13 or above, requiring hardware-backed security signals and recent security updates. For more information, see the <a href="https://android-developers.googleblog.com/2024/12/making-play-integrity-api-faster-resilient-private.html" data-linktype="external">Android Developers Blog: Making the Play Integrity API faster, more resilient, and more private</a>. Microsoft Intune will enforce this change by <strong>October 31, 2026</strong>. Until then, we've adjusted app protection policy and compliance policy behavior to align with Google's recommended backward compatibility guidance to minimize disruption as detailed in <a href="https://developer.android.com/google/play/integrity/improvements#how_can_i_use_the_old_meets-strong-integrity_label_definition_across_all_android_sdk_versions" data-linktype="external">Improved verdicts in Android 13 and later devices | Google Play | Android Developers</a>.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-6">How does this change affect you or your users?</h4>
+<p>If you have targeted users with app protection policies and/or compliance policies that are using devices running Android 13 or above without a security update in the past 12 months, these devices will no longer meet the "Strong Integrity" standard.</p>
+<p><strong>User impact</strong> - For users running devices on Android 13 or above after this change:</p>
+<ul>
+<li>Devices without the latest security updates might be downgraded from "Strong Integrity" to "Device Integrity", which could result in conditional launch blocks for affected devices.</li>
+<li>Devices without the latest security updates might see their devices become noncompliant in the Intune Company Portal app and could lose access to company resources based on your organization's Conditional Access policies.</li>
+</ul>
+<p>Devices running Android versions 12 or below aren't affected by this change.</p>
+<h4 id="how-can-you-prepare-6">How can you prepare?</h4>
+<p>Review and update your policies as needed. Ensure users with devices running Android 13 or above are receiving timely security updates. You can use the <a href="../app-management/protection/monitor-policies#view-the-app-protection-status-report" data-linktype="relative-path">app protection status report</a> to monitor the date of the last Android Security Patch received by the device and notify users to update as needed. The following admin options are available to help warn or block users:</p>
+<ul>
+<li>For app protection policies, configure the <strong>Min OS version</strong> and <strong>Min patch version</strong> conditional launch settings. For more details, review <a href="../app-management/protection/ref-settings-android#conditional-launch" data-linktype="relative-path">Android app protection policy settings in Microsoft Intune | Microsoft Learn</a></li>
+<li>For compliance policies, configure the <strong>Minimum security patch level</strong> compliance setting. For more details, review: <a href="../device-security/compliance/ref-android-enterprise-settings" data-linktype="relative-path">Device compliance settings for Android Enterprise in Intune</a></li>
+</ul>
+<h3 id="plan-for-change-new-intune-connector-for-deploying-microsoft-entra-hybrid-joined-devices-using-windows-autopilot">Plan for Change: New Intune connector for deploying Microsoft Entra hybrid joined devices using Windows Autopilot</h3>
+<p>As part of Microsoft's Secure Future Initiative, we recently released an update to the Intune Connector for Active Directory to use a Managed Service Account instead of a local SYSTEM account for deploying Microsoft Entra hybrid joined devices with Windows Autopilot. The new connector aims to enhance security by reducing unnecessary privileges and permissions associated with the local SYSTEM account.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>At the end of June 2025, we'll remove the old connector that uses the local SYSTEM account. At that point, we will stop accepting enrollments from the old connector. For more information, see the <a href="https://aka.ms/Intune-connector-blog" data-linktype="external">Microsoft Intune Connector for Active Directory security update</a> blog.</p>
+</div>
+<h4 id="how-does-this-change-affect-you-or-your-users-7">How does this change affect you or your users?</h4>
+<p>If you have Microsoft Entra hybrid joined devices using Windows Autopilot, you need to transition to the new connector to continue deploying and managing devices effectively. If you don't update to the new connector, you won't be able to enroll new devices using the old connector.</p>
+<h4 id="how-can-you-prepare-7">How can you prepare?</h4>
+<p>Update your environment to the new connector by following these steps:</p>
+<ol>
+<li>Download and install the new connector in the Intune admin center.</li>
+<li>Sign in to set up the Managed Service Account (MSA).</li>
+<li>Update the ODJConnectorEnrollmentWizard.exe.config file to include the required Organizational Units (OUs) for domain join.</li>
+</ol>
+<p>For more detailed instructions, review: <a href="https://aka.ms/Intune-connector-blog" data-linktype="external">Microsoft Intune Connector for Active Directory security update</a> and <a href="/en-us/autopilot/windows-autopilot-hybrid" data-linktype="absolute-path">Deploy Microsoft Entra hybrid joined devices by using Intune and Windows Autopilot</a>.</p>
+<h3 id="plan-for-change-new-settings-for-apple-ai-features-genmojis-writing-tools-screen-capture">Plan for Change: New settings for Apple AI features; Genmojis, Writing tools, Screen capture</h3>
+<p>Today, the Apple AI features for Genmojis, Writing tools, and screen capture are blocked when the app protection policy (APP) "Send Org data to other apps" setting is configured to a value other than "All apps". For more details on the current configuration, app requirements, and the list of current Apple AI controls review the blog: <a href="https://techcommunity.microsoft.com/blog/intunecustomersuccess/microsoft-intune-support-for-apple-intelligence/4254037" data-linktype="external">Microsoft Intune support for Apple Intelligence</a></p>
+<p>In an upcoming release, Intune app protection policies have new standalone settings for blocking screen capture, Genmojis, and Writing tools. These standalone settings are supported by apps that have updated to version 19.7.12 or later for Xcode 15 and 20.4.0 or later for Xcode 16 of the Intune App SDK and App Wrapping Tool.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-8">How does this change affect you or your users?</h4>
+<p>If you configured the APP "Send Org data to other apps" setting to a value other than "All apps", then the new "Genmoji", "Writing Tools" and "Screen capture" settings are set to <strong>Block</strong> in your app protection policy to prevent changes to your current user experience.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>If you configured an app configuration policy (ACP) to allow for screen capture, it overrides the APP setting. We recommend updating the new APP setting to <strong>Allow</strong> and removing the ACP setting. For more information about the screen capture control, review <a href="../app-management/protection/ref-settings-ios#data-protection" data-linktype="relative-path">iOS/iPadOS app protection policy settings | Microsoft Learn</a>.</p>
+</div>
+<h4 id="how-can-you-prepare-8">How can you prepare?</h4>
+<p>Review and update your app protection policies if you'd like more granular controls for blocking or allowing specific AI features. (<strong>Apps</strong> &gt; <strong>Protection</strong> &gt; <em>select a policy</em> &gt; <strong>Properties</strong> &gt; <strong>Basics</strong> &gt; <strong>Apps</strong> &gt; <strong>Data protection</strong>)</p>
+<h3 id="plan-for-change-user-alerts-on-ios-for-when-screen-capture-actions-are-blocked">Plan for change: User alerts on iOS for when screen capture actions are blocked</h3>
+<p>In an upcoming version (20.3.0) of the Intune App SDK and Intune App Wrapping Tool for iOS, support is added to alert users when a screen capture action (including recording and mirroring) is detected in a managed app. The alert is only visible to users if you have configured an app protection policy (APP) to block screen capture.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-9">How does this change affect you or your users?</h4>
+<p>If APP has been configured to block screen capturing, users see an alert indicating that screen capture actions are blocked by their organization when they attempt to screenshot, screen record, or screen mirror.</p>
+<p>For apps that have updated to the latest Intune App SDK or Intune App Wrapping Tool versions, screen capture is blocked if you configured "Send Org data to other apps" to a value other than "All apps". To allow screen capture for your iOS/iPadOS devices, configure the Managed apps app configuration policy setting "com.microsoft.intune.mam.screencapturecontrol" to <strong>Disabled</strong>.</p>
+<h4 id="how-can-you-prepare-9">How can you prepare?</h4>
+<p>Update your IT admin documentation and notify your helpdesk or users as needed. You can learn more about blocking screen capture in the blog: <a href="https://aka.ms/Intune/iOS-screen-capture" data-linktype="external">New block screen capture for iOS/iPadOS MAM protected apps</a></p>
+<h3 id="plan-for-change-blocking-screen-capture-in-the-latest-intune-app-sdk-for-ios-and-intune-app-wrapping-tool-for-ios">Plan for Change: Blocking screen capture in the latest Intune App SDK for iOS and Intune App Wrapping Tool for iOS</h3>
+<p>We recently released updated versions of the Intune App SDK and the Intune App Wrapping Tool. Included in these releases (v19.7.5+ for Xcode 15 and v20.2.0+ for Xcode 16) is the support for blocking screen capture, Genmojis, and writing tools in response to the new AI features in iOS/iPadOS 18.2.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-10">How does this change affect you or your users?</h4>
+<p>For apps that have updated to the latest Intune App SDK or Intune App Wrapping Tool versions screen capture will be blocked if you configured "Send Org data to other apps" to a value other than "All apps". To allow screen capture for your iOS/iPadOS devices, configure the <a href="../app-management/configuration/configure-managed-apps" data-linktype="relative-path">Managed apps app configuration policy</a> setting "com.microsoft.intune.mam.screencapturecontrol" to <strong>Disabled</strong>.</p>
+<h4 id="how-can-you-prepare-10">How can you prepare?</h4>
+<p>Review your app protection policies and if needed, create a <a href="../app-management/configuration/configure-managed-apps" data-linktype="relative-path">Managed apps app configuration policy</a> to allow screen capture by configuring the above setting <em>(Apps &gt; App configuration policies &gt; Create &gt; Managed apps &gt; Step 3 'Settings' under General configuration)</em>. For more information review, <a href="../app-management/protection/ref-settings-ios#data-protection" data-linktype="relative-path">iOS app protection policy settings – Data protection</a> and <a href="../app-management/configuration/overview#managed-apps" data-linktype="relative-path">App configuration policies - Managed apps</a>.</p>
+<h3 id="plan-for-change-implement-strong-mapping-for-scep-and-pkcs-certificates">Plan for Change: Implement strong mapping for SCEP and PKCS certificates</h3>
+<p>With the May 10, 2022, Windows update (<a href="https://support.microsoft.com/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16" data-linktype="external">KB5014754</a>), changes were made to the Active Directory Kerberos Key Distribution (KDC) behavior in Windows Server 2008 and later versions to mitigate elevation of privilege vulnerabilities associated with certificate spoofing. Windows enforces these changes on <strong>February 11, 2025</strong>.</p>
+<p>To prepare for this change, Intune has released the ability to include the security identifier to strongly map SCEP and PKCS certificates. For more information, review the blog: <a href="https://techcommunity.microsoft.com/blog/intunecustomersuccess/support-tip-implementing-strong-mapping-in-microsoft-intune-certificates/4053376" data-linktype="external">Support tip: Implementing strong mapping in Microsoft Intune certificates</a>.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-11">How does this change affect you or your users?</h4>
+<p>These changes will affect SCEP and PKCS certificates delivered by Intune for Microsoft Entra hybrid joined users or devices. If a certificate can't be strongly mapped, authentication will be denied. To enable strong mapping:</p>
+<ul>
+<li>SCEP certificates: Add the security identifier to your SCEP profile. We strongly recommend testing with a small group of devices and then slowly rollout updated certificates to minimize disruptions to your users.</li>
+<li>PKCS certificates: Update to the latest version of the Certificate Connector, change the registry key to enable the security identifier, and then restart the connector service. <strong>Important:</strong> Before you modify the registry key, review how to change the registry key and how to back up and restore the registry.</li>
+</ul>
+<p>For detailed steps and more guidance, review the <a href="https://techcommunity.microsoft.com/blog/intunecustomersuccess/support-tip-implementing-strong-mapping-in-microsoft-intune-certificates/4053376" data-linktype="external">Support tip: Implementing strong mapping in Microsoft Intune certificates</a> blog.</p>
+<h4 id="how-can-you-prepare-11">How can you prepare?</h4>
+<p>If you use SCEP or PKCS certificates for Microsoft Entra Hybrid joined users or devices, you'll need to take action before February 11, 2025 to either:</p>
+<ul>
+<li><strong>(Recommended)</strong> Enable strong mapping by reviewing the steps described in the blog: <a href="https://techcommunity.microsoft.com/blog/intunecustomersuccess/support-tip-implementing-strong-mapping-in-microsoft-intune-certificates/4053376" data-linktype="external">Support tip: Implementing strong mapping in Microsoft Intune certificates</a></li>
+<li>Alternatively, if all certificates can't be renewed before February 11, 2025, with the SID included, enable Compatibility mode by adjusting the registry settings as described in <a href="https://support.microsoft.com/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16" data-linktype="external">KB5014754</a>. Compatibility mode is valid until September 2025.</li>
+</ul>
+<h3 id="update-to-the-latest-intune-app-sdk-and-intune-app-wrapper-for-android-15-support">Update to the latest Intune App SDK and Intune App Wrapper for Android 15 support</h3>
+<p>We've recently released new versions of the Intune App SDK and Intune App Wrapping Tool for Android to support Android 15. We recommend upgrading your app to the latest SDK or wrapper versions to ensure applications stay secure and run smoothly.</p>
+<h4 id="how-does-this-change-affect-you-or-your-users-12">How does this change affect you or your users?</h4>
+<p>If you have applications using the Intune App SDK or Intune App Wrapping Tool for Android, it's recommended that you update your app to the latest version to support Android 15.</p>
+<h4 id="how-can-you-prepare-12">How can you prepare?</h4>
+<p>If you choose to build apps targeting Android API 35, you need to adopt the new version of the Intune App SDK for Android (v11.0.0). If you wrapped your app and are targeting API 35, you need to use the new version of the App wrapper (v1.0.4549.6).</p>
+<div class="NOTE">
+<p>Note</p>
+<p>As a reminder, while apps must update to the latest SDK if targeting Android 15, apps don't need to update the SDK to run on Android 15.</p>
+</div>
+<p>You should also plan to update your documentation or developer guidance if applicable to include this change in support for the SDK.</p>
+<p>Here are the public repositories:</p>
+<ul>
+<li><a href="https://github.com/microsoftconnect/ms-intune-app-sdk-android" data-linktype="external">Intune App SDK for Android</a></li>
+<li><a href="https://github.com/microsoftconnect/intune-app-wrapping-tool-android" data-linktype="external">Intune App Wrapping Tool for Android</a></li>
+</ul>
+<h3 id="intune-moving-to-support-android-10-and-later-for-user-based-management-methods-in-october-2024">Intune moving to support Android 10 and later for user-based management methods in October 2024<!--14755802--></h3>
+<p>In October 2024, Intune supports Android 10 and later for user-based management methods, which includes:</p>
+<ul>
+<li>Android Enterprise personally owned work profile</li>
+<li>Android Enterprise corporate owned work profile</li>
+<li>Android Enterprise fully managed</li>
+<li>Android Open Source Project (AOSP) user-based</li>
+<li>Android device administrator</li>
+<li>App protection policies</li>
+<li>App configuration policies (ACP) for managed apps</li>
+</ul>
+<p>Moving forward, we'll end support for one or two versions annually in October until we only support the latest four major versions of Android. You can learn more about this change by reading the blog: <a href="https://aka.ms/Intune/Android-10-support" data-linktype="external">Intune moving to support Android 10 and later for user-based management methods in October 2024</a>.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Userless methods of Android device management (Dedicated and AOSP userless) and Microsoft Teams certified Android devices aren't affected by this change.</p>
+</div>
+<h4 id="how-does-this-change-affect-you-or-your-users-13">How does this change affect you or your users?</h4>
+<p>For user-based management methods (as listed above), Android devices running Android 9 or earlier won't be supported. For devices on unsupported Android OS versions:</p>
+<ul>
+<li>Intune technical support won't be provided.</li>
+<li>Intune won't make changes to address bugs or issues.</li>
+<li>New and existing features aren't guaranteed to work.</li>
+</ul>
+<p>While Intune won't prevent enrollment or management of devices on unsupported Android OS versions, functionality isn't guaranteed, and use isn't recommended.</p>
+<h4 id="how-can-you-prepare-13">How can you prepare?</h4>
+<p>Notify your helpdesk, if applicable, about this updated support statement. The following admin options are available to help warn or block users:</p>
+<ul>
+<li>Configure a <a href="../app-management/protection/ref-settings-android#conditional-launch" data-linktype="relative-path">conditional launch</a> setting for APP with a minimum OS version requirement to warn and/or block users.</li>
+<li>Use a device compliance policy and set the action for noncompliance to send a message to users before marking them as noncompliant.</li>
+<li>Set <a href="../device-updates/manage-os-versions" data-linktype="relative-path">enrollment restrictions</a> to prevent enrollment on devices running older versions.</li>
+</ul>
+<p>For more information, review: <a href="../device-updates/manage-os-versions" data-linktype="relative-path">Manage operating system versions with Microsoft Intune</a>.</p>
+
+<!-- trimmed -->
+</main>
+</body></html>

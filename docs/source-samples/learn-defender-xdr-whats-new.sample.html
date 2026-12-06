@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="ms.date" content="2026-11-16T00:00:00Z" />
+<meta name="updated_at" content="2026-11-25T23:34:00Z" />
+<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/whats-new.md" />
+</head><body>
+<main
+					id="main"
+					role="main"
+					class="layout-body-main "
+					data-bi-name="content"
+					lang="en-us"
+					dir="ltr"
+				>
+					
+			<div
+		id="ms--content-header"
+		class="content-header default-focus border-bottom-none"
+		data-bi-name="content-header"
+	>
+		<div class="content-header-controls margin-xxs margin-inline-sm-tablet">
+			<button
+				type="button"
+				class="contents-button button button-sm margin-right-xxs"
+				data-bi-name="contents-expand"
+				aria-haspopup="true"
+				data-contents-button
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-menu"></span></span>
+				<span class="contents-expand-title"> Table of contents </span>
+			</button>
+			<button
+				type="button"
+				class="ap-collapse-behavior ap-expanded button button-sm"
+				data-bi-name="ap-collapse"
+				aria-controls="action-panel"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-exit-mode"></span></span>
+				<span>Exit editor mode</span>
+			</button>
+		</div>
+	</div> 
+		<div
+			id="action-panel"
+			role="region"
+			aria-label="Action Panel"
+			class="action-panel"
+			tabindex="-1"
+		></div>
+	
+			<div
+				data-main-column
+				class="reading-width margin-inline-auto layout-padding padding-top-none padding-top-sm-tablet padding-bottom-sm"
+			>
+				<div>
+					
+		<div id="article-header" class="background-color-body margin-bottom-xs display-none-print">
+			<div class="display-flex align-items-center justify-content-space-between">
+				
+		<details
+			id="article-header-breadcrumbs-overflow-popover"
+			class="popover popover-left"
+			data-for="article-header-breadcrumbs"
+		>
+			<summary
+				class="button button-clear button-primary button-sm inner-focus"
+				aria-label="All breadcrumbs"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-more"></span>
+				</span>
+			</summary>
+			<div id="article-header-breadcrumbs-overflow" class="popover-content"></div>
+		</details>
+
+		<bread-crumbs
+			id="article-header-breadcrumbs"
+			role="group"
+			aria-label="Breadcrumbs"
+			data-test-id="article-header-breadcrumbs"
+			class="overflow-hidden flex-grow-1 margin-right-sm margin-right-md-tablet margin-right-lg-desktop margin-left-negative-xxs padding-left-xxs"
+		></bread-crumbs>
+	 
+		<div
+			id="article-header-page-actions"
+			class="opacity-none margin-left-auto display-flex flex-wrap-no-wrap align-items-stretch"
+		>
+			
+		<button
+			class="button button-sm border-none inner-focus display-none-tablet flex-shrink-0 "
+			data-bi-name="ask-learn-assistant-entry"
+			data-test-id="ask-learn-assistant-modal-entry-mobile"
+			data-ask-learn-modal-entry
+			
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-none display-inline-flex-tablet display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-modal-entry-tablet"
+			data-ask-learn-modal-entry
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-flyout-entry"
+			data-ask-learn-flyout-entry
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	 
+
+			<details class="popover popover-right" id="article-header-page-actions-overflow">
+				<summary
+					class="justify-content-flex-start button button-clear button-sm button-primary inner-focus"
+					aria-label="More actions"
+					aria-expanded="false"
+					title="More actions"
+				>
+					<span class="icon" aria-hidden="true">
+						<span class="docon docon-more-vertical"></span>
+					</span>
+				</summary>
+				<div class="popover-content">
+					
+		<button
+			type="button"
+			id="ms--focus-mode-button"
+			data-focus-mode
+			data-bi-name="focus-mode-entry"
+			data-page-action-item="overflow-all"
+			data-popover-close
+			class="button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus display-none display-inline-flex-tablet"
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-glasses"></span>
+			</span>
+			<span>Reading mode</span>
+		</button>
+	 
+		<button
+			data-page-action-item="overflow-mobile"
+			type="button"
+			class="display-block-layout-menu-collapsed button-block button-sm inner-focus button button-clear display-none-tablet justify-content-flex-start text-align-left"
+			data-bi-name="contents-expand"
+			data-contents-button
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true"
+				><span class="docon docon-editor-list-bullet"></span
+			></span>
+			<span class="contents-expand-title">Table of contents</span>
+		</button>
+	 
+		<a
+			id="lang-link-overflow"
+			class="button-sm inner-focus button button-clear button-block justify-content-flex-start text-align-left"
+			data-bi-name="language-toggle"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-read-in-link
+			href="#"
+			hidden
+		>
+			<span class="icon" aria-hidden="true" data-read-in-link-icon>
+				<span class="docon docon-locale-globe"></span>
+			</span>
+			<span data-read-in-link-text>Read in English</span>
+		</a>
+	
+					
+		<button
+			type="button"
+			class="collection button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus"
+			data-list-type="collection"
+			data-bi-name="collection"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="collection-status">Add</span>
+		</button>
+	 
+		<button
+			type="button"
+			class="collection button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+			data-list-type="plan"
+			data-bi-name="plan"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="plan-status">Add to Plans</span>
+		</button>
+	 
+					
+		<a
+			data-contenteditbtn
+			class="button button-clear button-block button-sm inner-focus justify-content-flex-start text-align-left text-decoration-none"
+			data-bi-name="edit"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			hidden
+			href="https://github.com/MicrosoftDocs/defender-docs/blob/public/defender-xdr/whats-new.md"
+			data-original_content_git_url="https://github.com/MicrosoftDocs/defender-docs-pr/blob/live/defender-xdr/whats-new.md"
+			data-original_content_git_url_template="{repo}/blob/{branch}/defender-xdr/whats-new.md"
+			data-pr_repo=""
+			data-pr_branch=""
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-edit-outline"></span>
+			</span>
+			<span>Edit</span>
+		</a>
+	  
+		<hr class="margin-block-xxs" />
+		
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="copy-markdown"
+					data-page-action-item="overflow-all"
+					data-copy-markdown
+					data-copy-state="idle"
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span data-show-when="idle" class="docon docon-code-lang"></span>
+						<span data-show-when="loading" class="loader" hidden></span>
+						<span data-show-when="success" class="docon docon-check-mark" hidden></span>
+					</span>
+					<span>Copy Markdown</span>
+				</button>
+		   
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="print"
+					data-page-action-item="overflow-all"
+					data-popover-close
+					data-print-page
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span class="docon docon-print"></span>
+					</span>
+					<span>Print</span>
+				</button>
+		  
+	
+				</div>
+			</details>
+		</div>
+	
+			</div>
+		</div>
+	  
+		<!-- privateUnauthorizedTemplate is hidden by default -->
+		<div unauthorized-private-section data-bi-name="permission-content-unauthorized-private" hidden>
+			<hr class="hr margin-top-xs margin-bottom-sm" />
+			<div class="notification notification-info">
+				<div class="notification-content">
+					<p class="margin-top-none notification-title">
+						<span class="icon" aria-hidden="true"
+							><span class="docon docon-exclamation-circle-solid"></span
+						></span>
+						<span>Note</span>
+					</p>
+					<p class="margin-top-none authentication-determined not-authenticated">
+						Access to this page requires authorization. You can try <a class="docs-sign-in" href="#" data-bi-name="permission-content-sign-in">signing in</a> or <a  class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+					<p class="margin-top-none authentication-determined authenticated">
+						Access to this page requires authorization. You can try <a class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	
+					<div class="content"><h1 id="whats-new-in-microsoft-defender-xdr">What's new in Microsoft Defender XDR</h1></div>
+					
+		<div
+			id="article-metadata"
+			data-bi-name="article-metadata"
+			data-test-id="article-metadata"
+			class="page-metadata-container display-flex gap-xxs justify-content-space-between align-items-center flex-wrap-wrap"
+		>
+			 
+				<div
+					id="user-feedback"
+					class="margin-block-xxs display-none display-none-print"
+					hidden
+					data-hide-on-archived
+				>
+					
+		<button
+			id="user-feedback-button"
+			data-test-id="conceptual-feedback-button"
+			class="button button-sm button-clear button-primary display-none"
+			type="button"
+			data-bi-name="user-feedback-button"
+			data-user-feedback-button
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-like"></span>
+			</span>
+			<span>Feedback</span>
+		</button>
+	
+				</div>
+		  
+		</div>
+	 
+		<div data-id="ai-summary" class="display-none-print">
+			<div id="ms--ai-summary-cta" class="margin-top-xs display-flex align-items-center">
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-sparkle-fill gradient-text-vivid"></span>
+				</span>
+				<button
+					id="ms--ai-summary"
+					type="button"
+					class="tag tag-sm tag-suggestion margin-left-xxs"
+					data-test-id="ai-summary-cta"
+					data-bi-name="ai-summary-cta"
+					data-an="ai-summary"
+				>
+					<span class="ai-summary-cta-text">
+						Summarize this article for me
+					</span>
+				</button>
+			</div>
+			<!-- Slot where the client will render the summary card after the user clicks the CTA -->
+			<div id="ms--ai-summary-header" class="margin-top-xs"></div>
+		</div>
+	 
+		<nav
+			id="center-doc-outline"
+			class="doc-outline display-none-desktop display-none-print margin-bottom-sm"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h2 id="ms--in-this-article" class="title is-6 margin-block-xs">
+				In this article
+			</h2>
+		</nav>
+	 <div class="content"><p>Lists the new features and functionality in Microsoft Defender XDR.</p>
+<p>For more information on what's new with other Microsoft Defender security products and Microsoft Sentinel, see:</p>
+<ul>
+<li><a href="/en-us/defender-office-365/defender-for-office-365-whats-new" data-linktype="absolute-path">What's new in Microsoft Defender for Office 365</a></li>
+<li><a href="/en-us/defender-endpoint/whats-new-in-microsoft-defender-endpoint" data-linktype="absolute-path">What's new in Microsoft Defender for Endpoint</a></li>
+<li><a href="/en-us/defender-for-identity/whats-new" data-linktype="absolute-path">What's new in Microsoft Defender for Identity</a></li>
+<li><a href="/en-us/cloud-app-security/release-notes" data-linktype="absolute-path">What's new in Microsoft Defender for Cloud Apps</a></li>
+<li><a href="/en-us/azure/defender-for-cloud/release-notes" data-linktype="absolute-path">What's new in Microsoft Defender for Cloud</a></li>
+<li><a href="/en-us/azure/sentinel/whats-new" data-linktype="absolute-path">What's new in Microsoft Sentinel</a></li>
+<li><a href="/en-us/purview/whats-new" data-linktype="absolute-path">What's new in Microsoft Purview</a></li>
+</ul>
+<p>You can also get product updates and important notifications through the <a href="https://admin.microsoft.com/Adminportal/Home#/MessageCenter" data-linktype="external">message center</a>.</p>
+<h2 id="november-2026">November 2026</h2>
+<ul>
+<li><p><strong>Domain filter in device inventory portal</strong>: You can now filter devices by their Active Directory domain in the device inventory. This makes it easier to narrow the inventory to devices belonging to a specific domain for investigation and device management. For more information, see <a href="/en-us/defender-endpoint/device-inventory-field-reference#filters-reference" data-linktype="absolute-path">Device inventory field and filter reference</a>.</p>
+</li>
+<li><p><strong>Expanded identity activity visibility in advanced hunting</strong>: Advanced hunting now includes additional Active Directory activity in identity event tables. Use <code>IdentityDirectoryEvents</code> for DRSR and GPO update events, <code>IdentityQueryEvents</code> for LDAP search and LDAP ping events, and <code>IdentityLogonEvents</code> for Kerberos and LDAP bind extended events. For more information, see <a href="advanced-hunting-schema-tables" data-linktype="relative-path">Advanced hunting schema tables</a>.</p>
+</li>
+<li><p>(Preview) <strong>Alert grouping for custom detection rules</strong>: Starting November 17, 2026, configure a time frame and matching criteria to combine related alerts from the same rule into a single incident. For configuration options and limits, see <a href="custom-detection-rules#alert-grouping-preview" data-linktype="relative-path">Alert grouping</a>.</p>
+</li>
+<li><p>(Preview) <strong>Protect AI assets from trusted-identity attacks</strong>: Microsoft Defender XDR now includes new security-for-AI coverage to help protect AI assets from identity compromise patterns that can be used to weaponize trusted agents. This preview focuses on detections and disruption for device code phishing scenarios targeting GitHub Copilot CLI in Microsoft Defender. For best coverage, connect the GitHub connector at the <strong>Enterprise level</strong>. For connector setup guidance, see <a href="/en-us/defender-cloud-apps/protect-github" data-linktype="absolute-path">Protect your GitHub Enterprise environment</a>. For details, see <a href="/en-us/defender-xdr/security-for-ai/protect-ai-agents-from-trusted-identity-attacks" data-linktype="absolute-path">Protect AI agents from trusted-identity attacks (Preview)</a>.</p>
+</li>
+<li><p>(Preview) <strong>New navigation</strong>: The reorganized Microsoft Defender portal navigation brings security operations together in one integrated experience. Microsoft Sentinel pages move from a separate Sentinel section into the areas where they're used. Moved and newly added items are marked <strong>New</strong>.</p>
+<p>The navigation you see depends on your experience. If your organization still uses the Microsoft Sentinel navigation, continue using the existing paths. If you use Integrated Security Operations Center (ISOC) in Microsoft Defender, use the new paths in the following table, which lists the main navigation changes.</p>
+<table>
+<thead>
+<tr>
+<th>Old location</th>
+<th>New location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Investigation &amp; response &gt; Partner catalog</strong></td>
+<td><strong>Content management &gt; Partner catalog</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Threat management &gt; Workbooks</strong></td>
+<td><strong>Dashboards &amp; reports &gt; Workbooks</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Threat management &gt; Hunting</strong></td>
+<td><strong>Investigation &amp; response &gt; Hunts</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Threat management &gt; Notebooks</strong></td>
+<td><strong>Investigation &amp; response &gt; Notebooks</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Threat management &gt; MITRE ATT&amp;CK</strong></td>
+<td><strong>Threat intelligence &gt; MITRE ATT&amp;CK</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Content management &gt; Content hub</strong></td>
+<td><strong>Content management &gt; Content hub</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Content management &gt; Repositories</strong></td>
+<td><strong>Content management &gt; Repositories</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Content management &gt; Community</strong></td>
+<td><strong>Content management &gt; Community</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Configuration &gt; Analytics</strong></td>
+<td><strong>Investigation &amp; response &gt; Detection &gt; Analytics</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Configuration &gt; Summary rules</strong></td>
+<td><strong>Investigation &amp; response &gt; Summary rules</strong></td>
+</tr>
+<tr>
+<td><strong>Microsoft Sentinel &gt; Configuration &gt; Automation</strong></td>
+<td><strong>Automations</strong> (top level)</td>
+</tr>
+</tbody>
+</table>
+<p>For an overview of the portal, see <a href="microsoft-365-defender-portal" data-linktype="relative-path">Microsoft Defender XDR in the Microsoft Defender portal</a>.</p>
+</li>
+<li><p>(Preview) <strong>Entity mapping enhancements for custom detection rules</strong>: Starting November 17, 2026, map up to four identifiers to each entity and add the same entity type more than once. Additional identifiers are supported for existing entity types in <strong>Impacted Assets</strong> and <strong>Related Evidence</strong>. For configuration steps and the new identifiers, see <a href="custom-detection-rules#expanded-entity-mapping" data-linktype="relative-path">Expanded entity mapping</a>.</p>
+</li>
+</ul>
+<h2 id="september-2026">September 2026</h2>
+<ul>
+<li><p>(Preview) <strong>Integrated Security Operations Center (ISOC) in Microsoft Defender</strong> brings XDR, SIEM, threat intelligence, automation, and AI capabilities together in the Microsoft Defender portal. Starting September 23, 2026, it's available to eligible Microsoft 365 E5 and E7 customers without an active Microsoft Sentinel workspace. For more information, see <a href="isoc-overview" data-linktype="relative-path">ISOC in Microsoft Defender</a>.</p>
+</li>
+<li><p>(GA) <strong>Identity Security dashboard and Coverage &amp; Maturity</strong>: The Identity Security dashboard provides a centralized view of identity-related security risks and posture across the organization. Coverage &amp; Maturity helps security teams understand how well their identity environment is protected across on-premises, cloud, SaaS, identity providers, and partner technologies, identify coverage and deployment gaps, and prioritize the actions required to improve identity security posture. For more information, see <a href="identity-security/coverage-maturity" data-linktype="relative-path">Coverage &amp; Maturity</a>.</p>
+</li>
+</ul>
+<h2 id="july-2026">July 2026</h2>
+<ul>
+<li><p>(Preview) <strong>AI agent posture risk in Microsoft Defender</strong>: Microsoft Defender now assesses posture risk for AI agents, including enterprise agents and local agents discovered on endpoint devices. Risk levels are based on active risk indicators, such as configuration, access, runtime activity, endpoint and user context, and active alerts. Security teams can use posture risk and recommendations to prioritize risky agents and improve agent security posture. For more information, see <a href="security-for-ai/ai-agent-risk-assessment" data-linktype="relative-path">AI agent posture risk in Microsoft Defender</a>.</p>
+</li>
+<li><p>(GA) The <strong>Domain investigation</strong> page allows you to investigate an Active Directory domain. It shows Active Directory domain security, including domain properties, deployment health, identity summary, service account breakdown, sensitive entities, active recommendations, group policies, and trust relationships. For more information, see <a href="/en-us/defender-for-identity/investigate-domain" data-linktype="absolute-path">Investigate a domain</a>.</p>
+</li>
+<li><p>(Preview) <strong>Threat detection for Microsoft Agent 365 agents</strong>: Microsoft Defender analyzes runtime signals from agent interactions, tool usage, and execution patterns to surface alerts in Microsoft Defender XDR. Detection uses observability data from Microsoft Copilot Studio, Microsoft Foundry, Microsoft 365 Copilot Agent Builder, and agents integrated through the Microsoft Agent 365 SDK. Analysts can investigate alerts through incidents and advanced hunting. For more information, see <a href="security-for-ai/ai-agent-detection-protection" data-linktype="relative-path">Detect and investigate threats to AI agents using Microsoft Defender</a>.</p>
+</li>
+<li><p>(GA) <strong>Real-time protection for Microsoft Agent 365 tooling servers</strong>: Microsoft Defender evaluates tool invocations and responses against security policies and can allow or block interactions with Work IQ MCP and customer MCP tools onboarded to Agent 365. For more information, see <a href="security-for-ai/ai-agent-real-time-protection" data-linktype="relative-path">Protect AI agents in real time using Microsoft Defender</a>.</p>
+</li>
+</ul>
+<h2 id="june-2026">June 2026</h2>
+<ul>
+<li>The <a href="phishing-triage-agent" data-linktype="relative-path">Phishing Triage Agent</a> and <a href="security-alert-triage-agent" data-linktype="relative-path">Security Alert Triage Agent</a> now use the more limited <strong>Email &amp; collaboration content: Emails associated with alerts (read)</strong> permission instead of the broader <strong>Email &amp; Collaboration content: All Emails (read)</strong> permission. This least-privilege permission restricts agent access to only email content associated with alerts, improving the security posture of your agent configuration.</li>
+<li>(Preview) <strong>Entity enrichments with threat intelligence</strong>: Entity pages for IP addresses, domains, URLs, and files now include a <strong>Threat Intelligence Insights</strong> tab that surfaces enrichment data from Microsoft Threat Intelligence directly in the investigation workflow. Enrichments include reputation scores, attributed threat reports, infrastructure relationships, and sandbox analysis, eliminating the need to switch between separate tools during investigations. For more information, see <a href="entity-page-threat-intelligence" data-linktype="relative-path">View threat intelligence in entity pages</a>.</li>
+<li>(Preview) The <strong>Identity Security dashboard</strong> now includes a new <strong>Human identities</strong> card that shows your human identities by source (Entra ID, SaaS, and on-premises), giving you a single view of where your human identities live. For more information, see <a href="/en-us/defender-for-identity/dashboard" data-linktype="absolute-path">Identity Security dashboard</a>.</li>
+<li>(Preview) On the <strong>Coverage and maturity</strong> page, the <strong>Review and improve coverage</strong> side panel for SaaS Identities now includes an <strong>Observed</strong> column and a <strong>Show Only Observed Applications</strong> toggle. By default, the panel shows only SaaS applications detected in your environment. Turn off the toggle to see other supported SaaS applications you can onboard to expand your identity coverage. For more information, see <a href="identity-security/coverage-maturity" data-linktype="relative-path">Coverage and maturity</a>.</li>
+<li>(Preview) Local AI agent discovery on Windows endpoints: as part of the <a href="/en-us/defender-xdr/security-for-ai/defender-security-for-ai" data-linktype="absolute-path">Defender AI agents experience</a>, Microsoft Defender now automatically discovers supported local AI agents running on onboarded Windows devices - including coding agents and IDE extensions, desktop AI assistants, local AI runtimes, and agent platforms. Discovered agents appear as assets in the AI agent inventory, exposure map, and advanced hunting, giving security teams visibility into local AI agent usage across the organization. For more information, see <a href="/en-us/defender-endpoint/discover-local-ai-agents" data-linktype="absolute-path">Discover local AI agents</a>.</li>
+<li>(Preview) Local AI agent runtime protection on Windows endpoints: as part of the <a href="/en-us/defender-xdr/security-for-ai/defender-security-for-ai" data-linktype="absolute-path">Defender AI agents experience</a>, runtime protection for supported local AI agents on Windows endpoints is now available in public preview. Microsoft Defender inspects the agent loop (user prompts, tool calls, and tool responses) and can block risky activity before it executes, helping stop prompt injection and unsafe agent actions at the device level. Blocked and audited events appear as alerts in Microsoft Defender to support incident correlation and investigation workflows. For more information, see <a href="/en-us/defender-endpoint/configure-ai-agent-runtime-protection" data-linktype="absolute-path">Set up AI agent runtime protection with Microsoft Defender for Endpoint</a>.</li>
+<li>(GA) The following advanced hunting schema tables are now generally available:
+<ul>
+<li>The <a href="advanced-hunting-disruptionandresponseevents-table" data-linktype="relative-path">DisruptionAndResponseEvents</a> table contains information about automatic attack disruption events in Microsoft Defender XDR.</li>
+<li>The <a href="advanced-hunting-cloudauditevents-table" data-linktype="relative-path"><code>CloudAuditEvents</code></a> table contains information about cloud audit events for various cloud platforms protected by the organization's Microsoft Defender for Cloud.</li>
+<li>The <a href="advanced-hunting-clouddnsevents-table" data-linktype="relative-path"><code>CloudDnsEvents</code></a> table contains information about DNS activity events from cloud infrastructure environments.</li>
+<li>The <a href="advanced-hunting-cloudprocessevents-table" data-linktype="relative-path"><code>CloudProcessEvents</code></a> table contains information about process events in multicloud hosted environments.</li>
+</ul>
+</li>
+<li>(Preview) The <a href="advanced-hunting-agentsinfo-table" data-linktype="relative-path"><code>AgentsInfo</code></a> table in advanced hunting is now available in preview. The <code>AIAgentsInfo</code> table is transitioning to this new table, which provides a unified schema that supports agent inventory and governance for all agent types, including Copilot Studio, Microsoft Foundry, Microsoft 365 Copilot, third-party, and endpoint-discovered agents. Microsoft Agent 365 customers should use the <code>AgentsInfo</code> table today. The <code>AIAgentsInfo</code> table remains accessible until July 1, 2026. Update your queries to use <code>AgentsInfo</code> before this date. For more information, see <a href="advanced-hunting-schema-changes" data-linktype="relative-path">Advanced hunting schema - Naming changes</a>.</li>
+</ul>
+<h2 id="may-2026">May 2026</h2>
+<ul>
+<li><strong>Microsoft Defender Experts for Servers</strong> and <strong>Microsoft Defender Experts Hunting - Servers</strong> are now offered as standalone offerings for customers who wish to avail managed extended detection and response and threat hunting services for their on-premises and multicloud servers protected by Microsoft Defender for Cloud. These services were previously offered as add-ons to Microsoft Defender Experts MDR and Microsoft Defender Experts Hunting, respectively. <a href="defender-experts/defender-experts-servers-overview" data-linktype="relative-path">Learn more.</a></li>
+<li>(Preview) <a href="automatic-attack-disruption" data-linktype="relative-path">Automatic attack disruption</a> can now isolate compromised devices from the network when high-confidence incident analysis indicates the device is being used as an active foothold. Isolation blocks attacker communication and lateral movement while keeping the device connected to security services. The action is time-limited, scoped to devices involved in the incident, and can be released by security operators at any time. <a href="/en-us/defender-endpoint/respond-machine-alerts#isolate-device-automatic-attack-disruption" data-linktype="absolute-path">Learn more</a></li>
+<li>In advanced hunting, the <strong>Take action</strong> wizard now lets customers allow or block top-level domains and files attachment hashes in emails based on query results. <a href="advanced-hunting-take-action#take-various-actions-on-emails" data-linktype="relative-path">Learn more</a>.</li>
+<li>The <a href="advanced-hunting-graph" data-linktype="relative-path">hunting graph</a> in advanced hunting now includes new identity-focused predefined scenarios. These scenarios help you discover attack paths, privilege escalation routes, and credential access risks across on-premises and cloud environments, including Kerberoast and AS-REP roast paths, domain compromise routes, OAuth application risks, and guest user access to cloud resources.</li>
+<li><a href="security-copilot-in-microsoft-365-defender#microsoft-security-copilot-integration-in-microsoft-defender" data-linktype="relative-path">Defender Chat experience</a> (Preview) is an open prompt chat assistant built into Microsoft Defender. It helps SOC analysts investigate threats, explore incidents, and answer security questions in plain language, without needing to navigate multiple screens or write complex queries.</li>
+</ul>
+
+<!-- trimmed -->
+</main>
+</body></html>

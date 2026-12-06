@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="ms.date" content="2026-12-03T00:00:00Z" />
+<meta name="updated_at" content="2026-12-04T01:04:00Z" />
+<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/businessapps-copilot-docs-pr/blob/live/copilot-studio/whats-new.md" />
+</head><body>
+<main
+					id="main"
+					role="main"
+					class="layout-body-main "
+					data-bi-name="content"
+					lang="en-us"
+					dir="ltr"
+				>
+					
+			<div
+		id="ms--content-header"
+		class="content-header default-focus border-bottom-none"
+		data-bi-name="content-header"
+	>
+		<div class="content-header-controls margin-xxs margin-inline-sm-tablet">
+			<button
+				type="button"
+				class="contents-button button button-sm margin-right-xxs"
+				data-bi-name="contents-expand"
+				aria-haspopup="true"
+				data-contents-button
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-menu"></span></span>
+				<span class="contents-expand-title"> Table of contents </span>
+			</button>
+			<button
+				type="button"
+				class="ap-collapse-behavior ap-expanded button button-sm"
+				data-bi-name="ap-collapse"
+				aria-controls="action-panel"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-exit-mode"></span></span>
+				<span>Exit editor mode</span>
+			</button>
+		</div>
+	</div> 
+		<div
+			id="action-panel"
+			role="region"
+			aria-label="Action Panel"
+			class="action-panel"
+			tabindex="-1"
+		></div>
+	
+			<div
+				data-main-column
+				class="reading-width margin-inline-auto layout-padding padding-top-none padding-top-sm-tablet padding-bottom-sm"
+			>
+				<div>
+					
+		<div id="article-header" class="background-color-body margin-bottom-xs display-none-print">
+			<div class="display-flex align-items-center justify-content-space-between">
+				
+		<details
+			id="article-header-breadcrumbs-overflow-popover"
+			class="popover popover-left"
+			data-for="article-header-breadcrumbs"
+		>
+			<summary
+				class="button button-clear button-primary button-sm inner-focus"
+				aria-label="All breadcrumbs"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-more"></span>
+				</span>
+			</summary>
+			<div id="article-header-breadcrumbs-overflow" class="popover-content"></div>
+		</details>
+
+		<bread-crumbs
+			id="article-header-breadcrumbs"
+			role="group"
+			aria-label="Breadcrumbs"
+			data-test-id="article-header-breadcrumbs"
+			class="overflow-hidden flex-grow-1 margin-right-sm margin-right-md-tablet margin-right-lg-desktop margin-left-negative-xxs padding-left-xxs"
+		></bread-crumbs>
+	 
+		<div
+			id="article-header-page-actions"
+			class="opacity-none margin-left-auto display-flex flex-wrap-no-wrap align-items-stretch"
+		>
+			
+		<button
+			class="button button-sm border-none inner-focus display-none-tablet flex-shrink-0 "
+			data-bi-name="ask-learn-assistant-entry"
+			data-test-id="ask-learn-assistant-modal-entry-mobile"
+			data-ask-learn-modal-entry
+			
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-none display-inline-flex-tablet display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-modal-entry-tablet"
+			data-ask-learn-modal-entry
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-flyout-entry"
+			data-ask-learn-flyout-entry
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	 
+
+			<details class="popover popover-right" id="article-header-page-actions-overflow">
+				<summary
+					class="justify-content-flex-start button button-clear button-sm button-primary inner-focus"
+					aria-label="More actions"
+					aria-expanded="false"
+					title="More actions"
+				>
+					<span class="icon" aria-hidden="true">
+						<span class="docon docon-more-vertical"></span>
+					</span>
+				</summary>
+				<div class="popover-content">
+					
+		<button
+			type="button"
+			id="ms--focus-mode-button"
+			data-focus-mode
+			data-bi-name="focus-mode-entry"
+			data-page-action-item="overflow-all"
+			data-popover-close
+			class="button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus display-none display-inline-flex-tablet"
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-glasses"></span>
+			</span>
+			<span>Reading mode</span>
+		</button>
+	 
+		<button
+			data-page-action-item="overflow-mobile"
+			type="button"
+			class="display-block-layout-menu-collapsed button-block button-sm inner-focus button button-clear display-none-tablet justify-content-flex-start text-align-left"
+			data-bi-name="contents-expand"
+			data-contents-button
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true"
+				><span class="docon docon-editor-list-bullet"></span
+			></span>
+			<span class="contents-expand-title">Table of contents</span>
+		</button>
+	 
+		<a
+			id="lang-link-overflow"
+			class="button-sm inner-focus button button-clear button-block justify-content-flex-start text-align-left"
+			data-bi-name="language-toggle"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-read-in-link
+			href="#"
+			hidden
+		>
+			<span class="icon" aria-hidden="true" data-read-in-link-icon>
+				<span class="docon docon-locale-globe"></span>
+			</span>
+			<span data-read-in-link-text>Read in English</span>
+		</a>
+	
+					
+		<button
+			type="button"
+			class="collection button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus"
+			data-list-type="collection"
+			data-bi-name="collection"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="collection-status">Add</span>
+		</button>
+	 
+		<button
+			type="button"
+			class="collection button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+			data-list-type="plan"
+			data-bi-name="plan"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="plan-status">Add to Plans</span>
+		</button>
+	 
+					
+		<a
+			data-contenteditbtn
+			class="button button-clear button-block button-sm inner-focus justify-content-flex-start text-align-left text-decoration-none"
+			data-bi-name="edit"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			hidden
+			href=""
+			data-original_content_git_url="https://github.com/MicrosoftDocs/businessapps-copilot-docs-pr/blob/live/copilot-studio/whats-new.md"
+			data-original_content_git_url_template="{repo}/blob/{branch}/copilot-studio/whats-new.md"
+			data-pr_repo=""
+			data-pr_branch=""
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-edit-outline"></span>
+			</span>
+			<span>Edit</span>
+		</a>
+	  
+		<hr class="margin-block-xxs" />
+		
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="copy-markdown"
+					data-page-action-item="overflow-all"
+					data-copy-markdown
+					data-copy-state="idle"
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span data-show-when="idle" class="docon docon-code-lang"></span>
+						<span data-show-when="loading" class="loader" hidden></span>
+						<span data-show-when="success" class="docon docon-check-mark" hidden></span>
+					</span>
+					<span>Copy Markdown</span>
+				</button>
+		   
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="print"
+					data-page-action-item="overflow-all"
+					data-popover-close
+					data-print-page
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span class="docon docon-print"></span>
+					</span>
+					<span>Print</span>
+				</button>
+		  
+	
+				</div>
+			</details>
+		</div>
+	
+			</div>
+		</div>
+	  
+		<!-- privateUnauthorizedTemplate is hidden by default -->
+		<div unauthorized-private-section data-bi-name="permission-content-unauthorized-private" hidden>
+			<hr class="hr margin-top-xs margin-bottom-sm" />
+			<div class="notification notification-info">
+				<div class="notification-content">
+					<p class="margin-top-none notification-title">
+						<span class="icon" aria-hidden="true"
+							><span class="docon docon-exclamation-circle-solid"></span
+						></span>
+						<span>Note</span>
+					</p>
+					<p class="margin-top-none authentication-determined not-authenticated">
+						Access to this page requires authorization. You can try <a class="docs-sign-in" href="#" data-bi-name="permission-content-sign-in">signing in</a> or <a  class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+					<p class="margin-top-none authentication-determined authenticated">
+						Access to this page requires authorization. You can try <a class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	
+					<div class="content"><h1 id="whats-new-in-copilot-studio">What's new in Copilot Studio</h1></div>
+					
+		<div
+			id="article-metadata"
+			data-bi-name="article-metadata"
+			data-test-id="article-metadata"
+			class="page-metadata-container display-flex gap-xxs justify-content-space-between align-items-center flex-wrap-wrap"
+		>
+			 
+				<div
+					id="user-feedback"
+					class="margin-block-xxs display-none display-none-print"
+					hidden
+					data-hide-on-archived
+				>
+					
+		<button
+			id="user-feedback-button"
+			data-test-id="conceptual-feedback-button"
+			class="button button-sm button-clear button-primary display-none"
+			type="button"
+			data-bi-name="user-feedback-button"
+			data-user-feedback-button
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-like"></span>
+			</span>
+			<span>Feedback</span>
+		</button>
+	
+				</div>
+		  
+		</div>
+	 
+		<div data-id="ai-summary" class="display-none-print">
+			<div id="ms--ai-summary-cta" class="margin-top-xs display-flex align-items-center">
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-sparkle-fill gradient-text-vivid"></span>
+				</span>
+				<button
+					id="ms--ai-summary"
+					type="button"
+					class="tag tag-sm tag-suggestion margin-left-xxs"
+					data-test-id="ai-summary-cta"
+					data-bi-name="ai-summary-cta"
+					data-an="ai-summary"
+				>
+					<span class="ai-summary-cta-text">
+						Summarize this article for me
+					</span>
+				</button>
+			</div>
+			<!-- Slot where the client will render the summary card after the user clicks the CTA -->
+			<div id="ms--ai-summary-header" class="margin-top-xs"></div>
+		</div>
+	 
+		<nav
+			id="center-doc-outline"
+			class="doc-outline display-none-desktop display-none-print margin-bottom-sm"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h2 id="ms--in-this-article" class="title is-6 margin-block-xs">
+				In this article
+			</h2>
+		</nav>
+	 <div class="content"><p>This article provides resources to learn about new features in Copilot Studio.</p>
+<h2 id="released-versions">Released versions</h2>
+<p>Get an overview of new capabilities in the <a href="https://www.microsoft.com/microsoft-365/roadmap#Roadmap" data-linktype="external">Roadmap</a>. You can filter for products and specific areas and learn what's coming when.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Releases roll out over several days. New or updated functionality might not appear immediately.</p>
+</div>
+<h2 id="notable-changes">Notable changes</h2>
+<p>The following sections list features released in the past months, with links to related information.</p>
+<h3 id="november-2026">November 2026</h3>
+<ul>
+<li><p>Use <a href="agents-experience/task-agents-overview" data-linktype="relative-path">task agents</a> with agents powered by the Microsoft Copilot harness to delegate focused research, analysis, or review without creating a separate connected agent for each assignment.</p>
+</li>
+<li><p>(Preview) Define <a href="workflows-experience/agent-success-criteria" data-linktype="relative-path">success criteria</a> for inline agents in workflows to check whether their work meets your goals, review individual run results, and track pass rates over time.</p>
+</li>
+<li><p>Configure <a href="configure-sharing-agents-embedded-maker-credentials" data-linktype="relative-path">sharing controls for agents with embedded maker credentials</a> to warn makers about unsafe credential use or block applicable sharing and publishing paths. The controls apply per environment and don't retroactively unshare existing agents.</p>
+</li>
+<li><p>(General availability) Connect voice agents powered by the Customer Conversation harness or the standard harness to <a href="voice-teams-phone-agent" data-linktype="relative-path">Teams Phone Agent</a> to handle specialized call workflows with a seamless handoff to your custom agent. Japan is now a supported region for this integration on the standard harness.</p>
+</li>
+<li><p>(General availability) Use <a href="agents-experience/memory-overview" data-linktype="relative-path">memory</a> with agents powered by the Microsoft Copilot harness to carry preferences, corrections, and context into later conversations, so users don't need to repeat themselves. General availability is rolling out, and memory might still be in preview in some regions.</p>
+</li>
+<li><p>(General availability) Create <a href="apps-experience/apps-overview" data-linktype="relative-path">apps</a> by describing your business needs in natural language, then refine them through conversation before publishing and sharing them. Your apps follow the data and sharing policies your admin sets for their environment.</p>
+</li>
+</ul>
+<h3 id="october-2026">October 2026</h3>
+<ul>
+<li><p>(Preview) Build agents powered by the new <a href="agents-experience/overview-customer-conversation" data-linktype="relative-path">Customer Conversation harness</a> to handle customer-facing conversations over speech and chat, with specialized sub-agents that can escalate unresolved issues to a human representative, similar to a contact center. Start <a href="agents-experience/build-new-agent-customer-conversation#create-from-copilot-studio-or-the-microsoft-contact-center-intelligence-portal" data-linktype="relative-path">building from Copilot Studio or the Microsoft Contact Center Intelligence portal</a>—both use the same authoring experience, but only the portal lets you connect the agent to a live contact center. Agents on this harness use Copilot Credits for usage-based billing.</p>
+</li>
+<li><p>Control which <a href="choose-knowledge-sources" data-linktype="relative-path">knowledge sources</a> makers can add to their agents from the Power Platform admin center. Restrict access to local file uploads, SharePoint and OneDrive, or public websites—independently or together—to match your organization's data governance policies.</p>
+</li>
+<li><p>(General availability) Use <a href="agents-experience/add-work-iq" data-linktype="relative-path">Work IQ</a>, now added by default to every new agent powered by the Microsoft Copilot harness, to ground your agent's responses in real-time context from your organization's files, emails, meetings, and chats. Write operations are enabled by default, subject to your organization's permissions and policies.</p>
+</li>
+<li><p>Keep your agent on its current AI model for up to 30 days after Copilot Studio <a href="authoring-retired-model" data-linktype="relative-path">upgrades it to a new default</a>, giving you time to test and migrate before support for the retired model ends.</p>
+</li>
+<li><p>Connect MCP-compatible tools, like Visual Studio Code and GitHub Copilot CLI, to <a href="agents-experience/copilot-studio-mcp" data-linktype="relative-path">Copilot Studio MCP</a> so you can create, test, deploy, and monitor your agents and workflows without leaving the tool you already use.</p>
+</li>
+<li><p>(Preview) Ask Copilot Studio to <a href="upgrade-to-github-copilot-from-standard-harness" data-linktype="relative-path">upgrade an agent</a> from the standard harness to the Microsoft Copilot harness. The upgrade carries over instructions, tools, and prompts, rebuilds topics as skills or workflows, and gives you a migration report showing what came over, what needs attention, and what was skipped.</p>
+</li>
+<li><p>(Preview) Connect external clients to your agent with the new <a href="agents-experience/publication-channels-mcp-agent-to-agent" data-linktype="relative-path">MCP and Agent2Agent (A2A) channels</a>. Expose your agent as a remote MCP server or A2A agent so other tools, IDEs, and orchestrators can call it, authenticated with Microsoft Entra ID.</p>
+</li>
+<li><p>Add <a href="agents-experience/knowledge-sources-overview" data-linktype="relative-path">OneDrive for Business</a> as a knowledge source for your agent, with support for Microsoft Purview sensitivity labels. The Add knowledge dialog also suggests relevant sources and uses SharePoint document titles to improve how your agent finds answers.</p>
+</li>
+<li><p>(Preview) Browse and add <a href="agents-experience/skills-manage" data-linktype="relative-path">marketplace-shared skills</a> to your agent, and share your own skills with specific people or your whole organization. Recipients get notified when you update a shared skill.</p>
+</li>
+<li><p>(Preview) Give your agent <a href="agents-experience/authoring-agent-account" data-linktype="relative-path">its own account</a>, with a Microsoft Entra ID, mailbox, and presence in Microsoft Teams and your organization's directory. Your agent can then take a business process from start to finish, responding to email, Teams messages, and Office comments with its own identity.</p>
+</li>
+<li><p>(Preview) Add <a href="agents-experience/authoring-add-event-trigger" data-linktype="relative-path">triggers</a> to run your agent autonomously when an event happens in a connected service, such as a new SharePoint item, an incoming email, or a scheduled time. Share the autonomous agent with others so they can run it with their own credentials.</p>
+</li>
+<li><p>Connected agents now support more options:</p>
+<ul>
+<li>Connect agents hosted in <a href="agents-experience/authoring-add-other-agents" data-linktype="relative-path">Microsoft Foundry</a> or built with the Microsoft 365 Agents SDK, in addition to other Copilot Studio agents.</li>
+<li>(Preview) Add an <a href="agents-experience/add-agent-to-agent" data-linktype="relative-path">Agent2Agent (A2A) agent</a> as a connected agent to delegate tasks to agents built outside Copilot Studio.</li>
+</ul>
+</li>
+<li><p>Use <a href="authoring-select-agent-model" data-linktype="relative-path">GPT-5.5 Chat</a> as the new default model for agents on the standard harness. Claude Opus 4.8 is now generally available, and GPT-5.3 Chat is available in preview.</p>
+</li>
+<li><p>(Preview) Configure a <a href="configure-privacy-statement-link" data-linktype="relative-path">privacy statement link</a> that appears at the start of agent conversations, so users can review your organization's privacy policy before they chat with your agent.</p>
+</li>
+<li><p>Starting October 23, 2026, you can no longer connect new agents to <a href="publication-add-bot-to-whatsapp" data-linktype="relative-path">WhatsApp</a> through the Azure Communication Services-based channel. Agents already connected before that date continue to work.</p>
+</li>
+</ul>
+<h3 id="september-2026">September 2026</h3>
+<ul>
+<li><p>Add an <a href="workflows-experience/extract-node-workflow" data-linktype="relative-path">extract node</a> to a workflow to pull named values and tables out of documents, such as invoices, contracts, and financial statements, so later steps can use the extracted data.</p>
+</li>
+<li><p>(Preview) Add a <a href="workflows-experience/microsoft-365-copilot-node-workflow" data-linktype="relative-path">Copilot node</a> to a workflow to run Copilot Chat or a Cowork task, grounded in the connected user's mail, files, calendar, and chats, and to call agents like Researcher and Analyst or your own Agent Builder agents.</p>
+</li>
+<li><p>Choose a <a href="agents-experience/authoring-agent-model-availability" data-linktype="relative-path">model</a> for your agent powered by the Microsoft Copilot harness from a simple dropdown menu, and try out experimental models early to evaluate them before they're production-ready.</p>
+</li>
+<li><p>Configure a <a href="analytics-agent-evaluation-overview#content-safety" data-linktype="relative-path">content safety test method</a> to evaluate your agent's responses for potentially harmful content, such as hateful, sexual, violent, or self-harm content, with configurable severity thresholds.</p>
+</li>
+<li><p>(General availability) <a href="agents-experience/attachments-overview" data-linktype="relative-path">Attach files</a> to a conversation so your agent can read, summarize, or otherwise reason over them, now expanded to support Excel, PowerPoint, and Word files.</p>
+</li>
+<li><p>Add <a href="agents-experience/knowledge-add-dataverse-tables" data-linktype="relative-path">Dataverse tables</a> as a knowledge source to ground your agent in your organization's Dataverse data, including (preview) unstructured reasoning over Multiline Text and File columns so your agent can find answers in notes, descriptions, and attached documents, not just structured fields.</p>
+</li>
+</ul>
+<h3 id="august-2026">August 2026</h3>
+<ul>
+<li><p>Learn about <a href="agents-experience/billing-credit-overview" data-linktype="relative-path">usage-based billing</a> for agents, workflows, and apps powered by the Microsoft Copilot harness, measured in Copilot Credits. <a href="agents-experience/billing-manage-buy-credits" data-linktype="relative-path">Purchase and manage your Copilot Credits</a> through pay-as-you-go or one-year prepaid plans in the Power Platform admin center.</p>
+</li>
+<li><p>(Preview) Connect your agent to <a href="agents-experience/fabric-iq-connect" data-linktype="relative-path">Fabric IQ</a> to ground responses in business data and analytics from Microsoft Fabric, generating insights grounded in your organization's semantic model.</p>
+</li>
+<li><p>Onboard to <a href="security-and-governance" data-linktype="relative-path">Microsoft Agent 365</a> for centralized governance of Copilot Studio agents, including identity representation in Microsoft Entra, Conditional Access and access governance workflows, and centralized observability across your agents.</p>
+</li>
+<li><p><a href="image-render-embedded-url" data-linktype="relative-path">Control image rendering and embedded URLs</a> in agent responses to help protect users from untrusted or potentially harmful content, configurable per environment or environment group in the Power Platform admin center.</p>
+</li>
+<li><p>Add <a href="agents-experience/knowledge-add-azure-sql-tables" data-linktype="relative-path">Azure SQL tables</a> as a knowledge source to ground your agent in structured data from your Azure SQL database or SQL Server, so it can answer questions directly from your business data.</p>
+</li>
+<li><p>(Preview) Add <a href="agents-experience/add-work-iq" data-linktype="relative-path">Work IQ</a> to your agents to ground them in real-time, shared context across your organization, connecting signals from files, emails, meetings, chats, and Business Applications across Microsoft 365.</p>
+</li>
+</ul>
+<h3 id="july-2026">July 2026</h3>
+<ul>
+<li><p>Starting in July 2026, Copilot Studio automatically creates a <a href="admin-use-entra-agent-identities" data-linktype="relative-path">Microsoft Entra Agent ID</a> for every new agent, and you can no longer opt out at the environment level.</p>
+</li>
+<li><p>(Preview) Add a <a href="agents-experience/tools-add-workflow" data-linktype="relative-path">workflow</a> or <a href="agents-experience/tools-add-mcp-server" data-linktype="relative-path">MCP server</a> as a tool for agents powered by the Microsoft Copilot harness to extend your agent with multistep automated processes or external services.</p>
+</li>
+<li><p>(Preview) Submit your <a href="mcp-certification" data-linktype="relative-path">MCP server for Microsoft certification</a> to give customers and administrators confidence that it meets Microsoft's expectations for reliability, security, compliance, and responsible operation.</p>
+</li>
+<li><p>Deploy the same <a href="voice-realtime-voice-agents" data-linktype="relative-path">real-time agent</a> across voice and digital messaging channels (digital messaging in preview) for consistent, natural, context-aware conversations. Use the <a href="voice-realtime-configure" data-linktype="relative-path">GPT-5-Chat (Preview)</a> model for greater voice customization and deployment flexibility, and <a href="voice-realtime-monitor-application-insights" data-linktype="relative-path">monitor real-time agents</a> with Application Insights.</p>
+</li>
+<li><p>(Preview) Export <a href="advanced-environment-level-agent-telemetry" data-linktype="relative-path">environment-level agent telemetry</a> to Azure Application Insights through the Power Platform admin center.</p>
+</li>
+<li><p>(Preview) Let users <a href="agents-experience/attachments-overview" data-linktype="relative-path">attach files</a> to a conversation and view <a href="agents-experience/created-files-overview" data-linktype="relative-path">files your agent creates</a> during a conversation, for agents powered by the Microsoft Copilot harness.</p>
+</li>
+</ul>
+<h3 id="june-2026">June 2026</h3>
+<ul>
+<li><p>(Production-ready preview) Use the new experience in Copilot Studio to build agents. The Microsoft Copilot harness uses an enhanced orchestration runtime for improved response quality and reasoning, available alongside the standard harness.</p>
+</li>
+<li><p>Use <a href="agents-experience/add-work-iq" data-linktype="relative-path">Work IQ</a> for agents powered by the Microsoft Copilot harness to connect your agent to organizational data, giving it access to emails, calendar events, files, Teams messages, and people information.</p>
+</li>
+<li><p>Build and reuse <a href="agents-experience/skills-overview" data-linktype="relative-path">skills</a> for agents powered by the Microsoft Copilot harness to extend your agent's capabilities with modular, self-contained sets of instructions. Create a skill once, add it to multiple agents, and export it as a Markdown file or package to share with others.</p>
+</li>
+<li><p>Turn on <a href="agents-experience/memory-overview" data-linktype="relative-path">memory</a> for agents powered by the Microsoft Copilot harness to give your agent persistent context across interactions. It captures user preferences and patterns, stores them per user, and applies them to deliver more relevant and personalized responses over time.</p>
+</li>
+<li><p>(General availability) Use the <a href="mcp-windows-365-agents-work-iq" data-linktype="relative-path">Windows 365 for Agents MCP server</a> to give your agents full operational control of a Windows 365 cloud PC, including desktop interaction, browser automation, and semantic UI inspection.</p>
+</li>
+<li><p>Use <a href="authoring-condition-groups" data-linktype="relative-path">condition groups</a> to manage multiple conditions in a single Message, Question, or prompt node, reducing branching and making topic flows easier to review and maintain.</p>
+</li>
+<li><p>(Preview) Integrate <a href="voice-teams-phone-agent" data-linktype="relative-path">voice agents with Teams Phone Agent</a> to handle specialized call workflows like billing, prescription refills, and order status, with a seamless handoff between Teams Phone Agent and your custom voice agent.</p>
+</li>
+<li><p>(Preview) Connect <a href="agents-experience/authoring-add-other-agents" data-linktype="relative-path">other agents</a> to your agent powered by the Microsoft Copilot harness so it can delegate requests to specialized agents, letting you build modular solutions with a single front-door agent routing to the right specialist.</p>
+</li>
+<li><p>(Preview) Connect your agent to <a href="agents-experience/foundry-iq-connect" data-linktype="relative-path">Foundry IQ</a> for agents powered by the Microsoft Copilot harness to ground responses in a knowledge base already built and tuned in Azure AI Foundry.</p>
+</li>
+<li><p>(General availability) Select <a href="authoring-select-agent-model" data-linktype="relative-path">Claude Sonnet 5 or GPT-5.5 Chat</a> as your agent's primary AI model for improved response quality and reasoning.</p>
+</li>
+</ul>
+<h3 id="may-2026">May 2026</h3>
+<ul>
+<li><p>(General availability) <a href="computer-use" data-linktype="relative-path">Computer use</a> is now generally available, letting your agents automate web and desktop apps by controlling browsers and desktop applications on behalf of users.</p>
+</li>
+<li><p>Add a <a href="prompt-node-workflow" data-linktype="relative-path">prompt node</a> to an agent flow to make a single AI call with dynamic content and model selection, useful for scenarios like translation and structured data extraction.</p>
+</li>
+<li><p>Add a <a href="workflows-experience/microsoft-365-copilot-node-workflow" data-linktype="relative-path">Microsoft 365 Copilot node</a> to a workflow to send prompts to Microsoft 365 Copilot or a specific agent, enabling automation scenarios like research and audit drafting.</p>
+</li>
+<li><p>Configure <a href="voice-consent-based-record" data-linktype="relative-path">consent-based recording</a> on voice-enabled agents to ask callers for consent before recording, with configurable compliance behavior and retention settings.</p>
+</li>
+<li><p>Use the <a href="admin-agent-inventory" data-linktype="relative-path">agent inventory schema</a> to discover and audit all Copilot Studio agents in your organization from the admin center, API, or Azure Resource Graph.</p>
+</li>
+<li><p>(Preview) Review <a href="authoring-agent-status" data-linktype="relative-path">agent readiness and issue status</a> from a consolidated status page that surfaces publishing errors, runtime issues, and configuration blocks with severity levels.</p>
+</li>
+<li><p>Use <a href="flow-asynchronous-response" data-linktype="relative-path">asynchronous responses</a> for agent flows to let long-running processes exceed the two-minute limit and return results to the agent when they complete.</p>
+</li>
+<li><p>(Preview) Automatically create <a href="admin-use-entra-agent-identities" data-linktype="relative-path">Microsoft Entra Agent IDs</a> for each of your agents to scope connector permissions, Conditional Access policies, and DLP governance to individual agents.</p>
+</li>
+<li><p>(Preview) Add <a href="computer-use-standalone" data-linktype="relative-path">computer use standalone tools</a> to agents and agent flows for modular, reusable UI automation with built-in governance, model selection, and observability.</p>
+</li>
+<li><p>(Preview) Choose <a href="authoring-select-external-response-model" data-linktype="relative-path">Mistral Medium 3.5</a> as the primary AI model for your agent, now available as an experimental option alongside Anthropic, xAI, and other supported providers.</p>
+</li>
+</ul>
+<h3 id="april-2026">April 2026</h3>
+<ul>
+<li><p>Configure <a href="voice-hold-resume" data-linktype="relative-path">hold and resume</a> for voice-enabled agents to pause mid-conversation and resume where you left off, giving users a more natural calling experience.</p>
+</li>
+<li><p>(Preview) Build and deploy <a href="voice-realtime-voice-agents" data-linktype="relative-path">real-time voice agents</a> for Copilot Studio and Dynamics 365 Contact Center, with support for NLU, multilingual conversations, knowledge integration, security settings, and voice tuning settings like speech sensitivity and silence detection. Configure and <a href="voice-realtime-test" data-linktype="relative-path">test your real-time voice agent</a> directly in Copilot Studio, then <a href="voice-realtime-publish" data-linktype="relative-path">publish it</a> to your telephony channel.</p>
+</li>
+<li><p>Trigger agent evaluations automatically using the <a href="analytics-agent-evaluation-automate-tools" data-linktype="relative-path">Copilot Studio connector</a> with Power Automate, reducing manual effort in your testing workflow.</p>
+</li>
+<li><p>(Preview) Run <a href="analytics-agent-evaluation-rest-api" data-linktype="relative-path">automated agent evaluations from a REST API</a> using the Power Platform API to integrate evaluation into CI/CD and custom automation pipelines.</p>
+</li>
+<li><p>Use the <a href="agent-usage-estimator" data-linktype="relative-path">agent usage estimator</a> to forecast Copilot credit consumption across Copilot Studio and Dynamics 365 agents before deploying at scale.</p>
+</li>
+<li><p>(Preview) Analyze your agent with <a href="analytics-custom-metrics" data-linktype="relative-path">custom metrics</a> by describing a business-specific outcome in natural language. Copilot Studio generates classification or numeric scoring criteria and calculates the results alongside built-in analytics.</p>
+</li>
+<li><p>(General availability) Connect agents to other agents using the <a href="authoring-add-other-agents" data-linktype="relative-path">agent-to-agent (A2A) protocol</a>.</p>
+</li>
+<li><p>(Preview) Add a <a href="publication-agent-display-name-suffix" data-linktype="relative-path">display name suffix</a> to identify agents across environments in Teams and Microsoft 365 Copilot using environment variables.</p>
+</li>
+<li><p>(Preview) Use <a href="authoring-select-agent-model" data-linktype="relative-path">GPT-5.5 Reasoning (Deep)</a> as an experimental model for agents requiring deep analytical reasoning.</p>
+</li>
+<li><p>Share <a href="analytics-overview" data-linktype="relative-path">analytics access</a> with colleagues using the new Analytics Viewer role, without granting broader maker permissions.</p>
+</li>
+</ul>
+<h3 id="march-2026">March 2026</h3>
+<ul>
+<li><p>(Preview) Use <a href="use-work-iq" data-linktype="relative-path">Work IQ</a> tools to connect Microsoft 365 Copilot and your agents to the Work IQ service. By using this connection, you can access real-time work insights and context from Microsoft 365 files, emails, meetings, chats, and more.</p>
+</li>
+<li><p>View and filter detailed lists of <a href="analytics-question-reaction-lists" data-linktype="relative-path">user questions and reactions</a> from your agent's conversations. Use this data to identify gaps, create evaluation test sets, and export data for further analysis.</p>
+</li>
+<li><p>For users with Bot transcript viewer privileges, <a href="analytics-transcripts-studio#work-with-session-transcripts" data-linktype="relative-path">downloaded session transcripts</a> from Copilot Studio now include session-level customer satisfaction (CSAT) values.</p>
+</li>
+<li><p>For users with Bot transcript viewer privileges, after you filter your list of questions or reactions, you can <a href="analytics-drill-down-lists#download-underlying-data-to-a-csv-file" data-linktype="relative-path">download the filtered questions or reactions to a .csv file</a>.</p>
+</li>
+<li><p>Use the <a href="prompt-assistant" data-linktype="relative-path">Prompt assistant</a> in Prompt builder to draft prompts faster with GPT model–powered suggestions. This feature reduces the time needed to craft effective prompts.</p>
+</li>
+<li><p>Add <a href="knowledge-bing-custom-search" data-linktype="relative-path">Bing Custom Search</a> as a knowledge source to ground your agent's responses in a curated, scoped web index by using a Custom Configuration ID.</p>
+</li>
+<li><p>Configure <a href="voice-post-call-actions" data-linktype="relative-path">post-call action topics</a> for voice-enabled agents to trigger backend actions automatically after a call ends, based on how the conversation concluded.</p>
+</li>
+<li><p>Configure <a href="voice-random-message-selection" data-linktype="relative-path">reprompt messages</a> in Question nodes with randomization support to improve conversation recovery for retry prompts, entity recognition failures, and voice scenarios.</p>
+</li>
+<li><p>Apply <a href="adaptive-card-accessibility-tips" data-linktype="relative-path">accessibility best practices for Adaptive Cards</a> to support screen readers, keyboard navigation, and Teams-specific scenarios. These practices help you build more inclusive agent experiences.</p>
+</li>
+<li><p>Agent evaluations are now generally available (GA). You can validate agent performance using customizable test sets to help identify strengths and areas for improvement across diverse scenarios.</p>
+</li>
+<li><p>Create <a href="analytics-agent-evaluation-multi-turn" data-linktype="relative-path">multi‑turn conversation tests</a> in Copilot Studio to evaluate how agents perform across realistic dialog flows instead of single‑turn interactions.</p>
+</li>
+<li><p>ChatGPT‑5 is now <a href="authoring-select-agent-model" data-linktype="relative-path">generally available globally</a> (excluding GCC environments) for use in production agents.</p>
+</li>
+<li><p>Claude Sonnet 4.5, Claude Sonnet 4.6, and Claude Opus are now generally available globally (excluding GCC environments). Use these models to optimize reasoning depth, quality, latency, and cost for your agents. Availability of some models might require data processing and storage outside of your organization's geographical boundaries. Learn more in <a href="authoring-select-external-response-model" data-linktype="relative-path">Choose an external model as the primary AI model</a>.</p>
+</li>
+<li><p>Use an <a href="agent-node-workflow" data-linktype="relative-path">agent node</a> to call a Copilot Studio agent from an agent flow.</p>
+</li>
+</ul>
+<h3 id="february-2026">February 2026</h3>
+<ul>
+<li><p>Improved agent responses for ticket‑based Microsoft 365 Graph <a href="advanced-connectors" data-linktype="relative-path">connectors</a>. Agents more accurately retrieve <a href="/en-us/connectors/service-now/" data-linktype="absolute-path">ServiceNow</a> tickets and <a href="/en-us/connectors/visualstudioteamservices/" data-linktype="absolute-path">Azure DevOps</a> work items and generate clear, actionable summaries, which improves workflow reliability, and time to value.</p>
+</li>
+<li><p>Select Claude Sonnet 4.5 (beta) for <a href="computer-use" data-linktype="relative-path">Computer Use</a> agents. This model improves nuanced decision‑making for complex tasks, increasing reliability, and success rates for advanced uses.</p>
+</li>
+<li><p>Enhancements to the <a href="prompts-overview" data-linktype="relative-path">prompt builder</a> include:</p>
+<ul>
+<li>Configure <a href="prompt-model-settings" data-linktype="relative-path">content moderation sensitivity per prompt</a> to control how hate/fairness, sexual, violence, and self‑harm content is filtered—supporting regulated and document‑processing scenarios with low or high sensitivity settings for managed models.</li>
+<li>Optimize <a href="prompt-model-settings" data-linktype="relative-path">prompts</a> with new Claude models by choosing Claude Opus 4.6 or Claude Sonnet 4.5, enabling fine‑grained control over reasoning depth, quality, latency, and cost per prompt.</li>
+<li><a href="nlu-generative-answers-prompt-modification" data-linktype="relative-path">Edit prompt instructions and settings inline</a> in agent tool details, bringing model selection, inputs, knowledge, and testing into a single, streamlined authoring experience.</li>
+</ul>
+</li>
+</ul>
+<h3 id="january-2026">January 2026</h3>
+<ul>
+<li><p>(Preview) New enhancements to agent evaluations:</p>
+<ul>
+<li>Provide real‑time <a href="analytics-agent-evaluation-results#see-and-rate-a-detailed-analysis-for-a-test-case" data-linktype="relative-path">thumbs‑up/down feedback</a> on evaluation results to verify grading performance and drive ongoing improvements to evaluation reliability.</li>
+<li>View your agent's sequence of inputs, decisions, and outputs with <a href="analytics-agent-evaluation-results#see-and-rate-a-detailed-analysis-for-a-test-case" data-linktype="relative-path">activity maps</a> so you can quickly diagnose issues and get clearer insight into how your agent behaves at runtime.</li>
+<li>Use a validated <a href="analytics-agent-evaluation-create#create-a-test-set-file-to-import" data-linktype="relative-path">CSV template</a> to create test sets, reducing formatting errors, and helping your team standardize evaluation data more quickly.</li>
+</ul>
+</li>
+<li><p>(Preview) Expand <a href="computer-use" data-linktype="relative-path">computer use</a> capabilities with new model support, built‑in credentials, <a href="monitor-computer-use#configure-advanced-computer-use-logging" data-linktype="relative-path">enhanced audit logging</a> with session replay, and <a href="use-cloud-pc-pool" data-linktype="relative-path">Cloud PC pooling</a>—giving you greater security, scalability, and governance for agent‑driven workflows.</p>
+</li>
+<li><p>(General availability) Use the <a href="visual-studio-code-extension-overview" data-linktype="relative-path">Microsoft Copilot Studio extension for Microsoft Visual Studio Code</a> to build, edit, and manage agents inside Microsoft Visual Studio Code, supporting advanced and highly flexible developer workflows.</p>
+</li>
+</ul>
+<h3 id="december-2025">December 2025</h3>
+<ul>
+<li>Compare multiple agent versions side by side to validate improvements and quickly spot regressions when <a href="analytics-agent-evaluation-results" data-linktype="relative-path">evaluating agents with test sets</a>.</li>
+</ul>
+<h3 id="november-2025">November 2025</h3>
+<ul>
+<li><p>Updates for models used in Copilot Studio:</p>
+<ul>
+<li>On November 24, 2025, GPT-5 Chat rolls out to Copilot Studio in <a href="authoring-select-agent-model#model-availability-by-region" data-linktype="relative-path">general availability</a> for European and United States regions. You can use generally available models for orchestration in production agents. For more information on choosing orchestration models, see <a href="authoring-select-agent-model" data-linktype="relative-path">Select a primary AI model for your agent</a>.</li>
+</ul>
+</li>
+<li><p>(Preview) Automatically create <a href="admin-use-entra-agent-identities" data-linktype="relative-path">Microsoft Entra Agent IDs</a> for agents. When turned on, automatically apply identity management to individual agents by assigning a Microsoft Entra Agent ID, helping admins secure and manage agents more effectively.</p>
+</li>
+<li><p>Improved knowledge retrieval for SharePoint-grounded agents using <a href="knowledge-source-settings#tenant-graph-grounding-with-semantic-search" data-linktype="relative-path">tenant graph grounding with semantic search</a>. Updated system architecture and new retrieval methods deliver more precise, context-rich responses, enhancing answer quality.</p>
+</li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>Some queries might lead to slightly higher latency.</p>
+</div>
+<ul>
+<li><p>Improve response accuracy with <a href="knowledge-add-sharepoint" data-linktype="relative-path">SharePoint metadata filters</a>. Use metadata like filename, owner, and modified date to refine knowledge retrieval and ensure responses come from the most relevant, up-to-date documents.</p>
+</li>
+<li><p><a href="authoring-add-other-agents" data-linktype="relative-path">Orchestrate multiple agents</a> to break down complex tasks across specialized agents, improving accuracy and speeding up end‑to‑end automation. Enhance your agents by linking them to other agents—either within your environment or external sources like <a href="add-agent-fabric-data-agent" data-linktype="relative-path">Microsoft Fabric</a> data agents—for modular, task-specific functionality.</p>
+</li>
+<li><p>(Preview) Add tool groups to agents for faster setup. Quickly equip your agents with curated sets of tools from Outlook and SharePoint connectors in one step. This streamlines setup, reduces errors, and ensures consistent, reliable orchestration.</p>
+</li>
+<li><p>Copy agents from <a href="/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience?context=%2Fmicrosoft-copilot-studio%2Fcontext" data-linktype="absolute-path">Microsoft 365 Copilot to Copilot Studio</a>. Easily move agents you created in Microsoft 365 Copilot into Copilot Studio to unlock advanced capabilities like multistep workflows, custom integrations, and broader deployment options.</p>
+</li>
+<li><p>(Preview) Add human input to agent workflows with the <a href="flows-request-for-information" data-linktype="relative-path">request information</a> action. Pause an agent flow to collect details from designated reviewers via Outlook, then resume execution using their responses as dynamic parameters. This action ensures workflows can handle missing data or context without relying on hard-coded values.</p>
+</li>
+<li><p>Update Power Platform API calls to use the <a href="admin-api-quarantine" data-linktype="relative-path">new 'copilotstudio' namespace</a>. The previous namespace will continue to work temporarily, but switching now ensures compatibility with future updates.</p>
+</li>
+<li><p>Use <a href="authoring-export-import-copilot-components" data-linktype="relative-path">component collections</a> with new enhancements. Access collections directly from the sidebar, quickly export or import collections, and take advantage of support for primary agents and new connector types, including child agents and Model Context Protocol (MCP).</p>
+</li>
+</ul>
+</div>
+					
+		<div
+			id="ms--inline-notifications"
+			class="margin-block-xs"
+			data-bi-name="inline-notification"
+		></div>
+	 
+		<div
+			id="assertive-live-region"
+			role="alert"
+			aria-live="assertive"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+		<div
+			id="polite-live-region"
+			role="status"
+			aria-live="polite"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+	
+					
+		<!-- feedback section -->
+		<section
+			id="site-user-feedback-footer"
+			class="font-size-sm margin-top-md display-none-print display-none-desktop"
+			data-test-id="site-user-feedback-footer"
+			data-bi-name="site-feedback-section"
+		>
+			<hr class="hr" />
+			
+<!-- trimmed -->
+</main>
+</body></html>

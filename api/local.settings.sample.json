@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "STORAGE_MODE": "memory",
+    "DATA_DIR": "../.data",
+    "FEATURE_MESSAGE_CENTER": "false",
+    "FEATURE_AI_ENRICHMENT": "false"
+  },
+  "Host": {
+    "CORS": "http://localhost:5173"
+  }
+}

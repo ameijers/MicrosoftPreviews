@@ -1,0 +1,90 @@
+{
+"results":
+[
+{
+        "ReleaseItemID": "4d357606-ef9d-f011-b41c-000d3a30273e",
+        "FeatureName":"Connectors - Oracle connector with built-in driver",
+        "ReleaseDate":"Q3 2026",
+        "ReleaseType":"General availability",
+        "ReleaseTypeValue":"578500002",
+       
+        "ReleaseStatus":"Planned",
+        "ReleaseStatusValue":"457530001",
+        "ReleaseSemester":"2026 Wave 1 (Rubidium) (Public)",
+        "ProductID":"a821f83f-dbd6-ee11-9079-000d3a310f67",
+        "ProductName":"Data Factory",
+        "isPublishExternally":"true",
+        "FeatureDescription":"Oracle connector in Data Factory now allow users to connector with built-in driver. Customer now can connect to Oracle system without installing driver through on-premise gateway."
+        
+        
+      },
+{
+        "ReleaseItemID": "049d5744-c59a-f011-b4cc-000d3a30273e",
+        "FeatureName":"Copy Job/Activity - Lakehouse connector support query mode in Copy Job and Pipeline activities",
+        "ReleaseDate":"Q4 2025",
+        "ReleaseType":"Public preview",
+        "ReleaseTypeValue":"578500001",
+       
+        "ReleaseStatus":"Shipped",
+        "ReleaseStatusValue":"457530002",
+        "ReleaseSemester":"2025 Wave 2 (Krypton) (Public)",
+        "ProductID":"a821f83f-dbd6-ee11-9079-000d3a310f67",
+        "ProductName":"Data Factory",
+        "isPublishExternally":"true",
+        "FeatureDescription":"Lakehouse connector now supports to read delta table through query mode in Copy job and Pipeline activities (copy activity, lookup activity)"
+        
+        
+      },
+{
+        "ReleaseItemID": "af0622f7-13be-f011-bbd3-000d3a30273e",
+        "FeatureName":"Machine Learning Model Endpoint Monitoring",
+        "ReleaseDate":"Q1 2026",
+        "ReleaseType":"Public preview",
+        "ReleaseTypeValue":"578500001",
+       
+        "ReleaseStatus":"Shipped",
+        "ReleaseStatusValue":"457530002",
+        "ReleaseSemester":"2025 Wave 2 (Krypton) (Public)",
+        "ProductID":"0522b590-dcd6-ee11-9079-000d3a310f67",
+        "ProductName":"Data Science",
+        "isPublishExternally":"true",
+        "FeatureDescription":"After activating ML Model endpoints in Fabric, users will need to monitor the quality of their models and the health of their endpoints in the artifact UI with a corresponding set of dynamic graphs. With this feature released, users are able to see request rate, request error rate, and latency on ML model endpoint monitoring UI."
+        
+        
+      },
+{
+        "ReleaseItemID": "aceeae17-dfb8-f011-bbd3-000d3a30273e",
+        "FeatureName":"Regular expressions",
+        "ReleaseDate":"Q4 2026",
+        "ReleaseType":"Public preview",
+        "ReleaseTypeValue":"578500001",
+       
+        "ReleaseStatus":"Shipped",
+        "ReleaseStatusValue":"457530002",
+        "ReleaseSemester":"2025 Wave 2 (Krypton) (Public)",
+        "ProductID":"fa3a73cd-dcd6-ee11-9079-000d3a310f67",
+        "ProductName":"Data Warehouse",
+        "isPublishExternally":"true",
+        "FeatureDescription":"Fabric Data Warehouse will introduce T-SQL functions for pattern matching, text extraction, and transformation using regular expressions. These capabilities will make it easier to validate, search, and manipulate text data directly within your queries.New functions include:* REGEXP\_LIKE – Returns a Boolean indicating if the text matches the regex pattern.* REGEXP\_REPLACE – Replaces occurrences of a regex pattern with a specified string.* REGEXP\_SUBSTR – Extracts parts of a string based on a regex pattern, including Nth occurrence.* REGEXP\_INSTR – Returns the position (start or end) of a matched substring.* REGEXP\_COUNT – Counts how many times a regex pattern occurs in a string."
+        
+        
+      },
+{
+        "ReleaseItemID": "a9514e2d-9bf9-ef11-be20-002248093503",
+        "FeatureName":"Apache Airflow job: Build data pipelines powered by Apache Airflow",
+        "ReleaseDate":"Q1 2025",
+        "ReleaseType":"General availability",
+        "ReleaseTypeValue":"578500002",
+       
+        "ReleaseStatus":"Shipped",
+        "ReleaseStatusValue":"457530002",
+        "ReleaseSemester":"2024 Wave 2 (Selenium) (Public)",
+        "ProductID":"a821f83f-dbd6-ee11-9079-000d3a310f67",
+        "ProductName":"Data Factory",
+        "isPublishExternally":"true",
+        "FeatureDescription":"The Apache Airflow job in Microsoft Fabric is now generally available, providing a fully integrated Apache Airflow runtime for developing, scheduling, and monitoring Python-based data workflows using Directed Acyclic Graphs (DAGs).What's New:•	Introducing Fabric runtime versioning for Apache Airflow job – This includes Fabric runtime version 1.0, which comes with Apache Airflow 2.10.4 and Python 3 as the default runtime.•	Public API – APIs are now available to interact with Apache Airflow jobs for seamless management.•	Git Integration & Deployment Pipeline support – Users can utilize their Git repositories (Azure DevOps/GitHub) and deploy with Fabric’s built-in CI/CD workflows.•	Diagnostic logs – Users can access Apache Airflow generated logs through the Apache Airflow job UI for enhanced observability."
+        
+        
+      }
+]
+}

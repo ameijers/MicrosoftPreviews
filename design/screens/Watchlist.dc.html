@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atlas — Watchlist and alerts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1218}
+a{color:#5EE0C1}a:hover{color:#9FF0DC}
+*{box-sizing:border-box}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #5EE0C1;outline-offset:2px}
+.eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8891A5}
+.num{font-variant-numeric:tabular-nums;font-size:12px;color:#8891A5}
+.g{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.g-priv{border:1.5px dashed #C4B5FD}
+.g-pub{border:1.5px solid #F5A524;background:linear-gradient(90deg,#F5A524 50%,transparent 50%)}
+.g-ga{background:#5AA9FF}
+.g-ret{border:1.5px solid #8891A5;background:linear-gradient(135deg,transparent 43%,#8891A5 43%,#8891A5 57%,transparent 57%)}
+.navlink{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:7px;color:#A3ACBE;text-decoration:none;font-size:13.5px;font-weight:500}
+.navlink:hover{color:#E7EAF0;background:#1A1F2B}
+.navlink[aria-current="page"]{background:#262C3A;color:#FFFFFF}
+.btn{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #2A3040;background:#161A22;color:#E7EAF0;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:#5EE0C1;color:#FFFFFF}
+.btn-primary{background:#5EE0C1;border-color:#5EE0C1;color:#0F1218;font-weight:600}
+.btn-primary:hover{background:#9FF0DC;color:#0F1218}
+.tab{min-height:32px;padding:0 12px;border:1px solid #2A3040;border-radius:999px;background:transparent;color:#A3ACBE;cursor:pointer;font-size:12.5px;display:flex;gap:6px;align-items:center}
+.tab[aria-pressed="true"]{background:#E7EAF0;border-color:#E7EAF0;color:#0F1218}
+.seg{flex:1;min-height:32px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#A3ACBE;cursor:pointer;font-size:13px}
+.seg[aria-pressed="true"]{background:#262C3A;color:#FFFFFF}
+.sw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 4px;border:0;border-bottom:1px solid #1C2130;background:transparent;cursor:pointer;text-align:left}
+.ibtn{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:1px solid transparent;background:transparent;cursor:pointer;color:#A3ACBE;flex:none}
+.ibtn:hover{border-color:#2A3040;color:#FFFFFF}
+.field{min-height:40px;padding:0 12px;border:1px solid #2A3040;border-radius:9px;background:#0F1218;color:#E7EAF0;font-size:13px}
+input::placeholder{color:#8891A5}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0F1218; color: #E7EAF0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 20px; border-bottom: 1px solid #232938; background: #12161E">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="none" stroke="#5EE0C1" stroke-width="1.6"></circle><ellipse cx="15" cy="15" rx="13" ry="4.8" fill="none" stroke="#5AA9FF" stroke-width="1.6" transform="rotate(-28 15 15)"></ellipse><circle cx="15" cy="15" r="3.2" fill="#E7EAF0"></circle></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.15">
+      <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Atlas</span>
+      <span style="font-size: 11.5px; color: #A3ACBE">Microsoft product radar</span>
+    </div>
+  </div>
+  <nav aria-label="Views" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #0F1218; border: 1px solid #232938; border-radius: 10px">
+    <a class="navlink" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M5.8 2.5v11M10.2 2.5v11" stroke="currentColor" stroke-width="1.4"></path></svg>Quarter</a>
+    <a class="navlink" href="Compare.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="5.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect><rect x="9" y="2.5" width="5.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect></svg>Compare</a>
+    <a class="navlink" href="Timeline.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M5 8h9M3 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Timeline</a>
+    <a class="navlink" href="Relations.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="12" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="7" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M5.9 5 10 5.6M5 6.3l1.3 3.9M10.7 7.6 8.4 10.6" stroke="currentColor" stroke-width="1.4"></path></svg>Relations 3D</a>
+    <a class="navlink" href="Watchlist.dc.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a4 4 0 0 0-4 4v2.6L2.8 11h10.4L12 8.8V6.2a4 4 0 0 0-4-4ZM6.5 13a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>Watchlist<sc-if value="{{hasUnread}}" hint-placeholder-val="{{ true }}"><span style="min-width: 18px; padding: 1px 5px; border-radius: 999px; background: #FF8A65; color: #0F1218; font-size: 11px; font-weight: 700; text-align: center">{{unread}}</span></sc-if></a>
+  </nav>
+  <div style="display: flex; align-items: center; gap: 12px; margin-left: auto">
+    <span style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #A3ACBE"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5EE0C1"></span>Sources synced [LAST SYNC]</span>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <section aria-label="Watched products" style="flex: 1 1 380px; min-width: 0; padding: 20px 18px 28px; border-right: 1px solid #232938; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Watchlist</h1>
+      <span class="num">{{watchCount}}</span>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <label style="flex: 1; min-width: 0; display: flex">
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Product to watch</span>
+        <select class="field" onChange="{{pickAdd}}" style="flex: 1; min-width: 0; cursor: pointer">
+          <option value="">Add a product to watch…</option>
+          <sc-for list="{{addOpts}}" as="o" hint-placeholder-count="6"><option value="{{o.id}}" selected="{{o.sel}}">{{o.name}}</option></sc-for>
+        </select>
+      </label>
+      <button class="btn btn-primary" type="button" onClick="{{add}}">Watch</button>
+    </div>
+    <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{watched}}" as="w" hint-placeholder-count="5">
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid #232938; border-radius: 12px; background: #12161E">
+          <div style="display: flex; align-items: flex-start; gap: 10px">
+            <span class="g g-{{w.cur}}" style="margin-top: 4px"></span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 14px; font-weight: 600">{{w.name}}</span>
+              <span style="font-size: 12px; color: #A3ACBE">{{w.fam}} · {{w.curLbl}}</span>
+            </span>
+            <button class="ibtn" type="button" onClick="{{w.remove}}" aria-label="{{w.removeAria}}" title="Stop watching"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a4 4 0 0 0-4 4v2.6L2.8 11h10.4L12 8.8V6.2a4 4 0 0 0-4-4ZM6.5 13a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path><path d="m2.5 13.5 11-11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg></button>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid #1C2130; font-size: 12.5px">
+            <span style="color: #8891A5">{{w.nextLbl}}</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-weight: 500"><sc-if value="{{w.hasNext}}" hint-placeholder-val="{{ true }}"><span class="g g-{{w.nextSt}}"></span></sc-if>{{w.nextTxt}}</span>
+            <span style="margin-left: auto; padding: 2px 8px; border-radius: 999px; background: #1D2230; color: #D5DAE3; font-variant-numeric: tabular-nums">{{w.when}}</span>
+          </div>
+          <sc-if value="{{w.slipped}}" hint-placeholder-val="{{ false }}">
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #FF8A65"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.8 12.6 11.8H1.4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path><path d="M7 5.5v3M7 10.2v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>{{w.slipTxt}}</span>
+          </sc-if>
+        </li>
+      </sc-for>
+    </ul>
+    <sc-if value="{{noWatched}}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 0; padding: 24px 12px; border: 1px dashed #2A3040; border-radius: 12px; font-size: 13px; color: #A3ACBE; text-align: center">You're not watching anything yet. Add a product above, or use Watch on any product in the other views.</p>
+    </sc-if>
+  </section>
+
+  <section aria-label="Activity" style="flex: 999 1 480px; min-width: 0; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600">What changed</h2>
+        <span style="font-size: 13px; color: #A3ACBE">Changes to the products you watch, newest first</span>
+      </div>
+      <button class="btn" type="button" onClick="{{markRead}}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.3 5 10.2 12 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Mark all as read</button>
+    </div>
+    <div role="group" aria-label="Kind of change" style="display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button class="tab" type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}">{{t.label}}<span style="opacity: 0.7; font-variant-numeric: tabular-nums">{{t.count}}</span></button>
+      </sc-for>
+    </div>
+    <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+      <sc-for list="{{feed}}" as="f" hint-placeholder-count="7">
+        <li style="display: grid; grid-template-columns: 76px 28px minmax(0, 1fr); gap: 12px; padding: 14px 6px; border-bottom: 1px solid #1C2130; background: {{f.bg}}">
+          <span style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #A3ACBE; font-variant-numeric: tabular-nums">{{f.date}}<sc-if value="{{f.unread}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 5px; color: #FF8A65; font-weight: 600"><span style="width: 6px; height: 6px; border-radius: 50%; background: #FF8A65"></span>New</span></sc-if></span>
+          <span style="width: 28px; height: 28px; border-radius: 8px; background: #1D2230; display: flex; align-items: center; justify-content: center; color: {{f.ic}}">
+            <sc-if value="{{f.isStatus}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h7M6.5 3.5 10 7l-3.5 3.5M12 2.5v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+            <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1.8" y="2.8" width="10.4" height="9.4" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"></rect><path d="M1.8 5.8h10.4M4.6 1.6v2.4M9.4 1.6v2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg></sc-if>
+            <sc-if value="{{f.isContent}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8h5.2L11 4.6v7.6H3Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path><path d="M5 7.2h4M5 9.4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg></sc-if>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+            <span style="font-size: 12px; color: #A3ACBE">{{f.product}}</span>
+            <span style="font-size: 14px; font-weight: 500; line-height: 1.4">{{f.text}}</span>
+            <sc-if value="{{f.hasSrc}}" hint-placeholder-val="{{ false }}"><a href="{{f.href}}" target="_blank" rel="noopener" style="font-size: 12.5px">{{f.src}}</a></sc-if>
+          </span>
+        </li>
+      </sc-for>
+    </ol>
+    <sc-if value="{{feedEmpty}}" hint-placeholder-val="{{ false }}"><span style="padding: 24px 6px; font-size: 13px; color: #A3ACBE">Nothing here yet for the products you watch.</span></sc-if>
+    <span style="font-size: 12.5px; color: #8891A5">Sample data: product names are real, dates and changes are illustrative</span>
+  </section>
+
+  <aside aria-label="Alert settings" style="flex: 1 1 340px; min-width: 0; border-left: 1px solid #232938; background: #12161E; padding: 22px 20px 28px; display: flex; flex-direction: column; gap: 22px">
+    <section style="display: flex; flex-direction: column">
+      <h2 class="eyebrow" style="padding-bottom: 6px">Alert me when</h2>
+      <sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
+        <button class="sw" type="button" onClick="{{r.toggle}}" aria-pressed="{{r.pressed}}">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 13.5px; font-weight: 500; color: #E7EAF0">{{r.label}}</span>
+            <span style="font-size: 12px; color: #A3ACBE">{{r.hint}}</span>
+          </span>
+          <span style="width: 34px; height: 20px; border-radius: 999px; background: {{r.track}}; position: relative; flex: none"><span style="position: absolute; top: 2px; left: {{r.knob}}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+        </button>
+      </sc-for>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 12px">
+      <h2 class="eyebrow">Deliver to</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 13.5px; font-weight: 500">Email</span>
+        <div role="group" aria-label="Email frequency" style="display: flex; gap: 2px; padding: 3px; border: 1px solid #232938; border-radius: 8px; background: #0F1218">
+          <sc-for list="{{freq}}" as="fq" hint-placeholder-count="4">
+            <button class="seg" type="button" onClick="{{fq.pick}}" aria-pressed="{{fq.pressed}}">{{fq.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+      <button class="sw" type="button" onClick="{{toggleTeams}}" aria-pressed="{{teamsPressed}}" style="border-top: 1px solid #1C2130">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13.5px; font-weight: 500; color: #E7EAF0">Microsoft Teams channel</span><span style="font-size: 12px; color: #A3ACBE">Post each alert to a channel</span></span>
+        <span style="width: 34px; height: 20px; border-radius: 999px; background: {{teamsTrack}}; position: relative; flex: none"><span style="position: absolute; top: 2px; left: {{teamsKnob}}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+      </button>
+      <sc-if value="{{teams}}" hint-placeholder-val="{{ true }}">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #A3ACBE">Channel webhook URL
+          <input class="field" type="url" placeholder="[TEAMS WEBHOOK URL]">
+        </label>
+      </sc-if>
+      <button class="sw" type="button" onClick="{{toggleRss}}" aria-pressed="{{rssPressed}}">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13.5px; font-weight: 500; color: #E7EAF0">RSS feed</span><span style="font-size: 12px; color: #A3ACBE">Follow your watchlist in any reader</span></span>
+        <span style="width: 34px; height: 20px; border-radius: 999px; background: {{rssTrack}}; position: relative; flex: none"><span style="position: absolute; top: 2px; left: {{rssKnob}}px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF"></span></span>
+      </button>
+      <sc-if value="{{rss}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 8px">
+          <span class="field" style="flex: 1; min-width: 0; display: flex; align-items: center; color: #A3ACBE; white-space: nowrap; overflow: hidden">[YOUR FEED URL]</span>
+          <button class="btn" type="button">Copy</button>
+        </div>
+      </sc-if>
+    </section>
+    <p style="margin: 0; padding: 12px; border: 1px dashed #2A3040; border-radius: 10px; font-size: 12px; line-height: 1.5; color: #A3ACBE">Alerts only cover products on your watchlist. Your source filters from the other views apply here too, so hidden sources never trigger an alert.</p>
+  </aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+const TODAY = '2026-12-06';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function ut(s){ const a = s.split('-'); return Date.UTC(+a[0], +a[1]-1, +a[2]); }
+function fmt(s, yr){ const a = s.split('-'); return MON[+a[1]-1] + ' ' + (+a[2]) + (yr ? ', ' + a[0] : ''); }
+const FAMLAB = {az:'Azure', m365:'Microsoft 365', pp:'Power Platform', d365:'Dynamics 365', sec:'Security', fab:'Fabric', win:'Windows', gh:'GitHub'};
+const STLABEL = {priv:'Private preview', pub:'Public preview', ga:'Generally available', ret:'Retirement'};
+const P = [
+  {id:'foundry', name:'Azure AI Foundry Agent Service', fam:'az', priv:'2024-11-19', pub:'2025-05-19', ga:'2026-10-14'},
+  {id:'sre', name:'Azure SRE Agent', fam:'az', priv:'2025-05-19', pub:'2025-11-18', ga:'2027-02-10', slip:'Announced GA moved 4 weeks later'},
+  {id:'acagpu', name:'Container Apps serverless GPUs', fam:'az', pub:'2025-03-12', ga:'2026-11-18'},
+  {id:'redisold', name:'Azure Cache for Redis', fam:'az', ga:'2016-03-01', ret:'2028-09-30'},
+  {id:'notebooks', name:'Copilot Notebooks', fam:'m365', priv:'2025-01-15', pub:'2025-05-19', ga:'2026-12-09'},
+  {id:'tuning', name:'Copilot Tuning', fam:'m365', priv:'2025-06-02', pub:'2026-10-21'},
+  {id:'cua', name:'Copilot Studio computer use', fam:'pp', priv:'2025-04-14', pub:'2025-09-17', ga:'2026-12-02'},
+  {id:'ppagents', name:'Power Pages agents', fam:'pp', priv:'2026-06-10', pub:'2026-11-12'},
+  {id:'erpagents', name:'Dynamics 365 ERP agents', fam:'d365', priv:'2025-10-08', pub:'2026-04-15', ga:'2026-11-04'},
+  {id:'ccagents', name:'Contact Center agents', fam:'d365', priv:'2026-09-09', pub:'2027-01-20'},
+  {id:'sentinellake', name:'Sentinel data lake', fam:'sec', pub:'2025-07-22', ga:'2026-10-06'},
+  {id:'fabiq', name:'Fabric IQ', fam:'fab', priv:'2026-03-18', pub:'2026-11-18', ga:'2027-03-24'},
+  {id:'agentws', name:'Agent workspace in Windows', fam:'win', priv:'2025-11-18', pub:'2026-10-28'},
+  {id:'spark', name:'GitHub Spark', fam:'gh', priv:'2025-07-23', pub:'2025-10-28', ga:'2027-01-27'},
+  {id:'ghmcp', name:'GitHub MCP Registry', fam:'gh', pub:'2025-09-16', ga:'2026-12-16'}
+];
+const PM = {}; P.forEach(p => { PM[p.id] = p; });
+const FEED = [
+  {id:1, pid:'notebooks', kind:'date', d:'2026-12-05', text:'General availability confirmed for Dec 9, 2026', unread:true},
+  {id:2, pid:'sre', kind:'date', d:'2026-12-03', text:'Announced GA moved from Jan 13 to Feb 10, 2027', unread:true},
+  {id:3, pid:'foundry', kind:'content', d:'2026-11-28', text:'New community article: Agent runtimes on Azure, compared', src:'medium.com', unread:true},
+  {id:4, pid:'fabiq', kind:'status', d:'2026-11-18', text:'Entered public preview'},
+  {id:5, pid:'fabiq', kind:'content', d:'2026-11-18', text:'New documentation: What is Fabric IQ?', src:'learn.microsoft.com'},
+  {id:6, pid:'foundry', kind:'content', d:'2026-11-10', text:'New code sample: Community MCP tools for Foundry agents', src:'github.com'},
+  {id:7, pid:'spark', kind:'date', d:'2026-11-04', text:'GA announced for Jan 27, 2027'},
+  {id:8, pid:'redisold', kind:'status', d:'2026-10-30', text:'Retirement notice: retires Sep 30, 2028. Migration path: Azure Managed Redis', src:'learn.microsoft.com'},
+  {id:9, pid:'foundry', kind:'status', d:'2026-10-14', text:'Reached general availability'}
+];
+const RULES = [
+  {id:'status', label:'A product changes status', hint:'Private preview, public preview, GA, retirement'},
+  {id:'dates', label:'An announced date moves', hint:'Earlier or later than last announced'},
+  {id:'msdocs', label:'Microsoft publishes something new', hint:'Docs, blogs and samples from Microsoft'},
+  {id:'community', label:'Community content appears', hint:'Third-party articles, videos and repos'},
+  {id:'retire', label:'A retirement is coming up', hint:'90, 30 and 7 days before'}
+];
+
+class Component extends DCLogic {
+  constructor(...args){
+    super(...args);
+    this.state = {watch:['foundry','notebooks','sre','fabiq','redisold','spark'], addSel:'', tab:'all', read:{}, rules:{status:true, dates:true, msdocs:true, community:false, retire:true}, freq:'daily', teams:true, rss:false};
+  }
+  renderVals(){
+    const s = this.state; const today = ut(TODAY);
+    const days = t => Math.round((t - today) / 864e5);
+    const watched = s.watch.map(id => PM[id]).filter(Boolean).map(p => {
+      let cur = null; ['priv','pub','ga','ret'].forEach(k => { if (p[k] && ut(p[k]) <= today) cur = k; });
+      const nextK = ['priv','pub','ga','ret'].find(k => p[k] && ut(p[k]) > today);
+      let nextLbl, nextTxt, when, hasNext = !!nextK;
+      if (nextK) { const d = days(ut(p[nextK])); nextLbl = 'Next'; nextTxt = STLABEL[nextK] + ' · ' + fmt(p[nextK], true); when = d < 45 ? 'in ' + d + ' days' : 'in ' + Math.round(d / 30.4) + ' months'; }
+      else { const lastK = cur || 'priv'; const d = -days(ut(p[lastK])); nextLbl = 'Since'; nextTxt = fmt(p[lastK], true); when = d < 45 ? d + ' days ago' : Math.round(d / 30.4) + ' months ago'; }
+      return {name:p.name, fam:FAMLAB[p.fam], cur:cur || 'priv', curLbl: cur ? STLABEL[cur] : 'Announced', nextLbl, nextTxt, nextSt:nextK || '', hasNext, when,
+        slipped: !!p.slip, slipTxt: p.slip || '', removeAria:'Stop watching ' + p.name,
+        remove: () => this.setState({watch:s.watch.filter(x => x !== p.id)})};
+    });
+    const isRead = f => !f.unread || s.read[f.id];
+    const mine = FEED.filter(f => s.watch.indexOf(f.pid) >= 0);
+    const tabsDef = [{id:'all', label:'All'}, {id:'status', label:'Status'}, {id:'date', label:'Dates'}, {id:'content', label:'New content'}];
+    const feed = mine.filter(f => s.tab === 'all' || f.kind === s.tab).map(f => ({
+      date:fmt(f.d), product:PM[f.pid].name, text:f.text, unread:!isRead(f), bg: !isRead(f) ? 'rgba(255,138,101,0.05)' : 'transparent',
+      isStatus:f.kind === 'status', isDate:f.kind === 'date', isContent:f.kind === 'content',
+      ic: f.kind === 'status' ? '#5AA9FF' : f.kind === 'date' ? '#F5A524' : '#C8CEDA',
+      hasSrc: !!f.src, src:f.src || '', href:'https://' + (f.src || '')
+    }));
+    const unread = mine.filter(f => !isRead(f)).length;
+    const sw = on => ({track: on ? '#2FA88C' : '#3A4256', knob: on ? 16 : 2, pressed: on ? 'true' : 'false'});
+    const t = sw(s.teams), r = sw(s.rss);
+    return {
+      unread, hasUnread: unread > 0,
+      watchCount: watched.length + (watched.length === 1 ? ' product' : ' products'),
+      addOpts: P.filter(p => s.watch.indexOf(p.id) < 0).map(p => ({id:p.id, name:p.name, sel:p.id === s.addSel})),
+      pickAdd: e => this.setState({addSel:e.target.value}),
+      add: () => { if (s.addSel && s.watch.indexOf(s.addSel) < 0) this.setState({watch:[s.addSel].concat(s.watch), addSel:''}); },
+      watched, noWatched: watched.length === 0,
+      tabs: tabsDef.map(x => ({label:x.label, count: x.id === 'all' ? mine.length : mine.filter(f => f.kind === x.id).length, pressed: s.tab === x.id ? 'true' : 'false', pick: () => this.setState({tab:x.id})})),
+      feed, feedEmpty: feed.length === 0,
+      markRead: () => { const rd = Object.assign({}, s.read); FEED.forEach(f => { rd[f.id] = true; }); this.setState({read:rd}); },
+      rules: RULES.map(x => { const on = !!s.rules[x.id]; const v = sw(on); return {label:x.label, hint:x.hint, track:v.track, knob:v.knob, pressed:v.pressed,
+        toggle: () => { const rr = Object.assign({}, s.rules); rr[x.id] = !on; this.setState({rules:rr}); }}; }),
+      freq: [{id:'instant', l:'Instant'}, {id:'daily', l:'Daily'}, {id:'weekly', l:'Weekly'}, {id:'off', l:'Off'}].map(x => ({label:x.l, pressed: s.freq === x.id ? 'true' : 'false', pick: () => this.setState({freq:x.id})})),
+      teams:s.teams, teamsPressed:t.pressed, teamsTrack:t.track, teamsKnob:t.knob, toggleTeams: () => this.setState({teams:!s.teams}),
+      rss:s.rss, rssPressed:r.pressed, rssTrack:r.track, rssKnob:r.knob, toggleRss: () => this.setState({rss:!s.rss})
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/">
+<channel>
+<title>GitHub Changelog</title>
+<atom:link href="https://blog.github.com/changelog/feed/" rel="self" type="application/rss+xml" />
+<link>https://blog.github.com/changelog/</link>
+<description>Updates, ideas, and inspiration from GitHub to help developers build and design software.</description>
+<lastBuildDate>Fri, 04 Dec 2026 23:13:59 +0000</lastBuildDate>
+<language>en-US</language>
+<sy:updatePeriod>hourly</sy:updatePeriod>
+<sy:updateFrequency>1</sy:updateFrequency>
+<item>
+<title>Billing contact email verification is now available</title>
+<link>https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/</link>
+<pubDate>Fri, 04 Dec 2026 23:13:59 +0000</pubDate>
+<category domain="changelog-type"><![CDATA[Improvement]]></category>
+<category domain="changelog-label"><![CDATA[Account Management]]></category>
+<category domain="changelog-label"><![CDATA[Application Security]]></category>
+<guid isPermaLink="false">https://github.blog/changelog/2026-12-04-billing-contact-emails-need-verification</guid>
+<description><![CDATA[<p>Billing email verification is now available as an additional guardrail for organizations and enterprise accounts. It helps confirm access to billing contact email addresses and gives admins visibilit…</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/">Billing contact email verification is now available</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></description>
+<content:encoded><![CDATA[<p>Billing email verification is now available as an additional guardrail for organizations and enterprise accounts. It helps confirm access to billing contact email addresses and gives admins visibility into each contact's verification status. Billing emails continue to be delivered regardless of verification status.</p>
+<p>Previously, GitHub didn't allow verification for billing contact emails, so anyone could list another company's address as a billing contact, creating a potential brand-impersonation risk.</p>
+<p>With this release:</p>
+<ul>
+<li>If you add your personal email on GitHub.com or an EMU admin email that matches a verified email on an owner's account for that organization or enterprise, it's verified immediately with no extra steps.</li>
+<li>Billing contacts that haven't been verified, including shared aliases like <code>ap@company.com</code>, show an <strong>Unverified</strong> badge and continue receiving billing emails.</li>
+<li>The billing contacts page shows a banner when any contact is unverified, and admins can resend the verification email from there.</li>
+<li>For billing contacts you added before this release, select <strong>Resend verification</strong>. If the address matches a verified email on an owner's account for that organization or enterprise, it's verified right away without sending an email. Otherwise, the contact needs to verify through the email link.</li>
+</ul>
+<p>This new verification experience applies to enterprise accounts at <code>{enterprise}/billing/contacts</code> and organizations at <code>settings/billing/subscriptions</code>. If your billing contact is unverified, check the billing contacts page for the verification banner and resend the verification email from there.</p>
+<p>This is available now on GitHub.com and GitHub Enterprise Cloud.</p>
+<p>To learn more, see <a href="https://docs.github.com/enterprise-cloud@latest/billing/how-tos/set-up-payment/manage-payment-info#verifying-a-billing-contact">Managing your payment and billing information</a>.</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-04-billing-contact-emails-need-verification/">Billing contact email verification is now available</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></content:encoded>
+</item>
+<item>
+<title>New GitHub Apps and OAuth apps require expiring user tokens</title>
+<link>https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/</link>
+<pubDate>Fri, 04 Dec 2026 22:59:55 +0000</pubDate>
+<category domain="changelog-type"><![CDATA[Improvement]]></category>
+<category domain="changelog-label"><![CDATA[Application Security]]></category>
+<category domain="changelog-label"><![CDATA[Client Apps]]></category>
+<guid isPermaLink="false">https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga</guid>
+<description><![CDATA[<p>Starting January 5, 2027, newly registered GitHub Apps and OAuth apps support only expiring user access tokens. Tokens issued before then aren't affected.</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/">New GitHub Apps and OAuth apps require expiring user tokens</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></description>
+<content:encoded><![CDATA[<p>Starting January 5, 2027, newly registered GitHub Apps and OAuth apps support only expiring user access tokens. Tokens issued before then aren't affected.</p>
+<p>Expiring user tokens were already turned on by default for new apps, but you could opt out during registration and issue user tokens that never expired. A non-expiring token stays valid until it's revoked, so a leaked token can be used indefinitely. Requiring expiration limits that exposure for every new app.</p>
+<ul>
+<li>When you register a new GitHub App or OAuth app starting January 5, 2027, the setting to opt out of user token expiration will no longer be available.</li>
+<li>User access tokens for new apps expire after eight hours. Your app uses the refresh token it receives to get a new access token without asking the user to sign in again.</li>
+<li>Tokens that were already issued aren't affected by this change.</li>
+</ul>
+<p>If you're building a new app, make sure your app or authentication SDK supports the refresh token flow before you register it. This change applies to GitHub.com and GHE.com starting January 5, 2027.</p>
+<p>For implementation details, see <a href="https://docs.github.com/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens">Refreshing user access tokens</a> and the "Expiring access tokens" section of <a href="https://docs.github.com/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#expiring-access-tokens">Authorizing OAuth apps</a>.</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/">New GitHub Apps and OAuth apps require expiring user tokens</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></content:encoded>
+</item>
+<item>
+<title>Copilot usage metrics API adds user pull request activity</title>
+<link>https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/</link>
+<pubDate>Fri, 04 Dec 2026 22:38:42 +0000</pubDate>
+<category domain="changelog-type"><![CDATA[Improvement]]></category>
+<category domain="changelog-label"><![CDATA[Copilot]]></category>
+<category domain="changelog-label"><![CDATA[Enterprise Management Tools]]></category>
+<category domain="changelog-label"><![CDATA[Account Management]]></category>
+<guid isPermaLink="false">https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports</guid>
+<description><![CDATA[<p>The user-level 1-day and 28-day reports in the Copilot usage metrics API now include pull request activity for enterprises and organizations. Each user row includes a pull_requests object showing how…</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/">Copilot usage metrics API adds user pull request activity</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></description>
+<content:encoded><![CDATA[<p>The user-level 1-day and 28-day reports in the Copilot usage metrics API now include pull request activity for enterprises and organizations. Each user row includes a <code>pull_requests</code> object showing how many pull requests that user created, reviewed, and merged, and how much of that work involved Copilot cloud agent and Copilot code review.</p>
+<h2 id="whats-new" tabindex="-1"><span id="h-what-s-new"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/#whats-new">What's new<span class="heading-link-symbol" aria-hidden="true"></span></a></h2>
+<ul>
+<li><code>total_created</code>: Pull requests the user created on the day. Pull requests created by Copilot cloud agent count for the user who started the agent.</li>
+<li><code>total_created_by_copilot</code>: The subset of <code>total_created</code> that Copilot cloud agent created for the user.</li>
+<li><code>total_reviewed</code>: Pull requests the user reviewed on the day, not counting their own.</li>
+<li><code>total_reviewed_by_copilot</code>: The user's pull requests that were reviewed by Copilot code review on the day.</li>
+<li><code>total_merged</code>: The user's pull requests merged on the day.</li>
+<li><code>total_merged_created_by_copilot</code>: The subset of <code>total_merged</code> that Copilot cloud agent created.</li>
+<li><code>total_merged_reviewed_by_copilot</code>: The subset of <code>total_merged</code> that was reviewed by Copilot code review.</li>
+</ul>
+<h2 id="why-this-matters" tabindex="-1"><span id="h-why-this-matters"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/#why-this-matters">Why this matters<span class="heading-link-symbol" aria-hidden="true"></span></a></h2>
+<p>Pull request metrics were only available in aggregate enterprise, organization, and repository reports. Per-user counts let you compare pull request throughput and Copilot-assisted work across users and teams without combining data from separate API calls.</p>
+<h2 id="important-notes" tabindex="-1"><span id="h-important-notes"></span><a class="heading-link" href="https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/#important-notes">Important notes<span class="heading-link-symbol" aria-hidden="true"></span></a></h2>
+<ul>
+<li><strong>Scope:</strong> User-level 1-day and 28-day reports for enterprises and organizations. Field names match the existing <code>pull_requests</code> section in the aggregate reports.</li>
+<li><strong>Access:</strong> Available to enterprise owners and billing managers, organization owners, and anyone with a custom role that grants the "View Organization Copilot Metrics" or "View Enterprise Copilot Metrics" permission. The Copilot usage metrics policy must be enabled.</li>
+<li><strong>Copilot-active users only:</strong> Users appear in these reports only on days they used Copilot. Pull requests from bot accounts other than Copilot cloud agent aren't attributed to a user, while Copilot cloud agent pull requests are attributed to the user who started the agent. User totals can be lower than the enterprise or organization totals.</li>
+<li><strong>Reviews:</strong> A pull request with two reviewers counts once for each, so the sum of <code>total_reviewed</code> across users can exceed the aggregate.</li>
+<li><strong>No activity:</strong> Users with no pull request activity on a given day show zeros.</li>
+<li><strong>Not included:</strong> Median time to merge is available only in enterprise, organization, and repository reports.</li>
+</ul>
+<p>To get started, see <a href="https://docs.github.com/rest/copilot/copilot-usage-metrics">REST API endpoints for Copilot usage metrics</a>.</p>
+<p>The post <a href="https://blog.github.com/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/">Copilot usage metrics API adds user pull request activity</a> appeared first on <a href="https://blog.github.com">The GitHub Blog</a>.</p>]]></content:encoded>
+</item>
+</channel></rss>

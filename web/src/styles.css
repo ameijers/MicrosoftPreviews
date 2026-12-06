@@ -1,0 +1,138 @@
+/* The Sources page: the one page not in the design hand-off (design/). It renders inside .legacy,
+   which scopes these rules so nothing here reaches the views built to the design (ui.css). */
+
+.legacy {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.legacy .muted {
+  color: var(--muted);
+}
+
+/* Sources page */
+.sources-page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.sources-intro {
+  max-width: 48rem;
+}
+
+.source-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 1rem;
+}
+
+.source-card article {
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.source-card p {
+  margin: 0;
+}
+
+.source-off article {
+  border-style: dashed;
+}
+
+.source-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.source-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.source-status {
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+.source-status::before {
+  content: '';
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+  background: var(--faint);
+}
+
+.status-ok::before {
+  background: var(--st-ga);
+}
+
+.status-failed::before {
+  background: var(--accent);
+}
+
+.status-pending::before {
+  background: var(--exclude);
+}
+
+.source-error {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.5rem;
+}
+
+.source-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.4rem 1rem;
+  margin: 0.25rem 0;
+}
+
+.source-facts dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.source-facts dd {
+  margin: 0;
+}
+
+.source-endpoints summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.source-endpoints ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+}
+
+.source-endpoints .url {
+  word-break: break-all;
+  color: var(--muted);
+}
+
+.source-links {
+  margin-top: auto !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-top: 0.25rem;
+}

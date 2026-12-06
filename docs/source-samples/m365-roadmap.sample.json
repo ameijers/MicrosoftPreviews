@@ -1,0 +1,812 @@
+[
+  {
+    "id": 570156,
+    "title": "Work IQ: Introducing SharePoint Tool in Work IQ",
+    "description": "<p>We are introducing the tools backing Copilot in SharePoint to Work IQ so that developers can incorporate the extensive capabilities and bespoke agentic actions within their applications.</p>",
+    "moreInfoLink": null,
+    "publicDisclosureAvailabilityDate": "February CY2027",
+    "publicPreviewDate": "October CY2026",
+    "created": "2026-12-04T23:55:00",
+    "publicRoadmapStatus": "Include this month",
+    "status": "In development",
+    "modified": "2026-12-04T23:55:00",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Work IQ"
+      },
+      {
+        "tagName": "Microsoft Copilot (Microsoft 365)"
+      },
+      {
+        "tagName": "General Availability"
+      },
+      {
+        "tagName": "Preview"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Work IQ"
+        },
+        {
+          "tagName": "Microsoft Copilot (Microsoft 365)"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        },
+        {
+          "tagName": "Preview"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 581864,
+    "title": "Microsoft Copilot (Microsoft 365): Richer, more visual responses with generative UI",
+    "description": "<p>Experience richer, more visual and interactive responses with generative UI designed to help you explore information, make informed decisions, and take action with ease.</p>",
+    "moreInfoLink": null,
+    "publicDisclosureAvailabilityDate": "December CY2026",
+    "publicPreviewDate": "",
+    "created": "2026-12-04T23:19:37",
+    "publicRoadmapStatus": "Include this month",
+    "status": "In development",
+    "modified": "2026-12-04T23:19:37",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Desktop"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Microsoft Copilot (Microsoft 365)"
+      },
+      {
+        "tagName": "General Availability"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Microsoft Copilot (Microsoft 365)"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Desktop"
+        },
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 581720,
+    "title": "Microsoft Teams: Raise your hand to speak up at large events with up to 100,000 attendees",
+    "description": "<p>Ask your questions live and take part in the conversation, even at events with up to 100,000 attendees. In events this size, attendees can now raise their hand in Teams when they have a question. Organizers can then let people with a raised hand turn on their mic and camera to ask their question or speak during the event.</p>",
+    "moreInfoLink": null,
+    "publicDisclosureAvailabilityDate": "December CY2026",
+    "publicPreviewDate": "",
+    "created": "2026-11-24T00:13:11",
+    "publicRoadmapStatus": "Include this month",
+    "status": "Rolling out",
+    "modified": "2026-12-04T00:17:04",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Android"
+      },
+      {
+        "tagName": "Desktop"
+      },
+      {
+        "tagName": "iOS"
+      },
+      {
+        "tagName": "Mac"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Microsoft Teams"
+      },
+      {
+        "tagName": "General Availability"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Microsoft Teams"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Android"
+        },
+        {
+          "tagName": "Desktop"
+        },
+        {
+          "tagName": "iOS"
+        },
+        {
+          "tagName": "Mac"
+        },
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 580486,
+    "title": "Dynamics 365 Customer Insights - Data: Enhanced Addresses and Brands and Interests enrichments",
+    "description": "<p>Enhanced Addresses and Brands and Interests enrichments are now generally available in Dynamics 365 Customer Insights - Data. Enhanced Addresses helps improve the accuracy and completeness of customer address information, while Brands and Interests enriches customer profiles with insights into brand affinities and consumer interests. Together, these capabilities provide a richer understanding of customers to support segmentation and personalized engagement.</p>",
+    "moreInfoLink": null,
+    "publicDisclosureAvailabilityDate": "November CY2026",
+    "publicPreviewDate": "",
+    "created": "2026-12-01T23:59:32",
+    "publicRoadmapStatus": "Include this month",
+    "status": "Launched",
+    "modified": "2026-12-01T23:59:32",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Dynamics 365 Customer Insights - Data"
+      },
+      {
+        "tagName": "General Availability"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Dynamics 365 Customer Insights - Data"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 577814,
+    "title": "Dynamics 365 Customer Insights - Data: Agents and Copilot - Increase AI accuracy by grounding agents in customer insights",
+    "description": "<p>The Customer Insights MCP server allows AI agents and chat experiences to access and understand insights generated by Customer Insights - Data.<br>\nThe Customer Insights MCP server uses the industry-standard MCP architecture to securely share unified profiles and insights with AI agents and chat experiences, providing the data context so AI agents can do their best work.</p>\n<p>AI tools can use the Customer Insights MCP server to:</p>\n<ul>\n<li>Resolve Dataverse contacts and leads to their unified customer profile.</li>\n<li>Access extended customer information unified by Customer Insights - Data from external sources not available to Dataverse.</li>\n<li>Understand calculated measures for a customer such as their purchase totals over the last 4 months, or the date of their most recent engagement.</li>\n<li>Quickly discover what segments the customer is a member of.</li>\n<li>See if a customer has multiple redundant contacts in your system, and which is considered authoritative for that customer.</li>\n<li>Get predictive insights for the customer such as Customer Lifetime Value (CLV) and Churn risk, giving you greater insights into the customer's current relationships with your company.</li>\n</ul>\n<p><strong>Scenario</strong><br>\nSally is a seller who is evaluating a lead named Joe who recently attended a product launch webinar. Sally asks her AI embedded on their Contact and Lead forms if there are any insights about this lead and is delighted to find that the lead Joe is matched to a VIP customer Joseph who has existing paid licenses for several products. Because Customer Insights - Data unifies her company's external Purchase and Rewards data with Dataverse contact and lead  data, the agent informs Sally that Joe is a valued Rewards and Loyalty points member, and it is able to provide other AI-generated insights such as the Customer Lifetime Value score, Churn Risk, and the segments Joe is a member of. Armed with a wealth of customer data, Sally is able to engage Joe and upsell Joe on their new product.</p>\n<p>Business Value:</p>\n<p>Agents give your marketing, sales, and service teams essential insights and can automate many business processes. But agents are only as good as the data they work with. When you give them access to customer insights that unify your customer data sources, you can get more valuable and actionable insights that enable organizational efficiencies that you couldn't achieve before.</p>\n<p>Now, more insights generated by Customer Insights - Data can be leveraged from within Microsoft Copilot Studio, allowing you to turn insights into a powerful business asset. Copilot Studio, and even your own custom copilots created in Microsoft Copilot Studio, can now simply and easily get access to more insights, allowing agents to understand, share, analyze, and act on these insights. Every team member gets tailored information and tools to reach their goals efficiently.</p>\n<p>Enabled for:</p>\n<p>Enabled for admins/makers/marketers automatically</p>\n<p>Note: This roadmap item is no longer accurate and will be removed from the roadmap. We apologize for any inconvenience.</p>",
+    "moreInfoLink": "https://learn.microsoft.com/en-us/dynamics365/customer-insights/data/mcp-server-tools",
+    "publicDisclosureAvailabilityDate": "November CY2026",
+    "publicPreviewDate": "June CY2026",
+    "created": "2026-10-22T23:45:47",
+    "publicRoadmapStatus": "Include this month",
+    "status": "Cancelled",
+    "modified": "2026-12-04T23:18:53",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Microsoft Copilot (Microsoft 365)"
+      },
+      {
+        "tagName": "Dynamics 365 Customer Insights - Data"
+      },
+      {
+        "tagName": "General Availability"
+      },
+      {
+        "tagName": "Preview"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Microsoft Copilot (Microsoft 365)"
+        },
+        {
+          "tagName": "Dynamics 365 Customer Insights - Data"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        },
+        {
+          "tagName": "Preview"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 582700,
+    "title": "Microsoft Teams: Explicit Consent now covers Copilot for phone participants (PSTN)",
+    "description": "<p>People who join Teams meetings and one-on-one calls by phone (PSTN) can now choose how their audio is used, including when Copilot is on. Explicit Consent can now cover Copilot as well as recording and transcription. When the policy is applied, ne decision applies to all three, so participants aren't asked again if another one starts later in the same meeting or call. When prompted, phone participants press 1 to consent and speak, or press 2 to decline and stay muted.</p>",
+    "moreInfoLink": "https://learn.microsoft.com/en-us/microsoftteams/conferencing-recording-consent; https://learn.microsoft.com/en-us/microsoftteams/participant-agreement-recording-transcription",
+    "publicDisclosureAvailabilityDate": "January CY2027",
+    "publicPreviewDate": "",
+    "created": "2026-12-04T23:09:31",
+    "publicRoadmapStatus": "Include this month",
+    "status": "In development",
+    "modified": "2026-12-04T23:09:31",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "GCC High"
+      },
+      {
+        "tagName": "DoD"
+      },
+      {
+        "tagName": "Android"
+      },
+      {
+        "tagName": "iOS"
+      },
+      {
+        "tagName": "Microsoft Teams"
+      },
+      {
+        "tagName": "General Availability"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Microsoft Teams"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        },
+        {
+          "tagName": "GCC High"
+        },
+        {
+          "tagName": "DoD"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Android"
+        },
+        {
+          "tagName": "iOS"
+        }
+      ]
+    }
+  },
+  {
+    "id": 581898,
+    "title": "Dynamics 365 Human Resources: Copilot in Dynamics 365 - agentic case management ",
+    "description": "<p>Enable employees to create, manage, and track HR-related cases using Copilot and agentic capabilities. Employees can submit HR inquiries, report issues, and request assistance for scenarios related to leave and absence, benefits, and personnel management. The capabilities provide a more centralized experience for employees to raise HR cases, monitor their progress, and receive updates throughout the resolution process.</p>\n<p><strong>Key capabilities include:</strong> Case creation: Enable employees to submit HR-related inquiries and requests. Case categorization: Organize cases based on the nature of the employee's request. Case tracking: Allow employees to view the status and progress of their submitted cases. Case notifications: Keep employees informed about case updates and resolution. Integrated HR case management: Enable HR teams to investigate, manage, and resolve employee requests through structured case management workflows. Business value This capability empowers employees to independently manage HR inquiries while helping organizations streamline HR service delivery.</p>\n<p><strong>Organizations can:</strong> Improve employee experience: Provide a convenient, centralized experience for submitting and tracking HR requests. Increase HR operational efficiency: Reduce manual communication and administrative effort associated with employee inquiries. Enhance transparency: Give employees greater visibility into the progress and resolution of their HR cases. Streamline HR service delivery: Standardize case submission, tracking, and resolution processes. Improve accountability: Enable structured case ownership and tracking across HR teams.</p>",
+    "moreInfoLink": null,
+    "publicDisclosureAvailabilityDate": "April CY2027",
+    "publicPreviewDate": "February CY2027",
+    "created": "2026-12-04T23:19:49",
+    "publicRoadmapStatus": "Include this month",
+    "status": "In development",
+    "modified": "2026-12-04T23:19:49",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Dynamics 365 Human Resources"
+      },
+      {
+        "tagName": "General Availability"
+      },
+      {
+        "tagName": "Preview"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Dynamics 365 Human Resources"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        },
+        {
+          "tagName": "Preview"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 579976,
+    "title": "Microsoft Copilot (Microsoft 365): Business Skill learning from your system ",
+    "description": "<p>Turn the way your business works into the skills your agents use. Business Skill learning from your system transforms the expertise embedded in your existing workflows and business logic into ready-to-use business skill suggestions, tailored specifically to your organization—not generic templates. Instead of building every business skill from scratch, you can unlock the knowledge you’ve already invested in and put it to work for your agents. And you always stay in control: review each suggestion, refine it as needed, and decide when to activate it. No suggested skill becomes active without your approval. Learning analyses Power Automate flows, business process flows in your apps, Dataverse plug-ins, and Dataverse schema to uncover business procedures and rules. This helps organizations accelerate skill creation and ground agents in how their business actually works, rather than relying on generic knowledge alone.</p>",
+    "moreInfoLink": null,
+    "publicDisclosureAvailabilityDate": "February CY2027",
+    "publicPreviewDate": "November CY2026",
+    "created": "2026-12-04T00:17:04",
+    "publicRoadmapStatus": "Include this month",
+    "status": "In development",
+    "modified": "2026-12-04T00:17:04",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Power Apps"
+      },
+      {
+        "tagName": "Microsoft Copilot (Microsoft 365)"
+      },
+      {
+        "tagName": "Work IQ"
+      },
+      {
+        "tagName": "General Availability"
+      },
+      {
+        "tagName": "Preview"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Power Apps"
+        },
+        {
+          "tagName": "Microsoft Copilot (Microsoft 365)"
+        },
+        {
+          "tagName": "Work IQ"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        },
+        {
+          "tagName": "Preview"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 580889,
+    "title": "Microsoft Copilot (Microsoft 365): The more you use Copilot in Office the better it gets",
+    "description": "<p>Copilot in Word, Excel, PowerPoint, and Workspaces across Copilot App and OneNote will use memory to learn your work patterns and personalize responses. With memory, Copilot can offer more relevant suggestions, hold the pen in a way that represents you, and adapt to your preferences over time</p>",
+    "moreInfoLink": null,
+    "publicDisclosureAvailabilityDate": "November CY2026",
+    "publicPreviewDate": "November CY2026",
+    "created": "2026-11-24T00:13:11",
+    "publicRoadmapStatus": "Include this month",
+    "status": "In development",
+    "modified": "2026-11-24T00:13:11",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Desktop"
+      },
+      {
+        "tagName": "Mac"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Excel"
+      },
+      {
+        "tagName": "Microsoft 365"
+      },
+      {
+        "tagName": "OneNote"
+      },
+      {
+        "tagName": "PowerPoint"
+      },
+      {
+        "tagName": "Word"
+      },
+      {
+        "tagName": "Microsoft Copilot (Microsoft 365)"
+      },
+      {
+        "tagName": "Work IQ"
+      },
+      {
+        "tagName": "Current Channel"
+      },
+      {
+        "tagName": "General Availability"
+      },
+      {
+        "tagName": "Preview"
+      },
+      {
+        "tagName": "Targeted Release"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Excel"
+        },
+        {
+          "tagName": "Microsoft 365"
+        },
+        {
+          "tagName": "OneNote"
+        },
+        {
+          "tagName": "PowerPoint"
+        },
+        {
+          "tagName": "Word"
+        },
+        {
+          "tagName": "Microsoft Copilot (Microsoft 365)"
+        },
+        {
+          "tagName": "Work IQ"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "Current Channel"
+        },
+        {
+          "tagName": "General Availability"
+        },
+        {
+          "tagName": "Preview"
+        },
+        {
+          "tagName": "Targeted Release"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Desktop"
+        },
+        {
+          "tagName": "Mac"
+        },
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 578856,
+    "title": "OneDrive: Respond to access requests directly in the Share dialog",
+    "description": "<p>Review and respond to access requests inside the Share dialog. When people request access to a file, folder, or library, anyone who can share it will see pending requests right in the Share dialog for that item. From there, they can choose the level of access to grant, approve or decline requests individually or in bulk, and message the requester before deciding. Requests for more access, such as edit rights for someone who can already view, appear alongside new requests, making it faster to grant the right access and keep work moving.</p>",
+    "moreInfoLink": null,
+    "publicDisclosureAvailabilityDate": "January CY2027",
+    "publicPreviewDate": "",
+    "created": "2026-11-03T00:14:11",
+    "publicRoadmapStatus": "Include this month",
+    "status": "In development",
+    "modified": "2026-11-03T00:14:11",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "GCC"
+      },
+      {
+        "tagName": "GCC High"
+      },
+      {
+        "tagName": "DoD"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "OneDrive"
+      },
+      {
+        "tagName": "SharePoint"
+      },
+      {
+        "tagName": "General Availability"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "OneDrive"
+        },
+        {
+          "tagName": "SharePoint"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        },
+        {
+          "tagName": "GCC"
+        },
+        {
+          "tagName": "GCC High"
+        },
+        {
+          "tagName": "DoD"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 578225,
+    "title": "Microsoft 365: Frontier expands to public previews in Teams, Outlook, OneDrive, and SharePoint",
+    "description": "<p>Frontier is expanding to bring eligible public preview features across Microsoft 365 into one program. Users enrolled in Frontier can get eligible previews for new Outlook for Windows, OneDrive, SharePoint, Microsoft Teams, and Copilot, managed through a single admin-controlled enrollment experience. Frontier enrollment is optional and separate from Standard and Deferred release preferences for generally available features. Existing Frontier users do not need to re-enroll.</p>",
+    "moreInfoLink": "https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier",
+    "publicDisclosureAvailabilityDate": "November CY2026",
+    "publicPreviewDate": "",
+    "created": "2026-10-30T22:08:34",
+    "publicRoadmapStatus": "Include this month",
+    "status": "Launched",
+    "modified": "2026-11-06T23:04:41",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Android"
+      },
+      {
+        "tagName": "Desktop"
+      },
+      {
+        "tagName": "iOS"
+      },
+      {
+        "tagName": "Mac"
+      },
+      {
+        "tagName": "Teams and Surface Devices"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Microsoft 365"
+      },
+      {
+        "tagName": "General Availability"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Microsoft 365"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Android"
+        },
+        {
+          "tagName": "Desktop"
+        },
+        {
+          "tagName": "iOS"
+        },
+        {
+          "tagName": "Mac"
+        },
+        {
+          "tagName": "Teams and Surface Devices"
+        },
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  },
+  {
+    "id": 576273,
+    "title": "Microsoft 365 admin center: Cross-Tenant Orchestrated Migration",
+    "description": "<p>Cross-Tenant Orchestrated Migration for User Data Migration (UDM) and Shared Data Migration (SDM) allows customers to move their Microsoft 365 data from one Microsoft tenant to another. UDM includes the ability to move user mailboxes, OneDrive accounts, Teams chats, and Teams meetings. SDM includes the ability to move M365 Groups, SharePoint Sites, Group Mailboxes, and teams and channels.</p>",
+    "moreInfoLink": "TBD",
+    "publicDisclosureAvailabilityDate": "December CY2026",
+    "publicPreviewDate": "",
+    "created": "2026-11-12T01:35:00",
+    "publicRoadmapStatus": "Include this month",
+    "status": "In development",
+    "modified": "2026-11-12T01:35:00",
+    "locale": null,
+    "tags": [
+      {
+        "tagName": "Worldwide (Standard Multi-Tenant)"
+      },
+      {
+        "tagName": "Desktop"
+      },
+      {
+        "tagName": "Web"
+      },
+      {
+        "tagName": "Microsoft 365 admin center"
+      },
+      {
+        "tagName": "General Availability"
+      }
+    ],
+    "tagsContainer": {
+      "products": [
+        {
+          "tagName": "Microsoft 365 admin center"
+        }
+      ],
+      "cloudInstances": [
+        {
+          "tagName": "Worldwide (Standard Multi-Tenant)"
+        }
+      ],
+      "releasePhase": [
+        {
+          "tagName": "General Availability"
+        }
+      ],
+      "platforms": [
+        {
+          "tagName": "Desktop"
+        },
+        {
+          "tagName": "Web"
+        }
+      ]
+    }
+  }
+]

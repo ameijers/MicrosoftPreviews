@@ -1,0 +1,82 @@
+[
+  {
+    "id": "a821f83f-dbd6-ee11-9079-000d3a310f67",
+    "name": "Data Factory",
+    "queryString": "datafactory"
+  },
+  {
+    "id": "0522b590-dcd6-ee11-9079-000d3a310f67",
+    "name": "Data Science",
+    "queryString": "datascience"
+  },
+  {
+    "id": "fa3a73cd-dcd6-ee11-9079-000d3a310f67",
+    "name": "Data Warehouse",
+    "queryString": "datawarehouse"
+  },
+  {
+    "id": "338c69fe-dcd6-ee11-9079-000d3a310f67",
+    "name": "OneLake",
+    "queryString": "onelake"
+  },
+  {
+    "id": "c6da6b3b-ded6-ee11-9079-000d3a310f67",
+    "name": "Fabric Developer Experiences",
+    "queryString": "fabricdeveloperexperiences"
+  },
+  {
+    "id": "796a0af7-2dc7-ee11-9079-000d3a3419a8",
+    "name": "Administration, Governance and Security",
+    "queryString": "administration,governanceandsecurity"
+  },
+  {
+    "id": "a731518f-36ca-ee11-9079-000d3a341a60",
+    "name": "Data Engineering",
+    "queryString": "dataengineering"
+  },
+  {
+    "id": "642a8375-05fc-ee11-a1ff-000d3a341a60",
+    "name": "Power BI",
+    "queryString": "powerbi"
+  },
+  {
+    "id": "58cb90aa-4203-ef11-a1fd-000d3a36eea4",
+    "name": "Real-Time Intelligence",
+    "queryString": "real-timeintelligence"
+  },
+  {
+    "id": "0e17459c-141b-f011-998a-00224804b6c3",
+    "name": "Cosmos DB",
+    "queryString": "cosmosdb"
+  },
+  {
+    "id": "94e84e43-aa69-f011-bec2-00224804b6c3",
+    "name": "Fabric Ecosystem",
+    "queryString": "fabricecosystem"
+  },
+  {
+    "id": "0d409704-5dd2-f111-a059-0022480a4cb7",
+    "name": "Fabric HorizonDB",
+    "queryString": "fabrichorizondb"
+  },
+  {
+    "id": "347da228-ea54-ef11-a317-0022480a694f",
+    "name": "SQL database",
+    "queryString": "sqldatabase"
+  },
+  {
+    "id": "951b64e0-a663-f111-a826-6045bd00f798",
+    "name": "Conversational Analytics",
+    "queryString": "conversationalanalytics"
+  },
+  {
+    "id": "cef5a30d-562f-f011-8c4d-6045bd096d8f",
+    "name": "IQ",
+    "queryString": "iq"
+  },
+  {
+    "id": "eb89c346-7229-f111-8341-6045bd0a8ec1",
+    "name": "Fabric apps",
+    "queryString": "fabricapps"
+  }
+]

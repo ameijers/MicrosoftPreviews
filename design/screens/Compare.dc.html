@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atlas — Compare quarters</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1218}
+a{color:#5EE0C1}a:hover{color:#9FF0DC}
+*{box-sizing:border-box}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #5EE0C1;outline-offset:2px}
+.eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8891A5}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 8px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-size:13.5px;color:#D5DAE3}
+.row:hover{background:#1A1F2B}
+.num{font-variant-numeric:tabular-nums;font-size:12px;color:#8891A5}
+.cb{width:16px;height:16px;border-radius:4px;border:1.5px solid #4A5266;display:flex;align-items:center;justify-content:center;flex:none;color:#0F1218}
+.cb-in{background:#5EE0C1;border-color:#5EE0C1}
+.cb-ex{background:#FF8A65;border-color:#FF8A65}
+.lbl-ex{text-decoration:line-through;color:#8891A5}
+.g{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.g-priv{border:1.5px dashed #C4B5FD}
+.g-pub{border:1.5px solid #F5A524;background:linear-gradient(90deg,#F5A524 50%,transparent 50%)}
+.g-ga{background:#5AA9FF}
+.g-ret{border:1.5px solid #8891A5;background:linear-gradient(135deg,transparent 43%,#8891A5 43%,#8891A5 57%,transparent 57%)}
+.navlink{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:7px;color:#A3ACBE;text-decoration:none;font-size:13.5px;font-weight:500}
+.navlink:hover{color:#E7EAF0;background:#1A1F2B}
+.navlink[aria-current="page"]{background:#262C3A;color:#FFFFFF}
+.btn{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #2A3040;background:#161A22;color:#E7EAF0;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:#5EE0C1;color:#FFFFFF}
+.sel{min-height:40px;padding:0 36px 0 12px;border:1px solid #2A3040;border-radius:9px;background:#161A22;color:#E7EAF0;font-size:15px;font-weight:600;cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#A3ACBE 50%),linear-gradient(135deg,#A3ACBE 50%,transparent 50%);background-position:calc(100% - 18px) 17px,calc(100% - 13px) 17px;background-size:5px 5px;background-repeat:no-repeat}
+.ibtn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9px;border:1px solid #2A3040;background:#161A22;cursor:pointer;color:#D5DAE3}
+.ibtn:hover{border-color:#5EE0C1}
+.item{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid transparent}
+.item:hover{background:#1A1F2B}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0F1218; color: #E7EAF0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 20px; border-bottom: 1px solid #232938; background: #12161E">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="none" stroke="#5EE0C1" stroke-width="1.6"></circle><ellipse cx="15" cy="15" rx="13" ry="4.8" fill="none" stroke="#5AA9FF" stroke-width="1.6" transform="rotate(-28 15 15)"></ellipse><circle cx="15" cy="15" r="3.2" fill="#E7EAF0"></circle></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.15">
+      <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Atlas</span>
+      <span style="font-size: 11.5px; color: #A3ACBE">Microsoft product radar</span>
+    </div>
+  </div>
+  <nav aria-label="Views" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #0F1218; border: 1px solid #232938; border-radius: 10px">
+    <a class="navlink" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M5.8 2.5v11M10.2 2.5v11" stroke="currentColor" stroke-width="1.4"></path></svg>Quarter</a>
+    <a class="navlink" href="Compare.dc.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="5.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect><rect x="9" y="2.5" width="5.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect></svg>Compare</a>
+    <a class="navlink" href="Timeline.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M5 8h9M3 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Timeline</a>
+    <a class="navlink" href="Relations.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="12" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="7" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M5.9 5 10 5.6M5 6.3l1.3 3.9M10.7 7.6 8.4 10.6" stroke="currentColor" stroke-width="1.4"></path></svg>Relations 3D</a>
+    <a class="navlink" href="Watchlist.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a4 4 0 0 0-4 4v2.6L2.8 11h10.4L12 8.8V6.2a4 4 0 0 0-4-4ZM6.5 13a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>Watchlist<span style="min-width: 18px; padding: 1px 5px; border-radius: 999px; background: #FF8A65; color: #0F1218; font-size: 11px; font-weight: 700; text-align: center">3</span></a>
+  </nav>
+  <div style="display: flex; align-items: center; gap: 12px; margin-left: auto">
+    <span style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #A3ACBE"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5EE0C1"></span>Sources synced [LAST SYNC]</span>
+    <button class="btn" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 9V1.8M4 4.5l3-3 3 3M2 8.5v3h10v-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Export</button>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+  <aside aria-label="Filters" style="flex: 1 1 272px; min-width: 0; padding: 20px 14px 28px; border-right: 1px solid #232938; display: flex; flex-direction: column; gap: 22px">
+    <sc-for list="{{groups}}" as="grp" hint-placeholder-count="2">
+      <section style="display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; align-items: center; justify-content: space-between; min-height: 24px; padding: 0 8px 4px">
+          <h2 class="eyebrow">{{grp.label}}</h2>
+          <sc-if value="{{grp.active}}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{grp.reset}}" style="border: 0; background: none; color: #5EE0C1; font-size: 12px; cursor: pointer; padding: 4px">Reset</button>
+          </sc-if>
+        </div>
+        <sc-for list="{{grp.items}}" as="it" hint-placeholder-count="4">
+          <button class="row" type="button" onClick="{{it.toggle}}" aria-label="{{it.aria}}">
+            <span class="cb {{it.cbc}}">
+              <sc-if value="{{it.inc}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.2 4.1 7.3 8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+              <sc-if value="{{it.exc}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5h5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></sc-if>
+            </span>
+            <sc-if value="{{it.glyph}}" hint-placeholder-val="{{ false }}"><span class="g g-{{it.id}}"></span></sc-if>
+            <span class="{{it.lc}}" style="flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.label}}</span>
+            <span class="num">{{it.count}}</span>
+          </button>
+        </sc-for>
+      </section>
+    </sc-for>
+    <p style="margin: 0; padding: 12px; border: 1px dashed #2A3040; border-radius: 10px; font-size: 12px; line-height: 1.5; color: #A3ACBE">Click a filter once to <strong style="color: #5EE0C1">include</strong> it, again to <strong style="color: #FF8A65">exclude</strong> it, a third time to clear. Counts cover both quarters.</p>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1">Compare quarters</h1>
+        <span style="font-size: 13px; color: #A3ACBE">What moved, what slowed down, and which products advanced in both.</span>
+      </div>
+      <div style="display: flex; align-items: flex-end; gap: 10px">
+        <label style="display: flex; flex-direction: column; gap: 6px"><span class="eyebrow">Quarter A</span>
+          <select class="sel" onChange="{{pickA}}">
+            <sc-for list="{{optsA}}" as="o" hint-placeholder-count="9"><option value="{{o.v}}" selected="{{o.sel}}">{{o.label}}</option></sc-for>
+          </select>
+        </label>
+        <button class="ibtn" type="button" onClick="{{swap}}" aria-label="Swap quarters"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5h10l-3-3M13.5 10.5h-10l3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <label style="display: flex; flex-direction: column; gap: 6px"><span class="eyebrow">Quarter B</span>
+          <select class="sel" onChange="{{pickB}}">
+            <sc-for list="{{optsB}}" as="o" hint-placeholder-count="9"><option value="{{o.v}}" selected="{{o.sel}}">{{o.label}}</option></sc-for>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid #232938; border-radius: 12px; background: #12161E">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #D5DAE3"><span class="g g-{{t.id}}"></span>{{t.label}}</span>
+          <div style="display: flex; align-items: baseline; gap: 10px">
+            <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; color: #8891A5">{{t.a}}</span>
+            <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M10 2l4 4-4 4" fill="none" stroke="#4A5266" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums">{{t.b}}</span>
+            <span style="margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{t.dbg}}; color: {{t.dc}}">{{t.delta}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{hasJourneys}}" hint-placeholder-val="{{ true }}">
+      <section aria-label="Advanced in both quarters" style="display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; border: 1px solid #2F6F62; border-radius: 12px; background: #12201E">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600">Moved forward in both quarters</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{journeys}}" as="j" hint-placeholder-count="2">
+            <div style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border: 1px solid #2A3040; border-radius: 9px; background: #161A22; font-size: 13px">
+              <span style="font-weight: 600">{{j.name}}</span>
+              <span style="display: flex; align-items: center; gap: 6px; color: #A3ACBE"><span class="g g-{{j.from}}"></span>{{j.fromLbl}}</span>
+              <svg width="14" height="10" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M10 2l4 4-4 4" fill="none" stroke="#5EE0C1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="display: flex; align-items: center; gap: 6px"><span class="g g-{{j.to}}"></span>{{j.toLbl}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+      <sc-for list="{{cols}}" as="col" hint-placeholder-count="2">
+        <section aria-label="{{col.label}}" style="display: flex; flex-direction: column; border: 1px solid #232938; border-radius: 12px; background: #12161E; overflow: hidden">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #232938; background: #141922">
+            <h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 20px; font-weight: 600">{{col.label}}</h2>
+            <span class="num">{{col.count}}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 8px 14px">
+            <sc-for list="{{col.groups}}" as="cg" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column">
+                <span style="display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px" class="eyebrow"><span class="g g-{{cg.id}}"></span>{{cg.label}}</span>
+                <sc-for list="{{cg.items}}" as="it" hint-placeholder-count="2">
+                  <div class="item" style="border-color: {{it.bc}}">
+                    <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+                      <span style="font-size: 13.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.name}}</span>
+                      <span style="font-size: 12px; color: #A3ACBE">{{it.fam}}</span>
+                    </span>
+                    <sc-if value="{{it.both}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 7px; border-radius: 999px; background: #15302B; color: #5EE0C1; font-size: 11px; font-weight: 600">In both</span></sc-if>
+                    <span style="font-size: 12.5px; color: #A3ACBE; font-variant-numeric: tabular-nums">{{it.date}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+            <sc-if value="{{col.empty}}" hint-placeholder-val="{{ false }}"><span style="padding: 24px 10px; font-size: 13px; color: #A3ACBE">No milestones match your filters in this quarter.</span></sc-if>
+          </div>
+        </section>
+      </sc-for>
+    </div>
+
+    <section aria-label="By product family" style="display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; border: 1px solid #232938; border-radius: 12px; background: #12161E">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+        <h2 style="margin: 0; font-size: 14px; font-weight: 600">Milestones by product family</h2>
+        <span style="display: flex; gap: 16px; font-size: 12px; color: #A3ACBE"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 8px; border-radius: 2px; background: #6B7591"></span>{{aLabel}}</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 8px; border-radius: 2px; background: #5EE0C1"></span>{{bLabel}}</span></span>
+      </div>
+      <sc-for list="{{famRows}}" as="fr" hint-placeholder-count="8">
+        <div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 48px; align-items: center; gap: 12px; font-size: 13px">
+          <span style="color: #D5DAE3">{{fr.label}}</span>
+          <span style="display: flex; flex-direction: column; gap: 3px">
+            <span style="display: flex; align-items: center; gap: 8px"><span style="height: 8px; width: {{fr.aw}}%; min-width: 2px; border-radius: 2px; background: #6B7591"></span><span class="num">{{fr.a}}</span></span>
+            <span style="display: flex; align-items: center; gap: 8px"><span style="height: 8px; width: {{fr.bw}}%; min-width: 2px; border-radius: 2px; background: #5EE0C1"></span><span class="num">{{fr.b}}</span></span>
+          </span>
+          <span style="text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: {{fr.dc}}">{{fr.delta}}</span>
+        </div>
+      </sc-for>
+    </section>
+    <span style="font-size: 12.5px; color: #8891A5">Sample data: product names are real, dates are illustrative</span>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function ut(s){ const a = s.split('-'); return Date.UTC(+a[0], +a[1]-1, +a[2]); }
+function fmt(s){ const a = s.split('-'); return MON[+a[1]-1] + ' ' + (+a[2]); }
+const FAM = [
+  {id:'az', label:'Azure'}, {id:'m365', label:'Microsoft 365'}, {id:'pp', label:'Power Platform'},
+  {id:'d365', label:'Dynamics 365'}, {id:'sec', label:'Security'}, {id:'fab', label:'Fabric'},
+  {id:'win', label:'Windows'}, {id:'gh', label:'GitHub'}
+];
+const ST = [
+  {id:'priv', label:'Private preview'}, {id:'pub', label:'Public preview'},
+  {id:'ga', label:'Generally available'}, {id:'ret', label:'Retiring'}
+];
+const TILE = {priv:'New private previews', pub:'New public previews', ga:'Reached GA', ret:'Retirements'};
+const STLABEL = {priv:'Private preview', pub:'Public preview', ga:'GA', ret:'Retired'};
+const P = [
+  {id:'foundry', name:'Azure AI Foundry Agent Service', fam:'az', priv:'2024-11-19', pub:'2025-05-19', ga:'2026-10-14'},
+  {id:'sre', name:'Azure SRE Agent', fam:'az', priv:'2025-05-19', pub:'2025-11-18', ga:'2027-02-10'},
+  {id:'acagpu', name:'Container Apps serverless GPUs', fam:'az', pub:'2025-03-12', ga:'2026-11-18'},
+  {id:'aksauto', name:'AKS Automatic', fam:'az', pub:'2024-05-21', ga:'2025-09-16'},
+  {id:'redis', name:'Azure Managed Redis', fam:'az', pub:'2024-11-19', ga:'2025-05-19'},
+  {id:'redisold', name:'Azure Cache for Redis', fam:'az', ga:'2016-03-01', ret:'2028-09-30'},
+  {id:'notebooks', name:'Copilot Notebooks', fam:'m365', priv:'2025-01-15', pub:'2025-05-19', ga:'2026-12-09'},
+  {id:'pages', name:'Copilot Pages', fam:'m365', pub:'2024-09-16', ga:'2025-01-15'},
+  {id:'agentssdk', name:'Microsoft 365 Agents SDK', fam:'m365', pub:'2024-11-19', ga:'2025-05-19'},
+  {id:'tuning', name:'Copilot Tuning', fam:'m365', priv:'2025-06-02', pub:'2026-10-21'},
+  {id:'teamsclassic', name:'Teams classic', fam:'m365', ga:'2017-03-14', ret:'2025-07-01'},
+  {id:'cua', name:'Copilot Studio computer use', fam:'pp', priv:'2025-04-14', pub:'2025-09-17', ga:'2026-12-02'},
+  {id:'ppagents', name:'Power Pages agents', fam:'pp', priv:'2026-06-10', pub:'2026-11-12'},
+  {id:'plandesigner', name:'Power Apps plan designer', fam:'pp', pub:'2025-05-19', ga:'2026-02-18'},
+  {id:'erpagents', name:'Dynamics 365 ERP agents', fam:'d365', priv:'2025-10-08', pub:'2026-04-15', ga:'2026-11-04'},
+  {id:'ccagents', name:'Contact Center agents', fam:'d365', priv:'2026-09-09', pub:'2027-01-20'},
+  {id:'sentinellake', name:'Sentinel data lake', fam:'sec', pub:'2025-07-22', ga:'2026-10-06'},
+  {id:'seccopilot', name:'Security Copilot agents', fam:'sec', pub:'2025-04-24', ga:'2026-07-15'},
+  {id:'dspm', name:'Purview DSPM for AI', fam:'sec', pub:'2024-11-19', ga:'2025-08-12'},
+  {id:'fabsql', name:'SQL database in Fabric', fam:'fab', pub:'2024-11-19', ga:'2025-11-18'},
+  {id:'fabiq', name:'Fabric IQ', fam:'fab', priv:'2026-03-18', pub:'2026-11-18', ga:'2027-03-24'},
+  {id:'oramirror', name:'Mirroring for Oracle', fam:'fab', priv:'2026-01-21', pub:'2026-08-26'},
+  {id:'w365link', name:'Windows 365 Link', fam:'win', pub:'2024-11-19', ga:'2025-04-01'},
+  {id:'hotpatch', name:'Hotpatch for Windows 11', fam:'win', pub:'2025-01-28', ga:'2025-04-02'},
+  {id:'winml', name:'Windows ML', fam:'win', pub:'2025-05-19', ga:'2025-09-23'},
+  {id:'agentws', name:'Agent workspace in Windows', fam:'win', priv:'2025-11-18', pub:'2026-10-28'},
+  {id:'ghagent', name:'Copilot coding agent', fam:'gh', pub:'2025-05-19', ga:'2025-09-25'},
+  {id:'spark', name:'GitHub Spark', fam:'gh', priv:'2025-07-23', pub:'2025-10-28', ga:'2027-01-27'},
+  {id:'ghmcp', name:'GitHub MCP Registry', fam:'gh', pub:'2025-09-16', ga:'2026-12-16'}
+];
+const FAMLAB = {}; FAM.forEach(d => { FAMLAB[d.id] = d.label; });
+const QOPTS = [];
+for (let y = 2025; y <= 2027; y++) for (let q = 1; q <= 4; q++) { if (y === 2027 && q > 1) break; QOPTS.push({v:y + '-' + q, y, q, label:'Q' + q + ' ' + y}); }
+
+class Component extends DCLogic {
+  constructor(...args){
+    super(...args);
+    this.state = {a:'2025-4', b:'2026-4', f:{st:{},fam:{}}};
+  }
+  ok(g, v){ if (g[v] === -1) return false; for (const k in g){ if (g[k] === 1) return g[v] === 1; } return true; }
+  setF(grp, id, val){ const f = JSON.parse(JSON.stringify(this.state.f)); if (val === 0) delete f[grp][id]; else f[grp][id] = val; this.setState({f}); }
+  cycle(grp, id){ const c = this.state.f[grp][id] || 0; this.setF(grp, id, c === 0 ? 1 : c === 1 ? -1 : 0); }
+  evs(key, skip){
+    const o = QOPTS.find(x => x.v === key); const m0 = (o.q - 1) * 3;
+    const qs = Date.UTC(o.y, m0, 1), qe = Date.UTC(o.y, m0 + 3, 1); const out = [];
+    P.forEach(p => ['priv','pub','ga','ret'].forEach(k => { if (p[k]) { const t = ut(p[k]); if (t >= qs && t < qe) out.push({p, st:k, t, date:p[k]}); } }));
+    const f = this.state.f;
+    return out.filter(e => (skip === 'st' || this.ok(f.st, e.st)) && (skip === 'fam' || this.ok(f.fam, e.p.fam))).sort((x, y) => x.t - y.t);
+  }
+  renderVals(){
+    const s = this.state;
+    const A = this.evs(s.a), B = this.evs(s.b);
+    const lab = k => QOPTS.find(x => x.v === k).label;
+    const sign = d => d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : '±0';
+    const tiles = ST.map(st => { const a = A.filter(e => e.st === st.id).length, b = B.filter(e => e.st === st.id).length, d = b - a;
+      return {id:st.id, label:TILE[st.id], a, b, delta:sign(d), dbg: d > 0 ? '#15302B' : d < 0 ? '#3A2420' : '#1D2230', dc: d > 0 ? '#5EE0C1' : d < 0 ? '#FF8A65' : '#A3ACBE'}; });
+    const inA = {}, inB = {}; A.forEach(e => { inA[e.p.id] = e; }); B.forEach(e => { inB[e.p.id] = e; });
+    const both = Object.keys(inA).filter(id => inB[id]);
+    const journeys = both.map(id => ({name:inA[id].p.name, from:inA[id].st, fromLbl:STLABEL[inA[id].st] + ' · ' + lab(s.a), to:inB[id].st, toLbl:STLABEL[inB[id].st] + ' · ' + lab(s.b)}));
+    const col = (key, list) => {
+      const groups = ST.map(st => ({id:st.id, label:TILE[st.id], items:list.filter(e => e.st === st.id).map(e => ({name:e.p.name, fam:FAMLAB[e.p.fam], date:fmt(e.date), both: both.indexOf(e.p.id) >= 0, bc: both.indexOf(e.p.id) >= 0 ? '#2F6F62' : 'transparent'}))})).filter(g => g.items.length);
+      return {label:lab(key), count:list.length + (list.length === 1 ? ' milestone' : ' milestones'), groups, empty:list.length === 0};
+    };
+    const famCounts = FAM.map(fm => ({label:fm.label, a:A.filter(e => e.p.fam === fm.id).length, b:B.filter(e => e.p.fam === fm.id).length}));
+    const mx = Math.max.apply(null, famCounts.map(x => Math.max(x.a, x.b)).concat([1]));
+    const famRows = famCounts.filter(x => x.a || x.b).map(x => { const d = x.b - x.a; return {label:x.label, a:x.a, b:x.b, aw:(x.a / mx * 88).toFixed(1), bw:(x.b / mx * 88).toFixed(1), delta:sign(d), dc: d > 0 ? '#5EE0C1' : d < 0 ? '#FF8A65' : '#A3ACBE'}; });
+    const facet = (grp, label, defs, glyph, countFn) => { const g = s.f[grp]; return { label, active:Object.keys(g).length > 0,
+      reset: () => { const f = JSON.parse(JSON.stringify(s.f)); f[grp] = {}; this.setState({f}); },
+      items: defs.map(d => { const v = g[d.id] || 0; return {id:d.id, label:d.label, glyph, count:countFn(d.id), inc:v === 1, exc:v === -1,
+        cbc: v === 1 ? 'cb-in' : v === -1 ? 'cb-ex' : '', lc: v === -1 ? 'lbl-ex' : '',
+        aria: d.label + (v === 1 ? ', included' : v === -1 ? ', excluded' : '') + '. Activate to ' + (v === 0 ? 'include' : v === 1 ? 'exclude' : 'clear'),
+        toggle: () => this.cycle(grp, d.id)}; }) }; };
+    const both2 = skip => this.evs(s.a, skip).concat(this.evs(s.b, skip));
+    const sAll = both2('st'), fAll = both2('fam');
+    return {
+      groups: [
+        facet('st', 'Milestone type', ST, true, id => sAll.filter(e => e.st === id).length),
+        facet('fam', 'Product family', FAM, false, id => fAll.filter(e => e.p.fam === id).length)
+      ],
+      optsA: QOPTS.map(o => ({v:o.v, label:o.label, sel:o.v === s.a})),
+      optsB: QOPTS.map(o => ({v:o.v, label:o.label, sel:o.v === s.b})),
+      pickA: e => this.setState({a:e.target.value}), pickB: e => this.setState({b:e.target.value}),
+      swap: () => this.setState({a:s.b, b:s.a}),
+      tiles, journeys, hasJourneys: journeys.length > 0,
+      cols: [col(s.a, A), col(s.b, B)],
+      famRows, aLabel:lab(s.a), bLabel:lab(s.b)
+    };
+  }
+}
+</script>
+</body>
+</html>

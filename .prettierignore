@@ -1,0 +1,12 @@
+dist/
+coverage/
+node_modules/
+docs/source-samples/
+package-lock.json
+api/deploy
+.data
+web/dist
+playwright-report
+test-results
+# Claude Design hand-off, kept as delivered
+design/

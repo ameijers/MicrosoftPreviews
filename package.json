@@ -1,0 +1,42 @@
+{
+  "name": "microsoft-preview-radar",
+  "private": true,
+  "description": "Collects Microsoft product previews and roadmap items and shows them on an interactive timeline.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "shared",
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "build": "tsc -b shared api && npm run build -w @radar/api && npm run build -w @radar/web",
+    "typecheck": "tsc -b shared api",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "fetch:sample": "npm run fetch:sample -w @radar/api --",
+    "dev:api": "npm run dev -w @radar/api --",
+    "ingest": "npm run ingest -w @radar/api --",
+    "test:e2e": "playwright test -c e2e/playwright.config.ts",
+    "dev:web": "npm run dev -w @radar/web",
+    "relations": "npm run relations -w api",
+    "resources": "npm run resources -w api --",
+    "fetch:model": "npm run fetch:model -w api"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.0.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.6.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

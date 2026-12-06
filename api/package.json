@@ -1,0 +1,39 @@
+{
+  "name": "@radar/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ingestion, storage and HTTP API (Azure Functions).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/bundle.mjs",
+    "test": "vitest run",
+    "dev": "tsx watch --conditions=development src/dev/server.ts",
+    "dev:seed": "tsx --conditions=development src/dev/server.ts --seed",
+    "ingest": "tsx --conditions=development src/cli/ingest.ts",
+    "fetch:sample": "tsx --conditions=development src/cli/fetch-sample.ts",
+    "start:func": "npm run build && func start",
+    "relations": "tsx --conditions=development src/cli/relations.ts",
+    "resources": "tsx --conditions=development src/cli/resources.ts",
+    "fetch:model": "node scripts/fetch-model.mjs"
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.10.3",
+    "@azure/functions": "^4.17.1",
+    "@azure/identity": "^4.14.1",
+    "@azure/storage-blob": "^12.34.0",
+    "@huggingface/tokenizers": "^0.2.0",
+    "@radar/shared": "0.1.0",
+    "fast-xml-parser": "^5.12.1",
+    "html-entities": "^2.6.0",
+    "marked": "^18.4.0",
+    "node-html-parser": "^9.0.12",
+    "onnxruntime-web": "^1.31.1",
+    "sanitize-html": "^2.17.0",
+    "umap-js": "^1.4.0"
+  },
+  "devDependencies": {
+    "@types/sanitize-html": "^2.16.0",
+    "esbuild": "^0.28.2"
+  },
+  "main": "deploy/main.cjs"
+}

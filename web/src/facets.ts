@@ -1,0 +1,100 @@
+import {
+  NO_PRODUCT,
+  PRODUCT_FAMILIES,
+  productKey,
+  type ItemSummary,
+  type ProductFamily,
+  type ResourceKind,
+  type Stage,
+} from '@radar/shared';
+
+/**
+ * Three-state facets (design/DESIGN.md §2): a value is included (1), excluded (-1) or not set.
+ * Within a group an excluded value always hides the item; if anything is included, only items with an
+ * included value pass; otherwise everything passes. Groups combine with AND.
+ */
+export type Tri = 1 | -1;
+export type FacetGroup = Record<string, Tri>;
+
+export function passes(group: FacetGroup, values: string | readonly string[]): boolean {
+  const vs = typeof values === 'string' ? [values] : values;
+  if (vs.some((v) => group[v] === -1)) return false;
+  const included = Object.values(group).includes(1);
+  return !included || vs.some((v) => group[v] === 1);
+}
+
+/** neutral → included → excluded → neutral */
+export function cycle(group: FacetGroup, value: string): FacetGroup {
+  const next = { ...group };
+  const cur = group[value];
+  if (cur === undefined) next[value] = 1;
+  else if (cur === 1) next[value] = -1;
+  else delete next[value];
+  return next;
+}
+
+export function setValue(group: FacetGroup, value: string, to: Tri | 0): FacetGroup {
+  const next = { ...group };
+  if (to === 0) delete next[value];
+  else next[value] = to;
+  return next;
+}
+
+export const isEmpty = (g: FacetGroup) => Object.keys(g).length === 0;
+
+/** Lifecycle values in the order the rail lists them. */
+export const LIFECYCLE: { id: Stage; label: string }[] = [
+  { id: 'planned', label: 'Planned' },
+  { id: 'private-preview', label: 'Private preview' },
+  { id: 'public-preview', label: 'Public preview' },
+  { id: 'rolling-out', label: 'Rolling out' },
+  { id: 'ga', label: 'Generally available' },
+  { id: 'retiring', label: 'Retiring' },
+];
+export const LIFECYCLE_LABEL = Object.fromEntries(LIFECYCLE.map((s) => [s.id, s.label])) as Record<
+  Stage,
+  string
+>;
+
+/** Product families in the design's order. */
+export const FAMILY_ORDER: ProductFamily[] = [
+  'Azure',
+  'Microsoft 365',
+  'Power Platform',
+  'Dynamics 365',
+  'Security',
+  'Fabric',
+  'Windows',
+  'Developer',
+];
+// Any family added later still shows, at the end.
+for (const f of PRODUCT_FAMILIES) if (!FAMILY_ORDER.includes(f)) FAMILY_ORDER.push(f);
+
+/** The family group holds both families ("Azure") and products ("Azure::Azure Monitor"). */
+export function familyValues(item: Pick<ItemSummary, 'productFamily' | 'products'>): string[] {
+  const products = item.products.length ? item.products : [NO_PRODUCT];
+  return [item.productFamily, ...products.map((p) => productKey(item.productFamily, p))];
+}
+
+/**
+ * Related content types. The design has five; we collect no videos, so that one is left out. Our
+ * link kinds map onto the rest.
+ */
+export type RelType = 'docs' | 'blog' | 'code' | 'community';
+export const REL_TYPES: { id: RelType; label: string; tab: string; tag: string; kinds: ResourceKind[] }[] = [
+  { id: 'docs', label: 'Microsoft Learn docs', tab: 'Docs', tag: 'DOCS', kinds: ['docs', 'training'] },
+  { id: 'blog', label: 'Blogs & announcements', tab: 'Blogs', tag: 'BLOG', kinds: ['article'] },
+  { id: 'code', label: 'Code samples', tab: 'Code', tag: 'CODE', kinds: ['sample', 'code'] },
+  { id: 'community', label: 'Community & third-party', tab: 'Community', tag: 'POST', kinds: ['qa'] },
+];
+const BY_KIND = new Map(REL_TYPES.flatMap((t) => t.kinds.map((k) => [k, t.id] as const)));
+export const relTypeOf = (kind: ResourceKind): RelType => BY_KIND.get(kind) ?? 'docs';
+
+/** The host of a link, without "www.", as shown and as hidden. */
+export function domainOf(url: string): string {
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}

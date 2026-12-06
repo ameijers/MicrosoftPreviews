@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+name: microsoft-preview-radar
+metadata:
+  template: microsoft-preview-radar@0.1.0
+infra:
+  provider: bicep
+  path: infra
+  module: main
+services:
+  api:
+    project: ./api
+    language: js
+    host: function
+    # `npm run build` bundles the app (with the workspace package @radar/shared) into api/deploy.
+    dist: deploy
+    remoteBuild: false
+  web:
+    project: ./web
+    language: js
+    host: staticwebapp
+    dist: dist

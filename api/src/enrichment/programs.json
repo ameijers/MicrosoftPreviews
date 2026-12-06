@@ -1,0 +1,279 @@
+{
+  "$comment": "Rule-based 'how to access' guidance. The first rule whose conditions all match wins. Within a condition, any listed value matches. productsAny/textAny are case-insensitive regular expressions; textAny is tested against the title and summary. Items get confidence 'rule-based'; check each rule against the linked page before changing it.",
+  "rules": [
+    {
+      "id": "m365-frontier",
+      "match": {
+        "sources": ["m365"],
+        "stages": ["planned", "private-preview", "public-preview"],
+        "textAny": ["\\bfrontier\\b"]
+      },
+      "access": {
+        "method": "tenant-setting",
+        "steps": [
+          "A Microsoft 365 admin enables the Frontier program for everyone or for selected users in the Microsoft 365 admin center (Copilot settings).",
+          "Users then see Frontier features in the Microsoft 365 Copilot app and agent store."
+        ],
+        "links": [
+          {
+            "label": "Frontier program",
+            "url": "https://www.microsoft.com/en-us/copilot/resources/frontier-program"
+          },
+          {
+            "label": "Frontier features",
+            "url": "https://www.microsoft.com/en-us/copilot/resources/frontier-features"
+          }
+        ],
+        "requirements": ["Most Frontier features need a Microsoft 365 Copilot licence"]
+      }
+    },
+    {
+      "id": "m365-teams-public-preview",
+      "match": { "sources": ["m365"], "stages": ["public-preview"], "productsAny": ["^Microsoft Teams"] },
+      "access": {
+        "method": "tenant-setting",
+        "steps": [
+          "In the Teams admin center, assign an update policy with 'Show preview features' turned on (Teams > Teams update policies).",
+          "Users in that policy turn on Public preview from Settings > About Teams."
+        ],
+        "links": [
+          {
+            "label": "Public preview in Microsoft Teams",
+            "url": "https://learn.microsoft.com/microsoftteams/public-preview-doc-updates"
+          }
+        ]
+      }
+    },
+    {
+      "id": "m365-apps-insider",
+      "match": {
+        "sources": ["m365"],
+        "stages": ["public-preview"],
+        "productsAny": ["^(Word|Excel|PowerPoint|OneNote|Microsoft 365 Apps?|Microsoft 365 app)$"],
+        "platformsAny": ["Desktop", "Mac"]
+      },
+      "access": {
+        "method": "insider-channel",
+        "steps": [
+          "Join Microsoft 365 Insider (Beta Channel or Current Channel (Preview)) from File > Account > Microsoft 365 Insider, or have an admin set the update channel.",
+          "Desktop previews reach Insider channels before Current Channel."
+        ],
+        "links": [{ "label": "Join Microsoft 365 Insider", "url": "https://insider.microsoft365.com/join" }]
+      }
+    },
+    {
+      "id": "m365-targeted-release",
+      "match": {
+        "sources": ["m365"],
+        "stages": ["public-preview", "rolling-out"],
+        "families": ["Microsoft 365", "Security"]
+      },
+      "access": {
+        "method": "targeted-release",
+        "steps": [
+          "In the Microsoft 365 admin center, go to Settings > Org settings > Organization profile > Release preferences.",
+          "Choose Targeted release for everyone or for selected users; those users get preview and rolling-out features first."
+        ],
+        "links": [
+          {
+            "label": "Set up the Standard or Targeted release options",
+            "url": "https://learn.microsoft.com/microsoft-365/admin/manage/release-options-in-office-365"
+          }
+        ]
+      }
+    },
+    {
+      "id": "biz-apps-early-access",
+      "match": { "families": ["Dynamics 365", "Power Platform"], "stages": ["public-preview"] },
+      "access": {
+        "method": "tenant-setting",
+        "steps": [
+          "Turn on preview features per environment in the Power Platform admin center (Environment > Settings > Features), or opt the environment in to early access for the release wave.",
+          "Use a sandbox environment; previews are not for production."
+        ],
+        "links": [
+          {
+            "label": "Opt in to early access updates",
+            "url": "https://learn.microsoft.com/power-platform/admin/opt-in-early-access-updates"
+          },
+          {
+            "label": "Preview features in Power Platform",
+            "url": "https://learn.microsoft.com/power-platform/admin/preview-features"
+          }
+        ]
+      }
+    },
+    {
+      "id": "azure-aks-preview",
+      "match": {
+        "sources": ["azure"],
+        "stages": ["public-preview"],
+        "productsAny": ["Kubernetes Service", "\\bAKS\\b"]
+      },
+      "access": {
+        "method": "cli-feature-flag",
+        "steps": [
+          "az extension add --name aks-preview",
+          "az feature register --namespace Microsoft.ContainerService --name <FeatureName> (the flag is named in the feature's documentation)",
+          "az provider register --namespace Microsoft.ContainerService"
+        ],
+        "links": [
+          {
+            "label": "Set up preview features in your Azure subscription",
+            "url": "https://learn.microsoft.com/azure/azure-resource-manager/management/preview-features"
+          }
+        ]
+      }
+    },
+    {
+      "id": "azure-private-preview",
+      "match": { "sources": ["azure"], "stages": ["private-preview"] },
+      "access": {
+        "method": "contact-microsoft",
+        "steps": [
+          "Private previews are by invitation. Use the sign-up link in the announcement if there is one, or ask your Microsoft account team."
+        ],
+        "links": []
+      }
+    },
+    {
+      "id": "azure-public-preview",
+      "match": { "sources": ["azure"], "stages": ["public-preview"] },
+      "access": {
+        "method": "self-serve-portal",
+        "steps": [
+          "Available to any subscription in the Azure portal, CLI or ARM.",
+          "Some previews must be registered first: Subscription > Settings > Preview features."
+        ],
+        "links": [
+          {
+            "label": "Set up preview features in your Azure subscription",
+            "url": "https://learn.microsoft.com/azure/azure-resource-manager/management/preview-features"
+          },
+          {
+            "label": "Supplemental Terms of Use for Microsoft Azure Previews",
+            "url": "https://azure.microsoft.com/support/legal/preview-supplemental-terms/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fabric-preview",
+      "match": { "families": ["Fabric"], "stages": ["public-preview"] },
+      "access": {
+        "method": "tenant-setting",
+        "steps": [
+          "Many Fabric previews must be turned on by a Fabric admin in Admin portal > Tenant settings (for the whole organisation or for security groups)."
+        ],
+        "links": [
+          {
+            "label": "About tenant settings",
+            "url": "https://learn.microsoft.com/fabric/admin/about-tenant-settings"
+          }
+        ]
+      }
+    },
+    {
+      "id": "entra-preview",
+      "match": { "stages": ["public-preview"], "productsAny": ["Entra", "Azure AD"] },
+      "access": {
+        "method": "self-serve-portal",
+        "steps": [
+          "Preview features appear in the Microsoft Entra admin center; some need to be turned on in the feature's own settings."
+        ],
+        "links": [{ "label": "Microsoft Entra admin center", "url": "https://entra.microsoft.com" }]
+      }
+    },
+    {
+      "id": "security-portal-preview",
+      "match": {
+        "families": ["Security"],
+        "stages": ["public-preview"],
+        "productsAny": ["Defender", "Sentinel"]
+      },
+      "access": {
+        "method": "tenant-setting",
+        "steps": [
+          "In the Microsoft Defender portal, go to Settings > Microsoft Defender XDR > Preview features and turn previews on."
+        ],
+        "links": [
+          {
+            "label": "Microsoft Defender XDR preview features",
+            "url": "https://learn.microsoft.com/defender-xdr/preview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "windows-insider",
+      "match": { "sources": ["windows-insider"], "stages": ["private-preview", "public-preview"] },
+      "access": {
+        "method": "insider-channel",
+        "steps": [
+          "Join the Windows Insider Program (Settings > Windows Update > Windows Insider Program) and choose the channel named in the post: Canary, Dev, Beta or Release Preview.",
+          "Features often roll out gradually even within a channel."
+        ],
+        "links": [{ "label": "Windows Insider Program", "url": "https://www.microsoft.com/windowsinsider/" }]
+      }
+    },
+    {
+      "id": "edge-insider",
+      "match": { "sources": ["edge"], "stages": ["public-preview"] },
+      "access": {
+        "method": "insider-channel",
+        "steps": [
+          "Install Microsoft Edge Beta, Dev or Canary from the Edge Insider site; they install side by side with Stable."
+        ],
+        "links": [
+          {
+            "label": "Microsoft Edge Insider channels",
+            "url": "https://www.microsoft.com/edge/download/insider"
+          }
+        ]
+      }
+    },
+    {
+      "id": "github-public-preview",
+      "match": { "sources": ["github"], "stages": ["public-preview"] },
+      "access": {
+        "method": "self-serve-portal",
+        "steps": [
+          "Turn it on from Feature preview in your GitHub profile menu, or in the organization or enterprise settings, as the changelog post describes."
+        ],
+        "links": [
+          {
+            "label": "Exploring early access releases with feature preview",
+            "url": "https://docs.github.com/get-started/using-github/exploring-early-access-releases-with-feature-preview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "github-private-preview",
+      "match": { "sources": ["github"], "stages": ["private-preview"] },
+      "access": {
+        "method": "signup-form",
+        "steps": ["Join the waitlist linked in the changelog post."],
+        "links": []
+      }
+    },
+    {
+      "id": "rolling-out",
+      "match": { "stages": ["rolling-out"] },
+      "access": {
+        "method": "automatic",
+        "steps": ["Rolling out automatically; reaching every tenant can take several weeks."],
+        "links": []
+      }
+    },
+    {
+      "id": "generally-available",
+      "match": { "stages": ["ga"] },
+      "access": {
+        "method": "automatic",
+        "steps": ["Generally available; no preview opt-in needed (licensing and configuration still apply)."],
+        "links": []
+      }
+    }
+  ]
+}

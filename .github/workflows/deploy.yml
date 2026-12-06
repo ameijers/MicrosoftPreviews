@@ -1,0 +1,75 @@
+name: Deploy
+
+# Provisions (Bicep) and deploys (Functions + Static Web App) with azd.
+# Authentication is OpenID Connect (workload identity federation): no secrets are stored in GitHub.
+# One-time setup per environment: `azd pipeline config` (creates the federated credential and sets the
+# AZURE_* repository variables), or set them by hand as GitHub environment variables (not secrets).
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to deploy
+        type: choice
+        options: [dev, prod]
+        default: dev
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment || 'dev' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Protect prod with required reviewers in the repository's environment settings.
+    environment: ${{ inputs.environment || 'dev' }}
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_ENV_NAME: ${{ vars.AZURE_ENV_NAME }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+      AZURE_PRINCIPAL_TYPE: ServicePrincipal
+      RADAR_ENVIRONMENT_TYPE: ${{ inputs.environment || 'dev' }}
+      FEATURE_MESSAGE_CENTER: ${{ vars.FEATURE_MESSAGE_CENTER || 'false' }}
+      FEATURE_AI_ENRICHMENT: ${{ vars.FEATURE_AI_ENRICHMENT || 'false' }}
+      AZURE_OPENAI_ENDPOINT: ${{ vars.AZURE_OPENAI_ENDPOINT }}
+      AZURE_OPENAI_DEPLOYMENT: ${{ vars.AZURE_OPENAI_DEPLOYMENT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - name: Cache the embedding model
+        uses: actions/cache@v4
+        with:
+          path: api/models
+          key: embedding-model-all-MiniLM-L6-v2-q8
+      - run: npm run fetch:model # bundled into the Functions package by `npm run build`
+      - run: npm test
+
+      - uses: Azure/setup-azd@v2
+
+      - name: Log in with OpenID Connect
+        run: |
+          azd auth login \
+            --client-id "$AZURE_CLIENT_ID" \
+            --federated-credential-provider github \
+            --tenant-id "$AZURE_TENANT_ID"
+
+      - name: Provision infrastructure
+        run: azd provision --no-prompt
+
+      - name: Deploy API and web app
+        run: azd deploy --no-prompt

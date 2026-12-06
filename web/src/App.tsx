@@ -1,0 +1,299 @@
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { ItemSummary, ResourceIndex } from '@radar/shared';
+import { fetchItems, fetchResourceIndex } from './api';
+import { ActiveFilters } from './components/ActiveFilters';
+import { AppBar } from './components/AppBar';
+import { CompareView } from './components/CompareView';
+import { DetailPanel } from './components/DetailPanel';
+import { FilterRail } from './components/FilterRail';
+import { QuarterView } from './components/QuarterView';
+import { RelationsView } from './components/RelationsView';
+import { SourcesPage } from './components/SourcesPage';
+import { TimelineView } from './components/TimelineView';
+import { WatchlistView } from './components/WatchlistView';
+import { countFacets, relatedCount } from './counts';
+import { downloadCsv } from './csv';
+import { saveView, storedView } from './persist';
+import { milestonePasses, quarterMilestones, quarterOf } from './quarter';
+import { navigate, useLocation } from './router';
+import {
+  addSavedView,
+  filtersOf,
+  loadSavedViews,
+  PRESETS,
+  removeSavedView,
+  type Filters,
+} from './savedViews';
+import {
+  DATA_FROM,
+  DATA_TO,
+  itemPasses,
+  parseState,
+  serializeState,
+  viewOf,
+  type View,
+  type ViewState,
+} from './state';
+import { useWatch } from './watch';
+import { useWatchData } from './watchData';
+
+type Load =
+  { status: 'loading' } | { status: 'error'; message: string } | { status: 'ok'; items: ItemSummary[] };
+
+const todayIso = () => new Date().toISOString().slice(0, 10);
+
+export function App() {
+  const { path, search } = useLocation();
+  const state = useMemo(() => parseState(search), [search]);
+  const view: View | undefined = viewOf(path);
+  const onSources = path === '/sources' || path === '/sources/';
+  const today = todayIso();
+
+  const [load, setLoad] = useState<Load>({ status: 'loading' });
+  const [index, setIndex] = useState<ResourceIndex>();
+  const [query, setQuery] = useState(state.q);
+  const [saved, setSaved] = useState(loadSavedViews);
+  const [saving, setSaving] = useState(false);
+  const stateRef = useRef(state);
+  stateRef.current = state;
+
+  const update = useCallback((patch: Partial<ViewState>, opts: { replace?: boolean } = {}) => {
+    navigate(window.location.pathname + serializeState({ ...stateRef.current, ...patch }), opts);
+  }, []);
+
+  // Debounced search box → URL. A URL change (back, a saved view) updates the box.
+  useEffect(() => setQuery(state.q), [state.q]);
+  useEffect(() => {
+    if (query === stateRef.current.q) return;
+    const t = setTimeout(() => update({ q: query }, { replace: true }), 250);
+    return () => clearTimeout(t);
+  }, [query, update]);
+
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetchItems(DATA_FROM, DATA_TO, ctrl.signal)
+      .then((r) => setLoad({ status: 'ok', items: r.items }))
+      .catch((e: unknown) => {
+        if (!ctrl.signal.aborted)
+          setLoad({ status: 'error', message: e instanceof Error ? e.message : String(e) });
+      });
+    fetchResourceIndex(ctrl.signal)
+      .then(setIndex)
+      .catch(() => undefined);
+    return () => ctrl.abort();
+  }, []);
+
+  // Remember the last view (filters and path) for the next visit.
+  useEffect(() => {
+    if (view) saveView(path === '/' ? search : `${path}${search}`);
+  }, [view, path, search]);
+
+  const all = useMemo(() => (load.status === 'ok' ? load.items : []), [load]);
+  const byId = useMemo(() => new Map(all.map((i) => [i.id, i])), [all]);
+
+  // Quarter view: milestones. Other views: items.
+  const quarter = useMemo(() => quarterOf(state.quarter), [state.quarter]);
+  const milestones = useMemo(() => quarterMilestones(all, quarter, today), [all, quarter, today]);
+  const visibleMs = useMemo(() => milestones.filter((m) => milestonePasses(m, state)), [milestones, state]);
+
+  // Compare view: the milestones of two quarters.
+  const qa = useMemo(() => quarterOf(state.qa), [state.qa]);
+  const qb = useMemo(() => quarterOf(state.qb), [state.qb]);
+  const msA = useMemo(
+    () => (view === 'compare' ? quarterMilestones(all, qa, today) : []),
+    [view, all, qa, today],
+  );
+  const msB = useMemo(
+    () => (view === 'compare' ? quarterMilestones(all, qb, today) : []),
+    [view, all, qb, today],
+  );
+  const visA = useMemo(() => msA.filter((m) => milestonePasses(m, state)), [msA, state]);
+  const visB = useMemo(() => msB.filter((m) => milestonePasses(m, state)), [msB, state]);
+  const filtered = useMemo(() => all.filter((i) => itemPasses(i, state)), [all, state]);
+
+  const visibleItems = useMemo(() => {
+    if (view !== 'quarter' && view !== 'compare') return filtered;
+    const seen = new Map<string, ItemSummary>();
+    for (const m of view === 'quarter' ? visibleMs : [...visA, ...visB]) seen.set(m.item.id, m.item);
+    return [...seen.values()];
+  }, [view, filtered, visibleMs, visA, visB]);
+
+  const counts = useMemo(
+    () =>
+      view === 'quarter' || view === 'compare'
+        ? countFacets(
+            (view === 'quarter' ? milestones : [...msA, ...msB]).map((m) => ({
+              item: m.item,
+              stage: m.stage,
+              passes: (skip) => milestonePasses(m, state, skip),
+            })),
+            visibleItems,
+            index,
+            state,
+          )
+        : countFacets(
+            all.map((i) => ({ item: i, stage: i.stage, passes: (skip) => itemPasses(i, state, skip) })),
+            visibleItems,
+            index,
+            state,
+          ),
+    [view, milestones, msA, msB, all, visibleItems, index, state],
+  );
+
+  // The watchlist: its unread count shows in the nav on every view.
+  const watch = useWatch();
+  const watchData = useWatchData(watch.ids, watch.read, byId, state, today);
+
+  const selected = (state.item && byId.get(state.item)) || visibleMs[0]?.item;
+  const select = useCallback((id: string) => update({ item: id }, { replace: true }), [update]);
+  const pickView = useCallback((f: Filters) => update({ ...f }), [update]);
+
+  const rail = (top?: ReactNode) => (
+    <FilterRail
+      state={state}
+      counts={counts}
+      onChange={(patch) => update(patch)}
+      views={[...PRESETS, ...saved]}
+      onPickView={pickView}
+      onRemoveView={(id) => setSaved((v) => removeSavedView(v, id))}
+      saving={saving}
+      onSave={(label) => {
+        setSaved((v) => addSavedView(v, label, filtersOf(state)));
+        setSaving(false);
+      }}
+      onCancelSave={() => setSaving(false)}
+      {...(view === 'quarter' || view === 'compare' ? { hideStages: ['planned' as const] } : {})}
+      {...(view === 'compare' ? { note: 'Counts cover both quarters.' } : {})}
+      {...(top ? { top } : {})}
+    />
+  );
+
+  if (onSources)
+    return (
+      <div className="app">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <AppBar search={storedView() ?? ''} query={query} onQuery={setQuery} exportCount={0} />
+        <div className="legacy" id="main">
+          <SourcesPage />
+        </div>
+      </div>
+    );
+
+  return (
+    <div className="app">
+      <a href="#main" className="skip-link">
+        Skip to results
+      </a>
+      <AppBar
+        {...(view ? { view } : {})}
+        search={search}
+        query={query}
+        onQuery={setQuery}
+        onSave={() => setSaving(true)}
+        onExport={() => downloadCsv(visibleItems)}
+        exportCount={visibleItems.length}
+        unread={watchData.unread}
+      />
+      <div className="shell">
+        {view === 'watchlist' && load.status === 'ok' ? (
+          <WatchlistView
+            all={all}
+            watch={watch}
+            data={watchData}
+            state={state}
+            today={today}
+            onChange={update}
+          />
+        ) : view === 'relations' && load.status === 'ok' ? (
+          <RelationsView
+            items={filtered}
+            state={state}
+            {...(index ? { index } : {})}
+            today={today}
+            onChange={update}
+            renderRail={rail}
+          />
+        ) : (
+          <>
+            {rail()}
+            <main className="content" id="main" tabIndex={-1}>
+              {(view === 'watchlist' || view === 'relations') && load.status !== 'ok' && (
+                <ActiveFilters state={state} onChange={(patch) => update(patch)} />
+              )}
+              {load.status === 'loading' && (
+                <p className="muted" aria-live="polite">
+                  Loading features…
+                </p>
+              )}
+              {load.status === 'error' && (
+                <p role="alert">Could not load features ({load.message}). Is the API running?</p>
+              )}
+              {load.status === 'ok' && view === 'quarter' && (
+                <QuarterView
+                  quarter={quarter}
+                  visible={visibleMs}
+                  hidden={milestones.length - visibleMs.length}
+                  lanes={state.lanes}
+                  {...(selected ? { selected: selected.id } : {})}
+                  today={today}
+                  onChange={(patch) => update(patch)}
+                  onSelect={select}
+                  filters={<ActiveFilters state={state} onChange={(patch) => update(patch)} />}
+                />
+              )}
+              {load.status === 'ok' && view === 'timeline' && (
+                <TimelineView
+                  items={filtered}
+                  state={state}
+                  today={today}
+                  {...(state.item ? { selected: state.item } : {})}
+                  relatedCount={(id) => relatedCount(id, index, state)}
+                  onChange={update}
+                  onSelect={select}
+                  filters={<ActiveFilters state={state} onChange={(patch) => update(patch)} />}
+                />
+              )}
+              {load.status === 'ok' && view === 'compare' && (
+                <CompareView
+                  qa={qa}
+                  qb={qb}
+                  a={visA}
+                  b={visB}
+                  state={state}
+                  onChange={(patch) => update(patch)}
+                  filters={<ActiveFilters state={state} onChange={(patch) => update(patch)} />}
+                />
+              )}
+              {!view && (
+                <div className="placeholder">
+                  <h1 className="display" style={{ fontSize: 22, marginBottom: 8 }}>
+                    Page not found
+                  </h1>
+                  <a href="/">Go to the Quarter view</a>
+                </div>
+              )}
+            </main>
+            {view === 'quarter' && load.status === 'ok' && (
+              <DetailPanel
+                {...(selected ? { item: selected } : {})}
+                state={state}
+                search={search}
+                today={today}
+                onChange={(patch) => update(patch)}
+                onSelect={select}
+              />
+            )}
+          </>
+        )}
+      </div>
+      <footer className="app-footer">
+        <p>
+          Data from public Microsoft sources, refreshed every 6 hours. Dates are as precise as the source
+          gives them. Not affiliated with Microsoft.
+        </p>
+      </footer>
+    </div>
+  );
+}

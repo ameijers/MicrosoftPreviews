@@ -1,0 +1,40 @@
+/* Atlas design tokens, taken from the design canvas. Fonts: Space Grotesk (headings), Inter (text). */
+:root {
+  --bg: #0F1218;
+  --surface: #12161E;
+  --surface-2: #161A22;
+  --surface-3: #1A1F2B;
+  --surface-raised: #1D2230;
+  --border: #232938;
+  --border-strong: #2A3040;
+  --divider: #1C2130;
+
+  --text: #E7EAF0;
+  --text-2: #D5DAE3;
+  --muted: #A3ACBE;
+  --faint: #8891A5;
+
+  --accent: #5EE0C1;          /* include, selection, focus, today */
+  --accent-strong: #9FF0DC;
+  --accent-tint: #15302B;
+  --accent-border: #2F6F62;
+  --exclude: #FF8A65;         /* exclude, warnings, unread */
+  --exclude-border: #7A3F2E;
+
+  --st-private: #C4B5FD;
+  --st-public: #F5A524;
+  --st-ga: #5AA9FF;
+  --st-retire: #8891A5;
+  --st-retire-bar: #C8CEDA;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-text: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-panel: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --rail-width: 272px;
+  --detail-width: 340px;
+  --target-min: 40px;
+  --target-list: 44px;
+}

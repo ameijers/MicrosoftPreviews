@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="ms.date" content="2026-01-15T00:00:00Z" />
+<meta name="updated_at" content="2026-02-16T18:34:00Z" />
+<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/windowsserverdocs-pr/blob/live/WindowsServerDocs/get-started/whats-new-windows-server-2025.md" />
+</head><body>
+<main
+					id="main"
+					role="main"
+					class="layout-body-main "
+					data-bi-name="content"
+					lang="en-us"
+					dir="ltr"
+				>
+					
+			<div
+		id="ms--content-header"
+		class="content-header default-focus border-bottom-none"
+		data-bi-name="content-header"
+	>
+		<div class="content-header-controls margin-xxs margin-inline-sm-tablet">
+			<button
+				type="button"
+				class="contents-button button button-sm margin-right-xxs"
+				data-bi-name="contents-expand"
+				aria-haspopup="true"
+				data-contents-button
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-menu"></span></span>
+				<span class="contents-expand-title"> Table of contents </span>
+			</button>
+			<button
+				type="button"
+				class="ap-collapse-behavior ap-expanded button button-sm"
+				data-bi-name="ap-collapse"
+				aria-controls="action-panel"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-exit-mode"></span></span>
+				<span>Exit editor mode</span>
+			</button>
+		</div>
+	</div> 
+		<div
+			id="action-panel"
+			role="region"
+			aria-label="Action Panel"
+			class="action-panel"
+			tabindex="-1"
+		></div>
+	
+			<div
+				data-main-column
+				class="reading-width margin-inline-auto layout-padding padding-top-none padding-top-sm-tablet padding-bottom-sm"
+			>
+				<div>
+					
+		<div id="article-header" class="background-color-body margin-bottom-xs display-none-print">
+			<div class="display-flex align-items-center justify-content-space-between">
+				
+		<details
+			id="article-header-breadcrumbs-overflow-popover"
+			class="popover popover-left"
+			data-for="article-header-breadcrumbs"
+		>
+			<summary
+				class="button button-clear button-primary button-sm inner-focus"
+				aria-label="All breadcrumbs"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-more"></span>
+				</span>
+			</summary>
+			<div id="article-header-breadcrumbs-overflow" class="popover-content"></div>
+		</details>
+
+		<bread-crumbs
+			id="article-header-breadcrumbs"
+			role="group"
+			aria-label="Breadcrumbs"
+			data-test-id="article-header-breadcrumbs"
+			class="overflow-hidden flex-grow-1 margin-right-sm margin-right-md-tablet margin-right-lg-desktop margin-left-negative-xxs padding-left-xxs"
+		></bread-crumbs>
+	 
+		<div
+			id="article-header-page-actions"
+			class="opacity-none margin-left-auto display-flex flex-wrap-no-wrap align-items-stretch"
+		>
+			
+		<button
+			class="button button-sm border-none inner-focus display-none-tablet flex-shrink-0 "
+			data-bi-name="ask-learn-assistant-entry"
+			data-test-id="ask-learn-assistant-modal-entry-mobile"
+			data-ask-learn-modal-entry
+			
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-none display-inline-flex-tablet display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-modal-entry-tablet"
+			data-ask-learn-modal-entry
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-flyout-entry"
+			data-ask-learn-flyout-entry
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	 
+
+			<details class="popover popover-right" id="article-header-page-actions-overflow">
+				<summary
+					class="justify-content-flex-start button button-clear button-sm button-primary inner-focus"
+					aria-label="More actions"
+					aria-expanded="false"
+					title="More actions"
+				>
+					<span class="icon" aria-hidden="true">
+						<span class="docon docon-more-vertical"></span>
+					</span>
+				</summary>
+				<div class="popover-content">
+					
+		<button
+			type="button"
+			id="ms--focus-mode-button"
+			data-focus-mode
+			data-bi-name="focus-mode-entry"
+			data-page-action-item="overflow-all"
+			data-popover-close
+			class="button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus display-none display-inline-flex-tablet"
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-glasses"></span>
+			</span>
+			<span>Reading mode</span>
+		</button>
+	 
+		<button
+			data-page-action-item="overflow-mobile"
+			type="button"
+			class="display-block-layout-menu-collapsed button-block button-sm inner-focus button button-clear display-none-tablet justify-content-flex-start text-align-left"
+			data-bi-name="contents-expand"
+			data-contents-button
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true"
+				><span class="docon docon-editor-list-bullet"></span
+			></span>
+			<span class="contents-expand-title">Table of contents</span>
+		</button>
+	 
+		<a
+			id="lang-link-overflow"
+			class="button-sm inner-focus button button-clear button-block justify-content-flex-start text-align-left"
+			data-bi-name="language-toggle"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-read-in-link
+			href="#"
+			hidden
+		>
+			<span class="icon" aria-hidden="true" data-read-in-link-icon>
+				<span class="docon docon-locale-globe"></span>
+			</span>
+			<span data-read-in-link-text>Read in English</span>
+		</a>
+	
+					
+		<button
+			type="button"
+			class="collection button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus"
+			data-list-type="collection"
+			data-bi-name="collection"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="collection-status">Add</span>
+		</button>
+	 
+		<button
+			type="button"
+			class="collection button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+			data-list-type="plan"
+			data-bi-name="plan"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="plan-status">Add to Plans</span>
+		</button>
+	 
+					
+		<a
+			data-contenteditbtn
+			class="button button-clear button-block button-sm inner-focus justify-content-flex-start text-align-left text-decoration-none"
+			data-bi-name="edit"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			
+			href="https://github.com/MicrosoftDocs/windowsserverdocs/blob/main/WindowsServerDocs/get-started/whats-new-windows-server-2025.md"
+			data-original_content_git_url="https://github.com/MicrosoftDocs/windowsserverdocs-pr/blob/live/WindowsServerDocs/get-started/whats-new-windows-server-2025.md"
+			data-original_content_git_url_template="{repo}/blob/{branch}/WindowsServerDocs/get-started/whats-new-windows-server-2025.md"
+			data-pr_repo=""
+			data-pr_branch=""
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-edit-outline"></span>
+			</span>
+			<span>Edit</span>
+		</a>
+	  
+		<hr class="margin-block-xxs" />
+		
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="copy-markdown"
+					data-page-action-item="overflow-all"
+					data-copy-markdown
+					data-copy-state="idle"
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span data-show-when="idle" class="docon docon-code-lang"></span>
+						<span data-show-when="loading" class="loader" hidden></span>
+						<span data-show-when="success" class="docon docon-check-mark" hidden></span>
+					</span>
+					<span>Copy Markdown</span>
+				</button>
+		   
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="print"
+					data-page-action-item="overflow-all"
+					data-popover-close
+					data-print-page
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span class="docon docon-print"></span>
+					</span>
+					<span>Print</span>
+				</button>
+		  
+	
+				</div>
+			</details>
+		</div>
+	
+			</div>
+		</div>
+	  
+		<!-- privateUnauthorizedTemplate is hidden by default -->
+		<div unauthorized-private-section data-bi-name="permission-content-unauthorized-private" hidden>
+			<hr class="hr margin-top-xs margin-bottom-sm" />
+			<div class="notification notification-info">
+				<div class="notification-content">
+					<p class="margin-top-none notification-title">
+						<span class="icon" aria-hidden="true"
+							><span class="docon docon-exclamation-circle-solid"></span
+						></span>
+						<span>Note</span>
+					</p>
+					<p class="margin-top-none authentication-determined not-authenticated">
+						Access to this page requires authorization. You can try <a class="docs-sign-in" href="#" data-bi-name="permission-content-sign-in">signing in</a> or <a  class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+					<p class="margin-top-none authentication-determined authenticated">
+						Access to this page requires authorization. You can try <a class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	
+					<div class="content"><h1 id="whats-new-in-windows-server-2025">What's new in Windows Server 2025</h1></div>
+					
+		<div
+			id="article-metadata"
+			data-bi-name="article-metadata"
+			data-test-id="article-metadata"
+			class="page-metadata-container display-flex gap-xxs justify-content-space-between align-items-center flex-wrap-wrap"
+		>
+			
+		<div class="margin-block-xxs">
+			<ul class="metadata page-metadata" data-bi-name="page info" lang="en-us" dir="ltr">
+				 <li class="display-inline">Applies to: ✅&nbsp;<a href="https://learn.microsoft.com/windows-server/get-started/windows-server-release-info" target="_blank">Windows Server 2025</a></li>
+			</ul>
+		</div>
+	 
+				<div
+					id="user-feedback"
+					class="margin-block-xxs display-none display-none-print"
+					hidden
+					data-hide-on-archived
+				>
+					
+		<button
+			id="user-feedback-button"
+			data-test-id="conceptual-feedback-button"
+			class="button button-sm button-clear button-primary display-none"
+			type="button"
+			data-bi-name="user-feedback-button"
+			data-user-feedback-button
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-like"></span>
+			</span>
+			<span>Feedback</span>
+		</button>
+	
+				</div>
+		  
+		</div>
+	 
+		<div data-id="ai-summary" class="display-none-print">
+			<div id="ms--ai-summary-cta" class="margin-top-xs display-flex align-items-center">
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-sparkle-fill gradient-text-vivid"></span>
+				</span>
+				<button
+					id="ms--ai-summary"
+					type="button"
+					class="tag tag-sm tag-suggestion margin-left-xxs"
+					data-test-id="ai-summary-cta"
+					data-bi-name="ai-summary-cta"
+					data-an="ai-summary"
+				>
+					<span class="ai-summary-cta-text">
+						Summarize this article for me
+					</span>
+				</button>
+			</div>
+			<!-- Slot where the client will render the summary card after the user clicks the CTA -->
+			<div id="ms--ai-summary-header" class="margin-top-xs"></div>
+		</div>
+	 
+		<nav
+			id="center-doc-outline"
+			class="doc-outline display-none-desktop display-none-print margin-bottom-sm"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h2 id="ms--in-this-article" class="title is-6 margin-block-xs">
+				In this article
+			</h2>
+		</nav>
+	 <div class="content"><p>This article describes some of the newest developments in Windows Server 2025, which boasts advanced features that improve security, performance, and flexibility. With faster storage options and the ability to integrate with hybrid cloud environments, managing your infrastructure is now more streamlined. Windows Server 2025 builds on the strong foundation of its predecessor and introduces a range of innovative enhancements to adapt to your needs.</p>
+<h2 id="desktop-experience-and-upgrade">Desktop experience and upgrade</h2>
+<p>Explore upgrade options and the desktop experience.</p>
+<h3 id="in-place-upgrade-from-windows-server-2012-r2">In-place upgrade from Windows Server 2012 R2</h3>
+<p>With Windows Server 2025, you can upgrade up to four versions at a time. You can upgrade directly to Windows Server 2025 from Windows Server 2012 R2 and later.</p>
+<h3 id="desktop-shell">Desktop shell</h3>
+<p>When you sign in for the first time, the desktop shell experience conforms to the style and appearance of Windows 11.</p>
+<h3 id="bluetooth">Bluetooth</h3>
+<p>You can now connect mice, keyboards, headsets, audio devices, and more via Bluetooth in Windows Server 2025.</p>
+<h3 id="dtrace">DTrace</h3>
+<p>Windows Server 2025 comes equipped with <code>dtrace</code> as a native tool. DTrace is a command-line utility that enables users to monitor and troubleshoot their system's performance in real time. With DTrace, you can dynamically instrument both the kernel and user-space code without any need to modify the code itself. This versatile tool supports a range of data collection and analysis techniques, such as aggregations, histograms, and tracing of user-level events. To learn more, see <a href="/en-us/windows-server/administration/windows-commands/dtrace" data-linktype="absolute-path">DTrace</a> for command-line help and <a href="/en-us/windows-hardware/drivers/devtest/dtrace" data-linktype="absolute-path">DTrace on Windows</a> for other capabilities.</p>
+<h3 id="email-and-accounts">Email and accounts</h3>
+<p>You can now add the following types of accounts in Windows <strong>Settings</strong> under <strong>Accounts</strong> &gt; <strong>Email &amp; accounts</strong> for Windows Server 2025:</p>
+<ul>
+<li>Microsoft Entra ID</li>
+<li>Microsoft account</li>
+<li>Work or school account</li>
+</ul>
+<p>Domain join is still required for most situations.</p>
+<h3 id="feedback-hub">Feedback Hub</h3>
+<p>To submit feedback or report problems that you encounter when you use Windows Server 2025, use the Windows Feedback Hub. Include screenshots or recordings of the process that caused the issue to help us understand your situation and share suggestions to enhance your Windows experience. To learn more, see <a href="/en-us/windows-insider/feedback-hub/feedback-hub-app" data-linktype="absolute-path">Explore the Feedback Hub</a>.</p>
+<h3 id="file-compression">File compression</h3>
+<p>Windows Server 2025 has a new compression feature. To compress an item, right-click and select <strong>Compress to</strong>. This feature supports <strong>ZIP</strong>, <strong>7z</strong>, and <strong>TAR</strong> compression formats with specific compression methods for each one.</p>
+<h3 id="pinned-apps">Pinned apps</h3>
+<p>Pinning your most-used apps is now available through the <strong>Start</strong> menu and is customizable to suit your needs. The default pinned apps are currently:</p>
+<ul>
+<li>Azure Arc Setup</li>
+<li>Feedback Hub</li>
+<li>File Explorer</li>
+<li>Microsoft Edge</li>
+<li>Server Manager</li>
+<li>Settings</li>
+<li>Terminal</li>
+<li>Windows PowerShell</li>
+</ul>
+<h3 id="task-manager">Task Manager</h3>
+<p>Windows Server 2025 uses the modern Task Manager app with <a href="/en-us/windows/apps/design/style/mica" data-linktype="absolute-path">Mica material</a> that conforms to the style of Windows 11.</p>
+<h3 id="wi-fi">Wi-Fi</h3>
+<p>It's now easier to enable wireless capabilities because the Wireless LAN Service feature is now installed by default. The wireless startup service is set to manual. To enable it, run <code>net start wlansvc</code> in the command prompt, Windows Terminal, or PowerShell.</p>
+<h3 id="windows-terminal">Windows Terminal</h3>
+<p>The Windows Terminal, a powerful and efficient multishell application for command-line users, is available in Windows Server 2025. Search for <strong>Terminal</strong> on the search bar.</p>
+<h3 id="winget">WinGet</h3>
+<p>WinGet is installed by default, which is a command-line Windows Package Manager tool that provides comprehensive package manager solutions for installing applications on Windows devices. To learn more, see <a href="/en-us/windows/package-manager/winget" data-linktype="absolute-path">Use the WinGet tool to install and manage applications</a>.</p>
+<h2 id="advanced-multilayer-security">Advanced multilayer security</h2>
+<p>Learn about security in Windows 2025.</p>
+<h3 id="hotpatch-preview">Hotpatch (preview)</h3>
+<p>Hotpatch is now available for Windows Server 2025 machines connected to Azure Arc after Hotpatch is enabled in the Azure Arc portal. You can use Hotpatch to apply OS security updates without restarting your machine. To learn more, see <a href="hotpatch" data-linktype="relative-path">Hotpatch</a>.</p>
+<div class="IMPORTANT">
+<p>Important</p>
+<p>Azure Arc-enabled Hotpatch is currently in preview. See the <a href="https://azure.microsoft.com/support/legal/preview-supplemental-terms/" data-linktype="external">Supplemental Terms of Use for Microsoft Azure Previews</a> for legal terms that apply to Azure features that are in beta, preview, or otherwise not yet released into general availability.</p>
+</div>
+<h3 id="credential-guard">Credential Guard</h3>
+<p>Starting with Windows Server 2025, Credential Guard is now enabled by default on devices that meet the requirements. For more information about Credential Guard, see <a href="/en-us/windows/security/identity-protection/credential-guard/configure" data-linktype="absolute-path">Configure Credential Guard</a>.</p>
+<h3 id="active-directory-domain-services">Active Directory Domain Services</h3>
+<p>The latest enhancements to Active Directory Domain Services (AD DS) and Active Directory Lightweight Domain Services (AD LDS) introduce a range of new functionalities and capabilities aimed at optimizing your domain management experience:</p>
+<ul>
+<li><p><strong>32k database page size optional feature</strong>: Active Directory uses an Extensible Storage Engine (ESE) database since its introduction in Windows 2000 that uses an 8k database page size. The 8k architectural design decision resulted in limitations throughout Active Directory that are documented in <a href="/en-us/previous-versions/windows/it-pro/windows-server-2003/cc756101(v=ws.10)" data-linktype="absolute-path">Active Directory maximum limits: Scalability</a>. An example of this limitation is a single record Active Directory object, which can't exceed 8k-byte size. Moving to a 32k database page format offers a huge improvement in areas affected by legacy restrictions. Multivalued attributes can now hold up to approximately 3,200 values, which is an increase by a factor of 2.6.</p>
+<p>You can install new domain controllers (DCs) with a 32k-page database that uses 64-bit Long Value IDs (LIDs) and run in 8k-page mode for compatibility with previous versions. An upgraded DC continues to use its current database format and 8k pages. Moving to a 32k-page database is done on a forestwide basis and requires that all DCs in the forest have a 32k-page capable database.</p>
+</li>
+<li><p><strong>Active Directory schema updates</strong>: Three new log database files are introduced that extend the Active Directory schema: <code>sch89.ldf</code>, <code>sch90.ldf</code>, and <code>sch91.ldf</code>. The AD LDS equivalent schema updates are in <code>MS-ADAM-Upgrade3.ldf</code>. To learn more about previous schema updates, see <a href="../identity/ad-ds/deploy/schema-updates" data-linktype="relative-path">Windows Server Active Directory schema updates</a>.</p>
+</li>
+<li><p><strong>Active Directory object repair</strong>: Enterprise administrators can now repair objects with the missing core attributes <code>SamAccountType</code> and <code>ObjectCategory</code>. Enterprise administrators can reset the <code>LastLogonTimeStamp</code> attribute on an object to the current time. These operations are achieved through a new <a href="/en-us/openspecs/windows_protocols/ms-adts/fc74972f-b267-4c1a-8716-0f5b48cf52b9" data-linktype="absolute-path">RootDSE</a> modify operation feature on the affected object called <code>fixupObjectState</code>.</p>
+</li>
+<li><p><strong>Channel binding audit support</strong>: You can now enable events 3074 and 3075 for Lightweight Directory Access Protocol (LDAP) channel binding. When the channel binding policy is modified to a more secure setting, an administrator can identify devices in the environment that don't support or fail channel binding. These audit events are also available in Windows Server 2022 and later via <a href="https://support.microsoft.com/topic/2020-2023-and-2024-ldap-channel-binding-and-ldap-signing-requirements-for-windows-kb4520412-ef185fb8-00f7-167d-744c-f299a66fc00a" data-linktype="external">KB4520412</a>.</p>
+</li>
+<li><p><strong>DC-location algorithm improvements</strong>: The DC discovery algorithm provides new functionality with improvements to mapping of short NetBIOS-style domain names to DNS-style domain names. To learn more, see <a href="../identity/ad-ds/manage/dc-locator" data-linktype="relative-path">Locating domain controllers in Windows and Windows Server</a>.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Windows doesn't use mailslots during DC discovery operations because Microsoft has announced the <a href="https://techcommunity.microsoft.com/t5/storage-at-microsoft/the-beginning-of-the-end-of-remote-mailslots-as-part-of-windows/ba-p/3762048" data-linktype="external">deprecation of WINS and mailslots</a> for these legacy technologies.</p>
+</div>
+</li>
+<li><p><strong>Forest and domain functional levels</strong>: The new functional level is used for general supportability and is required for the new 32k database page size feature. The new functional level maps to the value of <code>DomainLevel 10</code> and <code>ForestLevel 10</code> for unattended installations. Microsoft has no plans to retrofit functional levels for Windows Server 2019 and Windows Server 2022. To perform an unattended promotion and demotion of a DC, see <a href="/en-us/troubleshoot/windows-server/identity/syntax-build-answer-files-unattended-installation-ad-ds" data-linktype="absolute-path">DCPROMO answer file syntax for unattended promotion and demotion of domain controllers</a>.</p>
+<p>The <a href="/en-us/windows/win32/api/dsgetdc/nf-dsgetdc-dsgetdcnamew" data-linktype="absolute-path">DsGetDcName</a> API also supports the new flag <code>DS_DIRECTORY_SERVICE_13_REQUIRED</code> that enables location of DCs running Windows Server 2025. You can learn more about functional levels in the following articles:</p>
+<ul>
+<li><a href="../identity/ad-ds/active-directory-functional-levels" data-linktype="relative-path">AD DS functional levels</a></li>
+<li><a href="/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc753104(v=ws.11)" data-linktype="absolute-path">Raise the domain functional level</a></li>
+<li><a href="/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc730985(v=ws.11)" data-linktype="absolute-path">Raise the forest functional level</a></li>
+</ul>
+<div class="NOTE">
+<p>Note</p>
+<p>New Active Directory forests or AD LDS configuration sets are required to have a functional level of Windows Server 2016 or later. Promotion of an Active Directory or AD LDS replica requires that the existing domain or configuration set is already running with a functional level of Windows Server 2016 or later.</p>
+<p>Microsoft recommends that all customers begin planning now to upgrade their Active Directory and AD LDS servers to Windows Server 2022 in preparation for the next release.</p>
+</div>
+</li>
+<li><p><strong>Improved algorithms for Name/SID Lookups</strong>: Local security authority (LSA) Name and SID Lookup forwarding between machine accounts no longer uses the legacy Netlogon secure channel. Kerberos authentication and the DC Locator algorithm are used instead. To maintain compatibility with legacy operating systems, it's still possible to use the Netlogon secure channel as a fallback option.</p>
+</li>
+<li><p><strong>Improved security for confidential attributes</strong>: DCs and AD LDS instances only allow LDAP to add, search, and modify operations that involve confidential attributes when the connection is encrypted.</p>
+</li>
+<li><p><strong>Improved security for default machine account passwords</strong>: Active Directory now uses default computer account passwords that are randomly generated. Windows 2025 DCs block setting computer account passwords to the default password of the computer account name.</p>
+<p>To control this behavior, enable the Group Policy Object (GPO) setting <strong>Domain controller: Refuse setting default machine account password</strong> located in
+<em>Computer Configuration\Windows Settings\Security Settings\Local Policies\Security Options</em>.</p>
+<p>Utilities like Active Directory Administrative Center (ADAC), Active Directory Users and Computers (ADUC), <code>net computer</code>, and <code>dsmod</code> also honor this new behavior. Both ADAC and ADUC no longer allow creation of a pre-Windows 2000 account.</p>
+</li>
+<li><p><strong>Kerberos PKINIT support for cryptographic agility</strong>: The Kerberos Public Key Cryptography for Initial Authentication in Kerberos (PKINIT) protocol implementation is updated to allow for cryptographic agility by supporting more algorithms and removing hardcoded algorithms.</p>
+</li>
+<li><p><strong>Kerberos changes for Algorithms used for Ticket Granting Tickets</strong>: The Kerberos Distribution Center will no longer issue Ticket Granting Tickets using RC4 encryption, such as RC4-HMAC(NT).</p>
+</li>
+<li><p><strong>Kerberos changes for supported encryption type configuration</strong>: Kerberos no longer honors the legacy registry key REG_DWORD <code>SupportedEncryptionTypes</code> found in the path <code>HKEY_LOCAL_MACHINE\CurrentControlSet\Control\Lsa\Kerberos\Parameters</code>, Microsoft recommends using group policy instead. To learn more about the group policy settings, see <a href="/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/network-security-configure-encryption-types-allowed-for-kerberos" data-linktype="absolute-path">Network security: Configure encryption types allowed for Kerberos</a>.</p>
+</li>
+<li><p><strong>LAN Manager GPO setting</strong>: The GPO setting <strong>Network security: Don't store LAN Manager hash value on next password change</strong> is no longer present and doesn't apply to new versions of Windows.</p>
+</li>
+<li><p><strong>LDAP encryption by default</strong>: All new Active Directory deployments require <a href="../identity/ad-ds/ldap-signing" data-linktype="relative-path">LDAP signing (sealing) by default</a> for all LDAP client communication after a <a href="/en-us/openspecs/windows_protocols/ms-adts/989e0748-0953-455d-9d37-d08dfbf3998b" data-linktype="absolute-path">Simple Authentication and Security Layer (SASL)</a> bind. To learn more about the signing behavior, see <a href="../identity/ad-ds/ldap-signing" data-linktype="relative-path">LDAP signing for Active Directory Domain Services</a>.</p>
+</li>
+<li><p><strong>LDAP support for Transport Layer Security (TLS) 1.3</strong>: LDAP uses the latest SCHANNEL implementation and supports TLS 1.3 for LDAP over TLS connections. Using TLS 1.3 eliminates obsolete cryptographic algorithms and enhances security over older versions. TLS 1.3 aims to encrypt as much of the handshake as possible. To learn more, see <a href="/en-us/windows/win32/secauthn/protocols-in-tls-ssl--schannel-ssp-" data-linktype="absolute-path">Protocols in TLS/SSL (Schannel SSP)</a> and <a href="/en-us/windows/win32/secauthn/tls-cipher-suites-in-windows-server-2022" data-linktype="absolute-path">TLS Cipher Suites in Windows Server 2022</a>.</p>
+</li>
+<li><p><strong>Legacy Security Account Manager (SAM) remote procedure call (RPC) password change behavior</strong>: Secure protocols such as Kerberos are the preferred way to change domain user passwords. On DCs, the latest SAM RPC password change method <a href="/en-us/openspecs/windows_protocols/ms-samr/bbc1c5e5-9b81-4038-b2b9-c87d3569ed38" data-linktype="absolute-path">SamrUnicodeChangePasswordUser4</a> by using Advanced Encryption Standard (AES) is accepted by default when it's called remotely. The following legacy SAM RPC methods are blocked by default when they're called remotely:</p>
+<ul>
+<li><a href="/en-us/openspecs/windows_protocols/ms-samr/9699d8ca-e1a4-433c-a8c3-d7bebeb01476" data-linktype="absolute-path">SamrChangePasswordUser</a></li>
+<li><a href="/en-us/openspecs/windows_protocols/ms-samr/8d0bf63e-fa5f-4c75-be22-558c52075842" data-linktype="absolute-path">SamrOemChangePasswordUser2</a></li>
+<li><a href="/en-us/openspecs/windows_protocols/ms-samr/acb3204a-da8b-478e-9139-1ea589edb880" data-linktype="absolute-path">SamrUnicodeChangePasswordUser2</a></li>
+</ul>
+<p>For domain users that are members of the <a href="/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group#BKMK_Requirements" data-linktype="absolute-path">Protected Users</a> group and for local accounts on domain member computers, all remote password changes through the legacy SAM RPC interface are blocked by default, including <code>SamrUnicodeChangePasswordUser4</code>.</p>
+<p>To control this behavior, use the following GPO setting:</p>
+<p><strong>Computer Configuration</strong> &gt; <strong>Administrative Templates</strong> &gt; <strong>System</strong> &gt; <strong>Security Account Manager</strong> &gt; <strong>Configure SAM change password RPC methods policy</strong></p>
+</li>
+<li><p><strong>Non-uniform Memory Access (NUMA) support</strong>: AD DS now takes advantage of NUMA-capable hardware by using CPUs in all processor groups. Previously, Active Directory would only use CPUs in group 0. Active Directory can expand beyond 64 cores.</p>
+</li>
+<li><p><strong>Performance counters</strong>: Monitoring and troubleshooting the performance of the following counters are now available:</p>
+<ul>
+<li><strong>DC Locator</strong>: Counters specific to clients and DCs are available.</li>
+<li><strong>LSA Lookups</strong>: Name and SID Lookups through the <code>LsaLookupNames</code>, <code>LsaLookupSids</code>, and equivalent APIs. These counters are available on both client and server versions.</li>
+<li><strong>LDAP client</strong>: Available in Windows Server 2022 and later via the <a href="https://support.microsoft.com/topic/august-8-2023-kb5029250-os-build-20348-1906-2db4a1ac-8e18-443e-b4d6-ee17435cf94c" data-linktype="external">KB 5029250</a> update.</li>
+</ul>
+</li>
+<li><p><strong>Replication priority order</strong>: Administrators can now increase the system-calculated replication priority with a particular replication partner for a particular naming context. This feature allows more flexibility in configuring the replication order to address specific scenarios.</p>
+</li>
+</ul>
+<h4 id="delegated-managed-service-account">Delegated Managed Service Account</h4>
+<p>This new type of account enables migration from a service account to a delegated Managed Service Account (dMSA). This account type comes with managed and fully randomized keys to ensure minimal application changes while the original service account passwords are disabled. To learn more, see <a href="../identity/ad-ds/manage/delegated-managed-service-accounts/delegated-managed-service-accounts-overview" data-linktype="relative-path">Delegated Managed Service Accounts overview</a>.</p>
+<h3 id="windows-local-administrator-password-solution">Windows Local Administrator Password Solution</h3>
+<p>Windows Local Administrator Password Solution (LAPS) helps organizations manage local administrator passwords on their domain-joined computers. It automatically generates unique passwords for each computer's local administrator account. It then stores them securely in Active Directory and updates them regularly. Automatically generated passwords help to improve security. They reduce the risk of attackers gaining access to sensitive systems by using compromised or easily guessable passwords.</p>
+<p>Several features new to Microsoft LAPS introduce the following improvements:</p>
+<ul>
+<li><p><strong>New automatic account management</strong>: IT admins can now create a managed local account with ease. With this feature, you can customize the account name and enable or disable the account. You can even randomize the account name for enhanced security. The update also includes improved integration with existing local account management policies from Microsoft. To learn more about this feature, see <a href="/en-us/windows-server/identity/laps/laps-concepts-account-management-modes" data-linktype="absolute-path">Windows LAPS account management modes</a>.</p>
+</li>
+<li><p><strong>New image rollback detection</strong>: Windows LAPS now detects when an image rollback occurs. If a rollback does happen, the password stored in Active Directory might no longer match the password stored locally on the device. Rollbacks can result in a <em>torn state</em>. In this case, the IT admin is unable to sign in to the device by using the persisted Windows LAPS password.</p>
+<p>To address this issue, a new feature was added that includes an Active Directory attribute called <code>msLAPS-CurrentPasswordVersion</code>. This attribute contains a random globally unique identifier (GUID) written by Windows LAPS every time a new password is persisted in Active Directory and saved locally. During every processing cycle, the GUID stored in <code>msLAPS-CurrentPasswordVersion</code> is queried and compared to the locally persisted copy. If they're different, the password is immediately rotated.</p>
+<p>To enable this feature, run the latest version of the <code>Update-LapsADSchema</code> cmdlet. Windows LAPS then recognizes the new attribute and begins to use it. If you don't run the updated version of the <code>Update-LapsADSchema</code> cmdlet, Windows LAPS logs a 10108 warning event in the event log but continues to function normally in all other respects.</p>
+<p>No policy settings are used to enable or configure this feature. The feature is always enabled after the new schema attribute is added.</p>
+</li>
+<li><p><strong>New passphrase</strong>: IT admins can now use a new feature in Windows LAPS that enables the generation of less-complex passphrases. An example is a passphrase such as <strong>EatYummyCaramelCandy</strong>. This phrase is easier to read, remember, and type compared to a traditional password like <strong>V3r_b4tim#963?</strong>.</p>
+<p>With this new feature, you can configure the <code>PasswordComplexity</code> policy setting to select one of three different word lists for passphrases. All of the lists are included in Windows and don't require a separate download. A new policy setting called <code>PassphraseLength</code> controls the number of words used in the passphrase.</p>
+<p>When you create a passphrase, the specified number of words are randomly selected from the chosen word list and concatenated. The first letter of each word is capitalized to enhance readability. This feature also fully supports backing up passwords to either Active Directory or Microsoft Entra ID.</p>
+<p>The passphrase word lists used in the three new <code>PasswordComplexity</code> passphrase settings are sourced from the Electronic Frontier Foundation article <a href="https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases" data-linktype="external">Deep Dive: EFF's New Wordlists for Random Passphrases</a>. The <a href="https://go.microsoft.com/fwlink/?linkid=2255471" data-linktype="external">Windows LAPS Passphrase Word Lists</a> is licensed under the CC-BY-3.0 attribution license and is available for download.</p>
+<div class="NOTE">
+<p>Note</p>
+<p>Windows LAPS doesn't allow for customization of the built-in word lists or the use of customer-configured word lists.</p>
+</div>
+</li>
+<li><p><strong>Improved readability password dictionary</strong>: Windows LAPS introduces a new <code>PasswordComplexity</code> setting that enables IT admins to create less complex passwords. You can use this feature to customize LAPS to use all four character categories (uppercase letters, lowercase letters, numbers, and special characters) like the existing complexity setting of <code>4</code>. With the new setting of <code>5</code>, the more complex characters are excluded to enhance password readability and minimize confusion. For example, the numeral <strong>1</strong> and the letter <strong>I</strong> are never used with the new setting.</p>
+<p>When <code>PasswordComplexity</code> is configured to <code>5</code>, the following changes are made to the default password dictionary character set:</p>
+<ul>
+<li><strong>Don't use:</strong> The letters <strong>I</strong>, <strong>O</strong>, <strong>Q</strong>, <strong>l</strong>, <strong>o</strong></li>
+<li><strong>Don't use:</strong> The numbers <strong>0</strong>, <strong>1</strong></li>
+<li><strong>Don't use:</strong> The special characters <strong>,</strong>, <strong>.</strong>, <strong>&amp;</strong>, <strong>{</strong>, <strong>}</strong>, <strong>[</strong>, <strong>]</strong>, <strong>(</strong>, <strong>)</strong>, <strong>;</strong></li>
+<li><strong>Use:</strong> The special characters <strong>:</strong>, <strong>=</strong>, <strong>?</strong>, <strong>*</strong></li>
+</ul>
+<p>The ADUC snap-in (via Microsoft Management Console) now features an improved Windows LAPS tab. The Windows LAPS password now appears in a new font that enhances its readability when it appears in plain text.</p>
+</li>
+<li><p><strong>Post-authentication action support for terminating individual processes</strong>: A new option is added to the <strong>Post-authentication actions</strong> (PAA) Group Policy setting, <code>Reset the password, sign out the managed account, and terminate any remaining processes</code>, which is located in <strong>Computer Configuration</strong> &gt; <strong>Administrative Templates</strong> &gt; <strong>System</strong> &gt; <strong>LAPS</strong> &gt; <strong>Post-authentication actions</strong>.</p>
+<p>This new option is an extension of the previous option, <code>Reset the password and log off the managed account</code>. After configuration, the PAA notifies and then terminates any interactive sign-in sessions. It enumerates and terminates any remaining processes that are still running under the local account identity managed by Windows LAPS. No notification precedes this termination.</p>
+<p>The expansion of logging events during the execution of PAA provides deeper insights into the operation.</p>
+</li>
+</ul>
+<p>To learn more about Windows LAPS, see <a href="/en-us/windows-server/identity/laps/laps-overview" data-linktype="absolute-path">What is Windows LAPS?</a>.</p>
+<h3 id="openssh">OpenSSH</h3>
+<p>In earlier versions of Windows Server, the OpenSSH connectivity tool required manual installation before use. The OpenSSH server-side component is installed by default in Windows Server 2025. The Server Manager UI also includes a one-step option under <strong>Remote SSH Access</strong> that enables or disables the <code>sshd.exe</code> service. Also, you can add users to the <strong>OpenSSH Users</strong> group to allow or restrict access to your devices. To learn more, see <a href="/en-us/windows-server/administration/openssh/openssh_overview" data-linktype="absolute-path">OpenSSH for Windows overview</a>.</p>
+<h3 id="security-baseline">Security baseline</h3>
+<p>By implementing a customized security baseline, you can establish security measures right from the beginning for your device or VM role based on the recommended security posture. This baseline comes equipped with more than 350 preconfigured Windows security settings. You can use the settings to apply and enforce specific security settings that align with the best practices recommended by Microsoft and industry standards. To learn more, see <a href="../security/osconfig/osconfig-overview" data-linktype="relative-path">OSConfig overview</a>.</p>
+<h3 id="virtualization-based-security-enclaves">Virtualization-based security enclaves</h3>
+<p>A virtualization-based security (VBS) enclave is a software-based trusted execution environment inside the address space of a host application. VBS enclaves use underlying <a href="/en-us/windows-hardware/design/device-experiences/oem-vbs" data-linktype="absolute-path">VBS technology</a> to isolate the sensitive portion of an application in a secure partition of memory. VBS enclaves enable isolation of sensitive workloads from both the host application and the rest of the system.</p>
+<p>VBS enclaves enable applications to protect their secrets by removing the need to trust admins and hardening against malicious attackers. For more information, read the <a href="/en-us/windows/win32/trusted-execution/vbs-enclaves" data-linktype="absolute-path">VBS enclaves Win32 reference</a>.</p>
+<h3 id="virtualization-based-security-key-protection">Virtualization-based security key protection</h3>
+<p>VBS key protection enables Windows developers to secure cryptographic keys by using VBS. VBS uses the virtualization extension capability of the CPU to create an isolated runtime outside of the normal OS.</p>
+<p>When in use, VBS keys are isolated in a secure process. Key operations can occur without exposing the private key material outside of this space. At rest, a TPM key encrypts private key material, which binds VBS keys to the device. Keys protected in this way can't be dumped from process memory or exported in plain text from a user's machine.</p>
+<p>VBS key protection helps prevent exfiltration attacks by any admin-level attacker. VBS must be enabled to use key protection. For information about how to enable VBS, see <a href="/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity" data-linktype="absolute-path">Enable memory integrity</a>.</p>
+<h3 id="secured-connectivity">Secured connectivity</h3>
+<p>The following sections discuss security for connections.</p>
+<h4 id="secure-certificate-management">Secure certificate management</h4>
+<p>Searching or retrieving certificates on Windows now supports SHA-256 hashes, as described in the functions <a href="/en-us/windows/win32/api/wincrypt/nf-wincrypt-certfindcertificateinstore" data-linktype="absolute-path">CertFindCertificateInStore</a> and <a href="/en-us/windows/win32/api/wincrypt/nf-wincrypt-certgetcertificatecontextproperty" data-linktype="absolute-path">CertGetCertificateContextProperty</a>. TLS server authentication is more secure across Windows and now requires a minimum RSA key length of 2,048 bits. For more information, read <a href="https://techcommunity.microsoft.com/t5/windows-it-pro-blog/tls-server-authentication-deprecation-of-weak-rsa-certificates/ba-p/4134028" data-linktype="external">TLS server authentication: Deprecation of weak RSA certificates</a>.</p>
+<h4 id="smb-over-quic">SMB over QUIC</h4>
+<p>The <a href="../storage/file-server/smb-over-quic" data-linktype="relative-path">SMB over QUIC</a> server feature, which was only available in Windows Server Azure Edition, is now available in both Windows Server Standard and Windows Server Datacenter versions. SMB over QUIC adds the benefits of the QUIC, which provides low-latency, encrypted connections over the internet.</p>
+<h5 id="smb-over-quic-enablement-policy">SMB over QUIC enablement policy</h5>
+<p>Administrators can disable the SMB over QUIC client through Group Policy and PowerShell. To disable SMB over QUIC by using Group Policy, set the <strong>Enable SMB over QUIC</strong> policy in the following paths to <strong>Disabled</strong>:</p>
+<ul>
+<li><em>Computer Configuration\Administrative Templates\Network\Lanman Workstation</em></li>
+<li><em>Computer Configuration\Administrative Templates\Network\Lanman Server</em></li>
+</ul>
+<p>To disable SMB over QUIC by using PowerShell, run this command in an elevated PowerShell prompt:</p>
+<pre><code class="lang-powershell">Set-SmbClientConfiguration -EnableSMBQUIC $false
+</code></pre>
+<h5 id="smb-signing-and-encryption-auditing">SMB signing and encryption auditing</h5>
+<p>Administrators can enable auditing of the SMB server and client for support of SMB signing and encryption. If a non-Microsoft client or server lacks support for SMB encryption or signing, it can be detected. When a non-Microsoft device or software states it supports SMB 3.1.1, but fails to support SMB signing, it violates the <a href="/en-us/archive/blogs/openspecification/smb-3-1-1-pre-authentication-integrity-in-windows-10" data-linktype="absolute-path">SMB 3.1.1 Pre-authentication integrity</a> protocol requirement.</p>
+<p>You can configure SMB signing and encryption auditing settings by using Group Policy or PowerShell. You can change these policies in the following Group Policy paths:</p>
+<ul>
+<li><em>Computer Configuration\Administrative Templates\Network\Lanman Server\Audit client does not support encryption</em></li>
+<li><em>Computer Configuration\Administrative Templates\Network\Lanman Server\Audit client does not support signing</em></li>
+<li><em>Computer Configuration\Administrative Templates\Network\Lanman Workstation\Audit server does not support encryption</em></li>
+<li><em>Computer Configuration\Administrative Templates\Network\Lanman Workstation\Audit server does not support signing</em></li>
+</ul>
+<p>To perform these changes by using PowerShell, run these commands in an elevated prompt where <code>$true</code> enables and <code>$false</code> disables these settings:</p>
+<pre><code class="lang-powershell">Set-SmbServerConfiguration -AuditClientDoesNotSupportEncryption $true
+Set-SmbServerConfiguration -AuditClientDoesNotSupportSigning $true
+
+Set-SmbClientConfiguration -AuditServerDoesNotSupportEncryption $true
+Set-SmbClientConfiguration -AuditServerDoesNotSupportSigning $true
+</code></pre>
+<p>Event logs for these changes are stored in the following Event Viewer paths with their specific Event ID.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Event ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applications and Services Logs\Microsoft\Windows\SMBClient\Audit</td>
+<td>31998 <br> 31999</td>
+</tr>
+<tr>
+<td>Applications and Services Logs\Microsoft\Windows\SMBServer\Audit</td>
+<td>3021 <br> 3022</td>
+</tr>
+</tbody>
+</table>
+<h5 id="smb-over-quic-auditing">SMB over QUIC auditing</h5>
+<p>SMB over QUIC client connection auditing captures events that are written to an event log to include the QUIC transport in the Event Viewer. These logs are stored in the following paths with their specific Event ID.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Event ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applications and Services Logs\Microsoft\Windows\SMBClient\Connectivity</td>
+<td>30832</td>
+</tr>
+<tr>
+<td>Applications and Services Logs\Microsoft\Windows\SMBServer\Connectivity</td>
+<td>1913</td>
+</tr>
+</tbody>
+</table>
+<h5 id="smb-over-quic-client-access-control">SMB over QUIC client access control</h5>
+<p>Windows Server 2025 includes client access control for SMB over QUIC. SMB over QUIC is an alternative to TCP and RDMA that supplies secure connectivity to edge file servers over untrusted networks. Client access control introduces more controls to restrict access to your data by using certificates. To learn more, see <a href="../storage/file-server/configure-smb-over-quic-client-access-control#how-client-access-control-works" data-linktype="relative-path">How client access control works</a>.</p>
+<h4 id="smb-alternative-ports">SMB alternative ports</h4>
+<p>You can use the SMB client to connect to alternative TCP, QUIC, and RDMA ports instead of their IANA/IETF defaults of 445, 5445, and 443. You can configure alternative ports via Group Policy or PowerShell. Previously, the SMB server in Windows mandated inbound connections to use the IANA-registered port TCP/445 while the SMB TCP client allowed only outbound connections to that same TCP port. Now, SMB over QUIC allows for SMB alternative ports where QUIC-mandated UDP/443 ports are available for both server and client devices. To learn more, see <a href="../storage/file-server/smb-ports" data-linktype="relative-path">Configure alternative SMB ports</a>.</p>
+<h4 id="smb-firewall-rule-hardening">SMB firewall rule hardening</h4>
+<p>Previously, when a share was created, the SMB firewall rules were automatically configured to enable the <strong>File and Printer Sharing</strong> group for the relevant firewall profiles. Now the creation of an SMB share in Windows results in the automatic configuration of the new <strong>File and Printer Sharing (Restrictive)</strong> group, which no longer permits inbound NetBIOS ports 137-139. To learn more, see <a href="../storage/file-server/smb-secure-traffic#updated-firewall-rules" data-linktype="relative-path">Updated firewall rules</a>.</p>
+<h4 id="smb-encryption">SMB encryption</h4>
+<p><a href="../storage/file-server/smb-security#smb-encryption" data-linktype="relative-path">Enforce SMB encryption</a> is enabled for all outbound SMB client connections. With this update, administrators can set a mandate that all destination servers support SMB 3.x and encryption. If a server lacks these capabilities, the client is unable to establish a connection.</p>
+<h4 id="smb-authentication-rate-limiter">SMB authentication rate limiter</h4>
+<p>The SMB authentication rate limiter limits the number of authentication attempts within a certain time period. The SMB authentication rate limiter helps combat brute-force authentication attacks. The service for the SMB server uses the authentication rate limiter to implement a delay between each failed NTLM- or PKU2U-based authentication attempt. The service is enabled by default. To learn more, see <a href="../storage/file-server/configure-smb-authentication-rate-limiter#how-smb-authentication-rate-limiter-works" data-linktype="relative-path">How SMB authentication rate limiter works</a>.</p>
+<h4 id="disable-smb-ntlm">Disable SMB NTLM</h4>
+<p>Beginning with Windows Server 2025, the SMB client supports NTLM blocking for remote outbound connections. Previously, the Windows Simple and Protected GSSAPI Negotiation Mechanism (<a href="/en-us/openspecs/windows_protocols/ms-spng/b16309d8-4a93-4fa6-9ee2-7d84b2451c84" data-linktype="absolute-path">SPNEGO</a>) negotiated Kerberos, NTLM, and other mechanisms with the destination server to determine a supported security package. To learn more, see <a href="../storage/file-server/smb-ntlm-blocking" data-linktype="relative-path">Block NTLM connections on SMB</a>.</p>
+<h4 id="smb-dialect-control">SMB dialect control</h4>
+<p>You can now <a href="../storage/file-server/manage-smb-dialects" data-linktype="relative-path">manage SMB dialects in Windows</a>. When configured, the SMB server determines which SMB 2 and SMB 3 dialects it negotiates compared to the previous behavior and matches only the highest dialect.</p>
+<h4 id="smb-signing">SMB signing</h4>
+<p>SMB signing is now required by default for all SMB outbound connections. Previously, it was required only when you connected to shares named <strong>SYSVOL</strong> and <strong>NETLOGON</strong> on Active Directory DCs. To learn more, see <a href="../storage/file-server/smb-signing-overview#how-signing-works" data-linktype="relative-path">How signing works</a>.</p>
+<h4 id="remote-mailslot">Remote Mailslot</h4>
+<p>The Remote Mailslot protocol is disabled by default for SMB and for DC Locator protocol use with Active Directory. Remote Mailslot might be removed in a later release. To learn more, see <a href="removed-deprecated-features-windows-server" data-linktype="relative-path">Features removed or no longer developed in Windows Server</a>.</p>
+<h4 id="routing-and-remote-access-services-hardening">Routing and Remote Access Services hardening</h4>
+<p>By default, new Routing and Remote Access Services (RRAS) installations don't accept VPN connections based on PPTP and L2TP. You can still enable these protocols, if necessary. VPN connections based on SSTP and IKEv2 are still accepted without any change.</p>
+<p>Existing configurations retain their behavior. For example, if you run Windows Server 2019 and accept PPTP and L2TP connections, and you upgrade to Windows Server 2025 by using an in-place upgrade, connections based on L2TP and PPTP are still accepted. This change doesn't affect Windows client operating systems. To learn more about how to reenable PPTP and L2TP, see <a href="../remote/remote-access/configure-vpn-protocols" data-linktype="relative-path">Configure VPN protocols</a>.</p>
+<h3 id="ipsec-default-keying-protocol-change">IPsec default keying protocol change</h3>
+<p>The default keying modules have been changed to IKEv1 and IKEv2 for IPsec connections authenticated with machine certificates. For other authentication methods, the default AuthIP and IKEv1 remain. This applies to both Windows Server 2025 and Windows 11 24H2 clients. In the registry path <code>HKLM:\SYSTEM\CurrentControlSet\Services\MpsSvc\Parameters</code>, the <code>IpsecRestoreLegacyKeyMod</code> entry with a value of <strong>0</strong> utilizes the new sequence, IKEv2 and IKEv1. A value of <strong>1</strong> utilizes the previous sequence, AuthIP and IKEv1. To revert to the previous behavior, add the following registry key on systems using the new default keying protocol sequence. A reboot is required for changes to take effect.</p>
+<pre><code class="lang-powershell">New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\MpsSvc\Parameters" -Name "IpsecRestoreLegacyKeyMod" -PropertyType "DWORD" -Value 1
+</code></pre>
+
+<!-- trimmed -->
+</main>
+</body></html>

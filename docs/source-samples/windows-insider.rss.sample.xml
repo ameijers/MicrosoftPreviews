@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Windows Insider Blog</title>
+	<atom:link href="https://blogs.windows.com/windows-insider/feed/" rel="self" type="application/rss+xml" />
+	<link>https://blogs.windows.com/windows-insider/</link>
+	<description></description>
+	<lastBuildDate>Fri, 04 Dec 2026 17:25:07 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=6.9.12</generator>
+
+<image>
+	<url>https://winblogs.thesourcemediaassets.com/sites/44/2021/06/cropped-browser-icon-logo-32x32.jpg</url>
+	<title>Windows Insider Blog</title>
+	<link>https://blogs.windows.com/windows-insider/</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>Copilot Code (Preview) now available to Windows Insiders: build the tool you&#8217;ve been wishing for</title>
+		<link>https://blogs.windows.com/windows-insider/2026/12/04/copilot-code-preview-now-available-to-windows-insiders-build-the-tool-youve-been-wishing-for/</link>
+		
+		<dc:creator><![CDATA[Stephen Lines]]></dc:creator>
+		<pubDate>Fri, 04 Dec 2026 18:06:50 +0000</pubDate>
+				<category><![CDATA[PC]]></category>
+		<category><![CDATA[Windows Insider Program]]></category>
+		<guid isPermaLink="false">https://blogs.windows.com/windows-insider/?p=179298</guid>
+
+					<description><![CDATA[<p><span data-contrast="auto">Hello Windows Insiders,</span><span data-ccp-props="{}"> </span></p>
+<p><span data-contrast="auto">Most of us have a tool we wish existed: a tracker for a side business, a dashboard for the household budget, a study app built fr</p>
+<p>The post <a href="https://blogs.windows.com/windows-insider/2026/12/04/copilot-code-preview-now-available-to-windows-insiders-build-the-tool-youve-been-wishing-for/">Copilot Code (Preview) now available to Windows Insiders: build the tool you&#8217;ve been wishing for</a> appeared first on <a href="https://blogs.windows.com/windows-insider">Windows Insider Blog</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<span data-contrast="auto">Hello Windows Insiders,</span><span data-ccp-props="{}"> </span>
+
+<span data-contrast="auto">Most of us have a tool we wish existed: a tracker for a side business, a dashboard for the household budget, a study app built from our own notes. With Copilot Code (Preview) in the Copilot app on Windows, you can describe what you want in plain language, and Copilot builds it on your PC, asking questions when it needs more detail and showing a live preview as it works. No coding experience is needed, and if you do code, the code is one click away.</span><span data-ccp-props="{}"> </span>
+
+<span data-contrast="auto">We recently began rolling out Copilot Code to a portion of Windows Insiders. Starting this week, it's available to Windows Insiders in the United States and Canada who sign in to the Copilot app with a personal Microsoft account that has a Microsoft 365 Premium or Pro subscription.</span><span data-ccp-props="{}"> </span>
+
+[caption id="attachment_179300" align="aligncenter" width="2414"]<a href="https://winblogs.thesourcemediaassets.com/sites/44/2026/12/Copilot-Code-Image.png"><img class="size-full wp-image-179300" src="https://winblogs.thesourcemediaassets.com/sites/44/2026/12/Copilot-Code-Image.png" alt="Copilot Code in Windows Copilot App." width="2414" height="1506" /></a> Copilot Code in Windows Copilot App.[/caption]
+
+<b><span data-contrast="none">What you can build</span></b><span data-ccp-props="{&quot;134245418&quot;:true,&quot;134245529&quot;:true,&quot;335559738&quot;:480,&quot;335559739&quot;:0}"> </span>
+
+<span data-contrast="auto">Describe the outcome you want and who it's for, rather than how to code it. A few prompts to try:</span><span data-ccp-props="{}"> </span>
+<ul>
+ 	<li data-leveltext="" data-font="Symbol" data-listid="6" data-list-defn-props="{&quot;335552541&quot;:1,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Symbol&quot;,&quot;469769242&quot;:[8226],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;&quot;,&quot;469777815&quot;:&quot;multilevel&quot;}" data-aria-posinset="1" data-aria-level="1"><i><span data-contrast="auto">"Create a reading tracker with an Add book button and a list of books."</span></i><span data-ccp-props="{}"> </span></li>
+</ul>
+<ul>
+ 	<li data-leveltext="" data-font="Symbol" data-listid="6" data-list-defn-props="{&quot;335552541&quot;:1,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Symbol&quot;,&quot;469769242&quot;:[8226],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;&quot;,&quot;469777815&quot;:&quot;multilevel&quot;}" data-aria-posinset="2" data-aria-level="1"><i><span data-contrast="auto">"Build a dashboard that tracks weekly spending by category."</span></i><span data-ccp-props="{}"> </span></li>
+</ul>
+<ul>
+ 	<li data-leveltext="" data-font="Symbol" data-listid="6" data-list-defn-props="{&quot;335552541&quot;:1,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Symbol&quot;,&quot;469769242&quot;:[8226],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;&quot;,&quot;469777815&quot;:&quot;multilevel&quot;}" data-aria-posinset="3" data-aria-level="1"><i><span data-contrast="auto">"Create a website for a neighborhood event with a schedule and sign-up form."</span></i><span data-ccp-props="{}"> </span></li>
+</ul>
+<ul>
+ 	<li data-leveltext="" data-font="Symbol" data-listid="6" data-list-defn-props="{&quot;335552541&quot;:1,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Symbol&quot;,&quot;469769242&quot;:[8226],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;&quot;,&quot;469777815&quot;:&quot;multilevel&quot;}" data-aria-posinset="4" data-aria-level="1"><i><span data-contrast="auto">"Write a script that sorts the files in my Downloads folder into a folder for each month."</span></i><span data-ccp-props="{}"> </span></li>
+</ul>
+<span data-contrast="auto">You can also start from what you already have: attach spreadsheets, CSV files, PDFs, documents, images, or presentations, paste in text, or open an existing folder on your PC. Turn the rate sheet you keep in Excel into a quote calculator, or your lecture notes into a quiz app that tracks what you keep missing.</span><span data-ccp-props="{}"> </span>
+
+<b><span data-contrast="none">Get started</span></b><span data-ccp-props="{&quot;134245418&quot;:true,&quot;134245529&quot;:true,&quot;335559738&quot;:480,&quot;335559739&quot;:0}"> </span>
+<ol>
+ 	<li><span data-contrast="auto">Update the Copilot app from the Microsoft Store to version 157.0.4341.60 or higher.</span><span data-ccp-props="{}"> </span></li>
+ 	<li><span data-contrast="auto">Sign in with a personal Microsoft account that has a Microsoft 365 Premium or Pro subscription.</span><span data-ccp-props="{}"> </span></li>
+ 	<li><span data-contrast="auto">Select </span><b><span data-contrast="auto">Code</span></b><span data-contrast="auto"> in the tab switcher in the left side panel.</span><span data-ccp-props="{}"> </span></li>
+ 	<li><span data-contrast="auto">Describe what you want to build and send your request. If Copilot Code asks a few questions first, answer them or go with the suggested option.</span><span data-ccp-props="{}"> </span></li>
+</ol>
+<span data-contrast="auto">The first time you open Copilot Code, the app downloads about 300 MB of files it needs. This happens only once.</span><span data-ccp-props="{}"> </span>
+
+<b><span data-contrast="none">Build and refine in plain language</span></b><span data-ccp-props="{&quot;134245418&quot;:true,&quot;134245529&quot;:true,&quot;335559738&quot;:480,&quot;335559739&quot;:0}"> </span>
+
+<span data-contrast="auto">Progress updates show each step Copilot Code takes, and for supported websites and apps, the canvas shows a live preview with the code a click away. To change your project, keep the conversation going, one focused change at a time. If you don't like where a change went, ask Copilot Code to return to an earlier version.</span><span data-ccp-props="{}"> </span>
+
+<span data-contrast="auto">Choose how you work together: </span><b><span data-contrast="auto">Interactive</span></b><span data-contrast="auto"> (the default) lets you give direction as you go, </span><b><span data-contrast="auto">Plan</span></b><span data-contrast="auto"> shows the approach for your review before anything changes, and </span><b><span data-contrast="auto">Automatic</span></b><span data-contrast="auto"> handles well-defined tasks with fewer interruptions while your approval settings still apply. Use the model picker to choose a model from Anthropic, OpenAI, or leave it on </span><b><span data-contrast="auto">Auto</span></b><span data-contrast="auto">. Projects are saved on your PC with their conversations, so you can reopen them from </span><b><span data-contrast="auto">Recents</span></b><span data-contrast="auto"> or export the files.</span><span data-ccp-props="{}"> </span>
+
+<b><span data-contrast="none">You stay in control</span></b><span data-ccp-props="{&quot;134245418&quot;:true,&quot;134245529&quot;:true,&quot;335559738&quot;:480,&quot;335559739&quot;:0}"> </span>
+
+<span data-contrast="auto">Copilot Code is designed to ask first and keep you in the loop. It works in the project folder you choose, and by default it asks for your approval before it accesses other locations, connects to the internet, runs a command, or deletes files. A sandbox, on by default for local projects, limits which files and network resources it can reach, and you can decline any step or stop a task at any time.</span><span data-ccp-props="{}"> </span>
+
+<span data-contrast="auto">Like any AI, Copilot Code can make mistakes, so test what it builds before you rely on it or share it. To learn more, see <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/copilot-code-security-considerations">Copilot Code security considerations.</a></span>
+
+<b><span data-contrast="none">What to expect in preview</span></b><span data-ccp-props="{&quot;134245418&quot;:true,&quot;134245529&quot;:true,&quot;335559738&quot;:480,&quot;335559739&quot;:0}"> </span>
+<ul>
+ 	<li data-leveltext="" data-font="Symbol" data-listid="6" data-list-defn-props="{&quot;335552541&quot;:1,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Symbol&quot;,&quot;469769242&quot;:[8226],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;&quot;,&quot;469777815&quot;:&quot;multilevel&quot;}" data-aria-posinset="5" data-aria-level="1"><span data-contrast="auto">Copilot Code is included with Microsoft 365 Premium and Pro and uses your AI usage allowance.</span><span data-ccp-props="{}"> </span></li>
+</ul>
+<ul>
+ 	<li data-leveltext="" data-font="Symbol" data-listid="6" data-list-defn-props="{&quot;335552541&quot;:1,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Symbol&quot;,&quot;469769242&quot;:[8226],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;&quot;,&quot;469777815&quot;:&quot;multilevel&quot;}" data-aria-posinset="6" data-aria-level="1"><span data-contrast="auto">At launch, it's available only in the United States and Canada.</span><span data-ccp-props="{}"> </span></li>
+</ul>
+<ul>
+ 	<li data-leveltext="" data-font="Symbol" data-listid="6" data-list-defn-props="{&quot;335552541&quot;:1,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Symbol&quot;,&quot;469769242&quot;:[8226],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;&quot;,&quot;469777815&quot;:&quot;multilevel&quot;}" data-aria-posinset="7" data-aria-level="1"><span data-contrast="auto">GitHub is optional. If you have an account, you can connect it to work on an existing project, ask questions about its code, or have Copilot Code propose changes on GitHub for your review.</span><span data-ccp-props="{}"> </span></li>
+</ul>
+<ul>
+ 	<li data-leveltext="" data-font="Symbol" data-listid="6" data-list-defn-props="{&quot;335552541&quot;:1,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Symbol&quot;,&quot;469769242&quot;:[8226],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;&quot;,&quot;469777815&quot;:&quot;multilevel&quot;}" data-aria-posinset="8" data-aria-level="1"><span data-contrast="auto">Code conversations don't carry over from Chat or Cowork yet. </span><span data-ccp-props="{}"> </span></li>
+</ul>
+<ul>
+ 	<li data-leveltext="" data-font="Symbol" data-listid="6" data-list-defn-props="{&quot;335552541&quot;:1,&quot;335559685&quot;:720,&quot;335559991&quot;:360,&quot;469769226&quot;:&quot;Symbol&quot;,&quot;469769242&quot;:[8226],&quot;469777803&quot;:&quot;left&quot;,&quot;469777804&quot;:&quot;&quot;,&quot;469777815&quot;:&quot;multilevel&quot;}" data-aria-posinset="9" data-aria-level="1"><span data-contrast="auto">Using a work or school account? Copilot Code is rolling out to commercial customers in the Frontier program.</span><span data-ccp-props="{}"> </span></li>
+</ul>
+<b><span data-contrast="none">Tell us what you build</span></b><span data-ccp-props="{&quot;134245418&quot;:true,&quot;134245529&quot;:true,&quot;335559738&quot;:480,&quot;335559739&quot;:0}"> </span>
+
+<span data-contrast="auto">We’d love to hear your feedback as you start building. In Feedback Hub (WIN + F), under </span><b><span data-contrast="auto">Apps &gt; Copilot on Windows</span></b><span data-contrast="auto">, tell us what you built, what surprised you, and where Copilot Code got stuck. For step-by-step help, see <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-copilot-code">Get started with Copilot Code</a> for personal accounts. </span>
+
+<span data-contrast="auto">Thanks,</span><span data-ccp-props="{}"> </span>
+
+<span data-contrast="auto">Microsoft Copilot Team</span><span data-ccp-props="{}"> </span>]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Announcing new builds for 4 December 2026</title>
+		<link>https://blogs.windows.com/windows-insider/2026/12/04/announcing-new-builds-for-4-december-2026/</link>
+		
+		<dc:creator><![CDATA[Stephen Lines]]></dc:creator>
+		<pubDate>Fri, 04 Dec 2026 18:05:50 +0000</pubDate>
+				<category><![CDATA[PC]]></category>
+		<category><![CDATA[Windows Insider Program]]></category>
+		<guid isPermaLink="false">https://blogs.windows.com/windows-insider/?p=179295</guid>
+
+					<description><![CDATA[<p>Hello Windows Insiders,</p>
+<p>Today, we’re releasing new Windows 11 Insider Preview builds to the Beta and Experimental channels.</p>
+<p><strong>New builds this week</strong></p>
+<p>Select your channel below to view its release notes:</p>
+<ul>
+<li>Beta: <a href="http 
+<br />
+<p>The post <a href="https://blogs.windows.com/windows-insider/2026/12/04/announcing-new-builds-for-4-december-2026/">Announcing new builds for 4 December 2026</a> appeared first on <a href="https://blogs.windows.com/windows-insider">Windows Insider Blog</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[Hello Windows Insiders,
+
+Today, we’re releasing new Windows 11 Insider Preview builds to the Beta and Experimental channels.
+
+<strong>New builds this week</strong>
+
+Select your channel below to view its release notes:
+<ul>
+ 	<li>Beta: <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/beta/preview-build-26320-10137">Build 26320.10137</a></li>
+ 	<li>Experimental: <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/experimental/preview-build-26340-10147">Build 26340.10147</a></li>
+</ul>
+For those on other specific Windows build versions, here are today’s new builds and release notes:
+<ul>
+ 	<li>Beta (26H1): <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/beta-26h1/preview-build-28020-3711">Build 28020.3711</a></li>
+ 	<li>Experimental (26H1): <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/experimental-26-h1/preview-build-28120-3722">Build 28120.3722</a></li>
+ 	<li>Experimental (Future Platforms): <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/experimental-future-platforms/preview-build-29716-1001">Build 29716.1001</a></li>
+</ul>
+<h2>Notable new features:</h2>
+<h4>[Taskbar]</h4>
+<ul>
+ 	<li>The improved autohide taskbar feature is rolling back out. It uses tablet posture taskbar support, resulting in improved animations and enhanced functionality. This update delivers a smoother and more responsive experience when hiding and revealing the taskbar.</li>
+ 	<li>Addressed some small visual issues with how the corners of the app window previews were rendered in certain cases.</li>
+</ul>
+Thanks,
+
+Stephen and the Windows Insider Program team]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Announcing new builds for 20 November 2026</title>
+		<link>https://blogs.windows.com/windows-insider/2026/11/20/announcing-new-builds-for-20-november-2026/</link>
+		
+		<dc:creator><![CDATA[Stephen Lines]]></dc:creator>
+		<pubDate>Fri, 20 Nov 2026 18:05:27 +0000</pubDate>
+				<category><![CDATA[PC]]></category>
+		<category><![CDATA[Windows Insider Program]]></category>
+		<guid isPermaLink="false">https://blogs.windows.com/windows-insider/?p=179281</guid>
+
+					<description><![CDATA[<p>Hello Windows Insiders,</p>
+<p>Today, we’re releasing new Windows 11 Insider Preview builds to the Beta and Experimental channels.</p>
+<p><strong>New builds this week</strong></p>
+<p>Select your channel below to view its release notes:</p>
+<ul>
+<li>Beta: <a href="http 
+<br />
+<p>The post <a href="https://blogs.windows.com/windows-insider/2026/11/20/announcing-new-builds-for-20-november-2026/">Announcing new builds for 20 November 2026</a> appeared first on <a href="https://blogs.windows.com/windows-insider">Windows Insider Blog</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[Hello Windows Insiders,
+
+Today, we’re releasing new Windows 11 Insider Preview builds to the Beta and Experimental channels.
+
+<strong>New builds this week</strong>
+
+Select your channel below to view its release notes:
+<ul>
+ 	<li>Beta: <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/beta/preview-build-26320-10022">Build 26320.10022</a></li>
+ 	<li>Experimental: <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/experimental/preview-build-26340-10032">Build 26340.10032</a></li>
+</ul>
+For those on other specific Windows build versions, here are today’s new builds and release notes:
+<ul>
+ 	<li>Beta (26H1): <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/beta-26h1/preview-build-28020-3562">Build 28020.3562</a></li>
+ 	<li>Experimental (26H1): <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/experimental-26-h1/preview-build-28120-3571">Build 28120.3571</a></li>
+ 	<li>Experimental (Future Platforms): <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/experimental-future-platforms/preview-build-29712-1000">Build 29712.1013</a>
+<ul>
+ 	<li>[Update: Some users may see a note to review license terms in Windows Update when taking the Experimental (Future Platforms) build. Reviewing terms will proceed to downloading the build as normal.]</li>
+</ul>
+</li>
+</ul>
+Insiders can resume moving from the Beta and Experimental channels to Experimental (Future Platforms) after last week's channel movement pause. Remember that switching channels or leaving the Windows Insider Program out of Experimental (Future Platforms) will require a full reinstall of Windows as this build does not align to a retail version of Windows 11.
+<h2>Notable new features:</h2>
+<h4>[Bluetooth]</h4>
+Release channel: <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/experimental/preview-build-26340-10032#bluetooth">Experimental</a>
+<ul>
+ 	<li>Bluetooth LE Audio devices can now play at full-range stereo fidelity while also using the device's microphone, ensuring you continue to hear great audio quality when in game chat, in a voice call, using voice typing, or using voice chat in Copilot Chat.</li>
+ 	<li>When using an LE Audio device with a PC that supports Super Wideband Stereo, choose the new <strong>2 channels, 16 bit, 48000Hz</strong> option from <strong>Settings &gt; System &gt; Sound &gt; Output &gt; {Bluetooth device} &gt; Output settings &gt; Format when microphone is active</strong>. This feature is available for LE Audio devices that support 48kHz playback, like headphones, earbuds, and speakers. If you encounter compatibility issues with the LE Audio device you're using, let us know through Feedback Hub.</li>
+</ul>
+[caption id="attachment_179284" align="aligncenter" width="1815"]<a href="https://winblogs.thesourcemediaassets.com/sites/44/2026/11/11c-audio-bluetooth.png"><img class="size-full wp-image-179284" src="https://winblogs.thesourcemediaassets.com/sites/44/2026/11/11c-audio-bluetooth.png" alt="Screenshot showing output settings for a Bluetooth LE Audio device with Format when microphone is active set to 2 channels, 16 bit, 48000Hz." width="1815" height="1467" /></a> Output settings for a Bluetooth LE Audio device with Format when microphone is active set to 2 channels, 16 bit, 48000Hz.[/caption]
+<h4>[People widget]</h4>
+Release channel: <a href="https://learn.microsoft.com/en-us/windows-insider/release-notes/experimental/preview-build-26340-10032#people-widget">Experimental</a>
+<ul>
+ 	<li>The new People widget provides a way to quickly get back to the people you communicate with from the Windows Widgets board. The widget brings together relevant contacts from supported communication apps, making it easier to see the people you connect with and quickly continue a conversation.</li>
+ 	<li>To try it, open the Widgets board using <strong>Windows key + W</strong>, select the <strong>+</strong> button to open the widget picker, and add the <strong>People</strong> widget. Selecting a contact opens the appropriate conversation in the supported communication app.</li>
+ 	<li><strong>Prerequisite:</strong> To see contacts in the widget, first set up Phone Link, WhatsApp, or both on your PC.</li>
+</ul>
+[caption id="attachment_179286" align="aligncenter" width="310"]<a href="https://winblogs.thesourcemediaassets.com/sites/44/2026/11/11c-people-card.png"><img class="size-full wp-image-179286" src="https://winblogs.thesourcemediaassets.com/sites/44/2026/11/11c-people-card.png" alt="Screenshot of the People widget with a list of contacts from supported communication apps." width="310" height="478" /></a> The People widget with a list of contacts from supported communication apps.[/caption]
+
+Thanks,
+
+Stephen and the Windows Insider Program team]]></content:encoded>
+					
+		
+		
+			</item>
+</channel></rss>

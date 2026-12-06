@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atlas — Multi-year timeline</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F1218}
+a{color:#5EE0C1}a:hover{color:#9FF0DC}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #5EE0C1;outline-offset:2px}
+.eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8891A5}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 8px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-size:13.5px;color:#D5DAE3}
+.row:hover{background:#1A1F2B}
+.row[aria-pressed="true"]{background:#1D2433;color:#FFFFFF}
+.num{font-variant-numeric:tabular-nums;font-size:12px;color:#8891A5}
+.cb{width:16px;height:16px;border-radius:4px;border:1.5px solid #4A5266;display:flex;align-items:center;justify-content:center;flex:none;color:#0F1218}
+.cb-in{background:#5EE0C1;border-color:#5EE0C1}
+.cb-ex{background:#FF8A65;border-color:#FF8A65}
+.lbl-ex{text-decoration:line-through;color:#8891A5}
+.g{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none}
+.g-priv{border:1.5px dashed #C4B5FD}
+.g-pub{border:1.5px solid #F5A524;background:linear-gradient(90deg,#F5A524 50%,transparent 50%)}
+.g-ga{background:#5AA9FF}
+.g-ret{border:1.5px solid #8891A5;background:linear-gradient(135deg,transparent 43%,#8891A5 43%,#8891A5 57%,transparent 57%)}
+.navlink{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:7px;color:#A3ACBE;text-decoration:none;font-size:13.5px;font-weight:500}
+.navlink:hover{color:#E7EAF0;background:#1A1F2B}
+.navlink[aria-current="page"]{background:#262C3A;color:#FFFFFF}
+.seg{min-height:32px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:#A3ACBE;cursor:pointer;font-size:13px}
+.seg[aria-pressed="true"]{background:#262C3A;color:#FFFFFF}
+.chip{display:flex;align-items:center;gap:6px;min-height:30px;padding:0 4px 0 10px;border:1px solid #2A3040;border-radius:999px;background:#161A22;font-size:12.5px}
+.chipx{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;border-radius:50%;background:transparent;cursor:pointer;color:#A3ACBE}
+.chipx:hover{background:#262C3A;color:#FFFFFF}
+.btn{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid #2A3040;background:#161A22;color:#E7EAF0;font-size:13px;font-weight:500;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:#5EE0C1;color:#FFFFFF}
+.namebtn{display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 14px 0 28px;border:0;border-bottom:1px solid #1C2130;cursor:pointer;text-align:left;font-size:13px}
+.namebtn:hover{background:#1A1F2B !important}
+.grpbtn{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 14px;border:0;border-bottom:1px solid #232938;background:#141922;cursor:pointer;text-align:left;font-size:12.5px;font-weight:600;color:#D5DAE3}
+.trk{display:block;position:relative;width:100%;height:44px;padding:0;border:0;border-bottom:1px solid #1C2130;cursor:pointer}
+.trk:hover{background:#171C26 !important}
+.ov{display:flex;align-items:flex-end;justify-content:center;height:64px;padding:0 1px;border:0;background:transparent;cursor:pointer}
+.ov:hover span{background:#5EE0C1 !important}
+input::placeholder{color:#8891A5}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0F1218; color: #E7EAF0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 14px; display: flex; flex-direction: column">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 20px; border-bottom: 1px solid #232938; background: #12161E">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="none" stroke="#5EE0C1" stroke-width="1.6"></circle><ellipse cx="15" cy="15" rx="13" ry="4.8" fill="none" stroke="#5AA9FF" stroke-width="1.6" transform="rotate(-28 15 15)"></ellipse><circle cx="15" cy="15" r="3.2" fill="#E7EAF0"></circle></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.15">
+      <span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em">Atlas</span>
+      <span style="font-size: 11.5px; color: #A3ACBE">Microsoft product radar</span>
+    </div>
+  </div>
+  <nav aria-label="Views" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #0F1218; border: 1px solid #232938; border-radius: 10px">
+    <a class="navlink" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M5.8 2.5v11M10.2 2.5v11" stroke="currentColor" stroke-width="1.4"></path></svg>Quarter</a>
+    <a class="navlink" href="Compare.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="5.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect><rect x="9" y="2.5" width="5.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"></rect></svg>Compare</a>
+    <a class="navlink" href="Timeline.dc.html" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M5 8h9M3 12h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>Timeline</a>
+    <a class="navlink" href="Relations.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="12" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="7" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="1.4"></circle><path d="M5.9 5 10 5.6M5 6.3l1.3 3.9M10.7 7.6 8.4 10.6" stroke="currentColor" stroke-width="1.4"></path></svg>Relations 3D</a>
+    <a class="navlink" href="Watchlist.dc.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a4 4 0 0 0-4 4v2.6L2.8 11h10.4L12 8.8V6.2a4 4 0 0 0-4-4ZM6.5 13a1.5 1.5 0 0 0 3 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>Watchlist<span style="min-width: 18px; padding: 1px 5px; border-radius: 999px; background: #FF8A65; color: #0F1218; font-size: 11px; font-weight: 700; text-align: center">3</span></a>
+  </nav>
+  <label style="flex: 1 1 280px; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border: 1px solid #2A3040; border-radius: 10px; background: #0F1218; color: #A3ACBE">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="m10.6 10.6 3.4 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+    <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span>
+    <input type="search" placeholder="Search products, features, docs, samples…" onInput="{{onSearch}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #E7EAF0; font: inherit; font-size: 14px">
+    <kbd style="font-family: inherit; font-size: 11px; padding: 2px 6px; border: 1px solid #2A3040; border-radius: 4px; color: #8891A5">/</kbd>
+  </label>
+  <div style="display: flex; align-items: center; gap: 12px; margin-left: auto">
+    <span style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #A3ACBE"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5EE0C1"></span>Sources synced [LAST SYNC]</span>
+    <button class="btn" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 1.5h6a1 1 0 0 1 1 1v10l-4-2.6-4 2.6v-10a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>Save view</button>
+    <button class="btn" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 9V1.8M4 4.5l3-3 3 3M2 8.5v3h10v-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Export</button>
+  </div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <aside aria-label="Filters" style="flex: 1 1 272px; min-width: 0; padding: 20px 14px 28px; border-right: 1px solid #232938; display: flex; flex-direction: column; gap: 22px">
+    <sc-for list="{{groups}}" as="grp" hint-placeholder-count="3">
+      <section style="display: flex; flex-direction: column; gap: 2px">
+        <div style="display: flex; align-items: center; justify-content: space-between; min-height: 24px; padding: 0 8px 4px">
+          <h2 class="eyebrow">{{grp.label}}</h2>
+          <sc-if value="{{grp.active}}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{grp.reset}}" style="border: 0; background: none; color: #5EE0C1; font-size: 12px; cursor: pointer; padding: 4px">Reset</button>
+          </sc-if>
+        </div>
+        <sc-for list="{{grp.items}}" as="it" hint-placeholder-count="4">
+          <button class="row" type="button" onClick="{{it.toggle}}" aria-label="{{it.aria}}">
+            <span class="cb {{it.cbc}}">
+              <sc-if value="{{it.inc}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5.2 4.1 7.3 8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+              <sc-if value="{{it.exc}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5h5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></sc-if>
+            </span>
+            <sc-if value="{{it.glyph}}" hint-placeholder-val="{{ false }}"><span class="g g-{{it.id}}"></span></sc-if>
+            <span class="{{it.lc}}" style="flex: 1; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.label}}</span>
+            <span class="num">{{it.count}}</span>
+          </button>
+        </sc-for>
+      </section>
+    </sc-for>
+    <p style="margin: 0; padding: 12px; border: 1px dashed #2A3040; border-radius: 10px; font-size: 12px; line-height: 1.5; color: #A3ACBE">Click a filter once to <strong style="color: #5EE0C1">include</strong> it, again to <strong style="color: #FF8A65">exclude</strong> it, a third time to clear. Filters follow you across all three views.</p>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1">2024 – 2028</h1>
+        <span style="font-size: 13px; color: #A3ACBE">{{summary}}</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+        <button class="btn" type="button" onClick="{{goToday}}"><span style="width: 2px; height: 14px; background: #5EE0C1"></span>Jump to today</button>
+        <div role="group" aria-label="Zoom" style="display: flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid #232938; border-radius: 8px; background: #12161E">
+          <span style="font-size: 12px; color: #8891A5; padding: 0 8px">Zoom</span>
+          <sc-for list="{{zooms}}" as="z" hint-placeholder-count="3">
+            <button class="seg" type="button" onClick="{{z.pick}}" aria-pressed="{{z.pressed}}">{{z.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 30px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="2">
+        <span class="chip" style="border-color: {{c.bc}}">
+          <sc-if value="{{c.inc}}" hint-placeholder-val="{{ true }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="color: #5EE0C1"><path d="M2 5.2 4.1 7.3 8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+          <sc-if value="{{c.exc}}" hint-placeholder-val="{{ false }}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="color: #FF8A65"><path d="M2.2 5h5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></sc-if>
+          <span style="color: #8891A5">{{c.group}}</span>
+          <span>{{c.text}}</span>
+          <button class="chipx" type="button" onClick="{{c.remove}}" aria-label="{{c.aria}}"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="m2.5 2.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
+        </span>
+      </sc-for>
+      <sc-if value="{{hasChips}}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{clearAll}}" style="border: 0; background: none; color: #5EE0C1; font-size: 12.5px; cursor: pointer; min-height: 30px; padding: 0 6px">Clear all</button>
+      </sc-if>
+      <sc-if value="{{noChips}}" hint-placeholder-val="{{ true }}">
+        <span style="font-size: 12.5px; color: #8891A5">No filters applied: showing every product.</span>
+      </sc-if>
+    </div>
+
+    <section aria-label="Lifecycle timeline" style="display: flex; border: 1px solid #232938; border-radius: 12px; background: #12161E; overflow: hidden">
+      <div style="width: 268px; flex: none; border-right: 1px solid #232938">
+        <div style="height: 64px; display: flex; align-items: flex-end; padding: 0 14px 10px; border-bottom: 1px solid #232938; background: #141922" class="eyebrow">Product</div>
+        <sc-for list="{{fams}}" as="fm" hint-placeholder-count="4">
+          <div>
+            <button class="grpbtn" type="button" onClick="{{fm.toggle}}" aria-expanded="{{fm.expanded}}">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="transform: rotate({{fm.rot}}deg); transition: transform .15s"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span style="flex: 1">{{fm.label}}</span>
+              <span class="num">{{fm.count}}</span>
+            </button>
+            <sc-if value="{{fm.open}}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{fm.rows}}" as="r" hint-placeholder-count="3">
+                <button class="namebtn" type="button" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="background: {{r.bg}}; color: {{r.fg}}">
+                  <span class="g g-{{r.cur}}"></span>
+                  <span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: {{r.weight}}">{{r.name}}</span>
+                </button>
+              </sc-for>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div ref="{{setRef}}" onScroll="{{onScroll}}" style="flex: 1; min-width: 0; overflow-x: auto">
+        <div style="width: {{trackW}}; min-width: 100%; position: relative">
+          <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 32px; background: #141922">
+            <sc-for list="{{years}}" as="y" hint-placeholder-count="5">
+              <div style="padding: 8px 10px; border-left: 1px solid #2A3040; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 14px; font-weight: 600">{{y.label}}</div>
+            </sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); height: 32px; border-bottom: 1px solid #232938; background: #141922">
+            <sc-for list="{{quarters}}" as="qq" hint-placeholder-count="20">
+              <div style="padding: 7px 8px; border-left: 1px solid {{qq.line}}; font-size: 11.5px; color: #8891A5">{{qq.label}}</div>
+            </sc-for>
+          </div>
+          <div style="position: relative">
+            <div aria-hidden="true" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); pointer-events: none">
+              <sc-for list="{{quarters}}" as="qq" hint-placeholder-count="20">
+                <div style="border-left: 1px solid {{qq.line}}"></div>
+              </sc-for>
+            </div>
+            <sc-for list="{{fams}}" as="fm" hint-placeholder-count="4">
+              <div>
+                <div style="height: 36px; border-bottom: 1px solid #232938; background: rgba(20, 25, 34, 0.85)"></div>
+                <sc-if value="{{fm.open}}" hint-placeholder-val="{{ true }}">
+                  <sc-for list="{{fm.rows}}" as="r" hint-placeholder-count="3">
+                    <button class="trk" type="button" onClick="{{r.pick}}" aria-label="{{r.aria}}" style="background: {{r.trkBg}}">
+                      <sc-for list="{{r.segs}}" as="sg" hint-placeholder-count="2">
+                        <span style="position: absolute; top: 15px; height: 14px; left: {{sg.l}}%; width: {{sg.w}}%; background: {{sg.bg}}; border: {{sg.bd}}; border-radius: {{sg.rad}}"></span>
+                      </sc-for>
+                      <sc-for list="{{r.marks}}" as="mk" hint-placeholder-count="2">
+                        <span style="position: absolute; top: 16px; left: {{mk.l}}%; width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg); background: {{mk.c}}; border: 2px solid #12161E"></span>
+                      </sc-for>
+                      <sc-if value="{{r.hasRet}}" hint-placeholder-val="{{ false }}">
+                        <span style="position: absolute; top: 9px; left: {{r.retL}}%; height: 26px; width: 3px; margin-left: -1px; background: #C8CEDA"></span>
+                      </sc-if>
+                      <sc-if value="{{r.sel}}" hint-placeholder-val="{{ false }}">
+                        <span style="position: absolute; top: 1px; left: {{r.lblL}}%; font-size: 10.5px; color: #E7EAF0; white-space: nowrap; transform: translateX(-50%)">{{r.lbl}}</span>
+                      </sc-if>
+                    </button>
+                  </sc-for>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+          <div aria-hidden="true" style="position: absolute; top: 32px; bottom: 0; left: {{todayL}}%; border-left: 2px solid #5EE0C1; pointer-events: none"></div>
+          <span style="position: absolute; top: 36px; left: {{todayL}}%; transform: translateX(-50%); padding: 1px 7px; border-radius: 999px; background: #5EE0C1; color: #0F1218; font-size: 10.5px; font-weight: 700; pointer-events: none; white-space: nowrap">Today</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Selected product" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding: 16px 18px; border: 1px solid #232938; border-radius: 12px; background: #12161E">
+      <div style="display: flex; flex-direction: column; gap: 4px; min-width: 220px">
+        <span class="eyebrow">{{selFam}}</span>
+        <h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 19px; font-weight: 600">{{selName}}</h2>
+      </div>
+      <ol aria-label="Lifecycle" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+        <sc-for list="{{selStages}}" as="sg" hint-placeholder-count="3">
+          <li style="display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px {{sg.bs}} #2A3040; border-radius: 8px; font-size: 12.5px">
+            <span class="g g-{{sg.id}}"></span><span>{{sg.label}}</span><span style="color: #A3ACBE">{{sg.date}}</span>
+          </li>
+        </sc-for>
+      </ol>
+      <span style="font-size: 12.5px; color: #A3ACBE">{{selRel}}</span>
+      <div style="display: flex; gap: 8px; margin-left: auto">
+        <a class="btn" href="Main.dc.html">Open in quarter view</a>
+        <a class="btn" href="Relations.dc.html">Explore relations</a>
+      </div>
+    </section>
+
+    <section aria-label="Overview" style="padding: 14px 18px 12px; border: 1px solid #232938; border-radius: 12px; background: #12161E; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h3 class="eyebrow">Milestones per quarter</h3>
+        <span style="font-size: 12px; color: #8891A5">Click a quarter to jump there</span>
+      </div>
+      <div style="position: relative">
+        <div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr))">
+          <sc-for list="{{ovBars}}" as="b" hint-placeholder-count="20">
+            <button class="ov" type="button" onClick="{{b.jump}}" aria-label="{{b.aria}}"><span style="display: block; width: 70%; height: {{b.h}}px; border-radius: 3px 3px 0 0; background: {{b.c}}"></span></button>
+          </sc-for>
+        </div>
+        <div aria-hidden="true" style="position: absolute; top: -4px; bottom: -4px; left: {{winL}}%; width: {{winW}}%; border: 1.5px solid #5EE0C1; border-radius: 6px; background: rgba(94, 224, 193, 0.06); pointer-events: none"></div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px">
+          <sc-for list="{{years}}" as="y" hint-placeholder-count="5">
+            <span style="font-size: 11.5px; color: #8891A5; padding-left: 4px; border-left: 1px solid #2A3040">{{y.label}}</span>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 12.5px; color: #A3ACBE">
+      <span style="display: flex; align-items: center; gap: 7px"><span style="width: 26px; height: 10px; border-radius: 3px; border: 1.5px dashed #C4B5FD; background: rgba(196, 181, 253, 0.16)"></span>Private preview</span>
+      <span style="display: flex; align-items: center; gap: 7px"><span style="width: 26px; height: 10px; border-radius: 3px; background: #F5A524"></span>Public preview</span>
+      <span style="display: flex; align-items: center; gap: 7px"><span style="width: 26px; height: 10px; border-radius: 3px; background: #5AA9FF"></span>Generally available</span>
+      <span style="display: flex; align-items: center; gap: 7px"><span style="width: 3px; height: 16px; background: #C8CEDA"></span>Retirement</span>
+      <span style="display: flex; align-items: center; gap: 7px"><span style="width: 26px; height: 10px; border-radius: 3px; border: 1.5px dashed #5AA9FF"></span>Announced, not yet reached</span>
+      <span style="margin-left: auto; color: #8891A5">Sample data: product names are real, dates are illustrative</span>
+    </div>
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+const TODAY = '2026-12-06';
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function ut(s){ const a = s.split('-'); return Date.UTC(+a[0], +a[1]-1, +a[2]); }
+function fmt(s){ const a = s.split('-'); return MON[+a[1]-1] + ' ' + a[0]; }
+const FAM = [
+  {id:'az', label:'Azure'}, {id:'m365', label:'Microsoft 365'}, {id:'pp', label:'Power Platform'},
+  {id:'d365', label:'Dynamics 365'}, {id:'sec', label:'Security'}, {id:'fab', label:'Fabric'},
+  {id:'win', label:'Windows'}, {id:'gh', label:'GitHub'}
+];
+const ST = [
+  {id:'priv', label:'Private preview'}, {id:'pub', label:'Public preview'},
+  {id:'ga', label:'Generally available'}, {id:'ret', label:'Retiring'}
+];
+const SRC = [
+  {id:'doc', label:'Microsoft Learn docs'}, {id:'blog', label:'Blogs & announcements'},
+  {id:'code', label:'Code samples'}, {id:'video', label:'Videos'}, {id:'community', label:'Community & third-party'}
+];
+const STLABEL = {priv:'Private preview', pub:'Public preview', ga:'GA', ret:'Retires'};
+const COL = {priv:'#C4B5FD', pub:'#F5A524', ga:'#5AA9FF', ret:'#C8CEDA'};
+const P = [
+  {id:'foundry', name:'Azure AI Foundry Agent Service', fam:'az', priv:'2024-11-19', pub:'2025-05-19', ga:'2026-10-14'},
+  {id:'sre', name:'Azure SRE Agent', fam:'az', priv:'2025-05-19', pub:'2025-11-18', ga:'2027-02-10'},
+  {id:'acagpu', name:'Container Apps serverless GPUs', fam:'az', pub:'2025-03-12', ga:'2026-11-18'},
+  {id:'aksauto', name:'AKS Automatic', fam:'az', pub:'2024-05-21', ga:'2025-09-16'},
+  {id:'redis', name:'Azure Managed Redis', fam:'az', pub:'2024-11-19', ga:'2025-05-19'},
+  {id:'redisold', name:'Azure Cache for Redis', fam:'az', ga:'2016-03-01', ret:'2028-09-30'},
+  {id:'notebooks', name:'Copilot Notebooks', fam:'m365', priv:'2025-01-15', pub:'2025-05-19', ga:'2026-12-09'},
+  {id:'pages', name:'Copilot Pages', fam:'m365', pub:'2024-09-16', ga:'2025-01-15'},
+  {id:'agentssdk', name:'Microsoft 365 Agents SDK', fam:'m365', pub:'2024-11-19', ga:'2025-05-19'},
+  {id:'tuning', name:'Copilot Tuning', fam:'m365', priv:'2025-06-02', pub:'2026-10-21'},
+  {id:'teamsclassic', name:'Teams classic', fam:'m365', ga:'2017-03-14', ret:'2025-07-01'},
+  {id:'cua', name:'Copilot Studio computer use', fam:'pp', priv:'2025-04-14', pub:'2025-09-17', ga:'2026-12-02'},
+  {id:'ppagents', name:'Power Pages agents', fam:'pp', priv:'2026-06-10', pub:'2026-11-12'},
+  {id:'plandesigner', name:'Power Apps plan designer', fam:'pp', pub:'2025-05-19', ga:'2026-02-18'},
+  {id:'erpagents', name:'Dynamics 365 ERP agents', fam:'d365', priv:'2025-10-08', pub:'2026-04-15', ga:'2026-11-04'},
+  {id:'ccagents', name:'Contact Center agents', fam:'d365', priv:'2026-09-09', pub:'2027-01-20'},
+  {id:'sentinellake', name:'Sentinel data lake', fam:'sec', pub:'2025-07-22', ga:'2026-10-06'},
+  {id:'seccopilot', name:'Security Copilot agents', fam:'sec', pub:'2025-04-24', ga:'2026-07-15'},
+  {id:'dspm', name:'Purview DSPM for AI', fam:'sec', pub:'2024-11-19', ga:'2025-08-12'},
+  {id:'fabsql', name:'SQL database in Fabric', fam:'fab', pub:'2024-11-19', ga:'2025-11-18'},
+  {id:'fabiq', name:'Fabric IQ', fam:'fab', priv:'2026-03-18', pub:'2026-11-18', ga:'2027-03-24'},
+  {id:'oramirror', name:'Mirroring for Oracle', fam:'fab', priv:'2026-01-21', pub:'2026-08-26'},
+  {id:'w365link', name:'Windows 365 Link', fam:'win', pub:'2024-11-19', ga:'2025-04-01'},
+  {id:'hotpatch', name:'Hotpatch for Windows 11', fam:'win', pub:'2025-01-28', ga:'2025-04-02'},
+  {id:'winml', name:'Windows ML', fam:'win', pub:'2025-05-19', ga:'2025-09-23'},
+  {id:'agentws', name:'Agent workspace in Windows', fam:'win', priv:'2025-11-18', pub:'2026-10-28'},
+  {id:'ghagent', name:'Copilot coding agent', fam:'gh', pub:'2025-05-19', ga:'2025-09-25'},
+  {id:'spark', name:'GitHub Spark', fam:'gh', priv:'2025-07-23', pub:'2025-10-28', ga:'2027-01-27'},
+  {id:'ghmcp', name:'GitHub MCP Registry', fam:'gh', pub:'2025-09-16', ga:'2026-12-16'}
+];
+const RELN = {foundry:{doc:2, blog:1, code:2, video:1, community:2}};
+function relCounts(p){ return RELN[p.id] || {doc:2, blog:1, code:1, video:1, community:1}; }
+const A0 = Date.UTC(2024, 0, 1), A1 = Date.UTC(2029, 0, 1);
+const pct = t => Math.max(0, Math.min(100, (t - A0) / (A1 - A0) * 100));
+const KEYS = ['priv','pub','ga','ret'];
+const ZOOMS = [{id:'5y', label:'5 years', w:'100%'}, {id:'2y', label:'2 years', w:'250%'}, {id:'1y', label:'1 year', w:'500%'}];
+const LAB = {}; ST.concat(FAM, SRC).forEach(d => { LAB[d.id] = d.label; });
+const FAMLAB = {}; FAM.forEach(d => { FAMLAB[d.id] = d.label; });
+
+class Component extends DCLogic {
+  constructor(...args){
+    super(...args);
+    this.state = {sel:'notebooks', zoom:'5y', q:'', collapsed:{}, sl:0, sw:1, f:{st:{},fam:{},src:{}}};
+    this.el = null;
+  }
+  ok(g, v){ if (g[v] === -1) return false; for (const k in g){ if (g[k] === 1) return g[v] === 1; } return true; }
+  setF(grp, id, val){
+    const f = JSON.parse(JSON.stringify(this.state.f));
+    if (val === 0) delete f[grp][id]; else f[grp][id] = val;
+    this.setState({f});
+  }
+  cycle(grp, id){ const c = this.state.f[grp][id] || 0; this.setF(grp, id, c === 0 ? 1 : c === 1 ? -1 : 0); }
+  measure(){ const el = this.el; if (el && el.scrollWidth) this.setState({sl:el.scrollLeft / el.scrollWidth, sw:el.clientWidth / el.scrollWidth}); }
+  scrollToPct(p){
+    const go = () => { const el = this.el; if (!el) return; el.scrollLeft = Math.max(0, p / 100 * el.scrollWidth - el.clientWidth * 0.3); this.measure(); };
+    if (this.state.zoom === '5y') this.setState({zoom:'2y'}, () => requestAnimationFrame(go)); else go();
+  }
+  renderVals(){
+    const s = this.state; const today = ut(TODAY);
+    const term = s.q.trim().toLowerCase();
+    const curOf = p => { let c = null; KEYS.forEach(k => { if (p[k] && ut(p[k]) <= today) c = k; }); return c || 'priv'; };
+    const stOk = (p, g) => { if (g.ret === -1 && p.ret) return false; const inc = Object.keys(g).filter(k => g[k] === 1); const c = curOf(p);
+      if (g[c] === -1) return false; if (!inc.length) return true; return inc.indexOf(c) >= 0 || (g.ret === 1 && !!p.ret); };
+    const pass = (p, skip) => (skip === 'st' || stOk(p, s.f.st)) && (skip === 'fam' || this.ok(s.f.fam, p.fam)) && (!term || p.name.toLowerCase().indexOf(term) >= 0);
+    const vis = P.filter(p => pass(p));
+
+    const rowOf = p => {
+      const present = KEYS.filter(k => p[k]);
+      const segs = [];
+      ['priv','pub','ga'].forEach(k => {
+        if (!p[k]) return;
+        const st = ut(p[k]);
+        const later = present.filter(x => KEYS.indexOf(x) > KEYS.indexOf(k)).map(x => ut(p[x]));
+        let en, open = false;
+        if (later.length) en = Math.min.apply(null, later);
+        else if (k === 'ga') { en = A1; open = true; }
+        else { en = Math.max(today, st + 50 * 864e5); open = true; }
+        if (en <= A0 || st >= A1) return;
+        const l = pct(st), r = pct(en);
+        const planned = st > today;
+        let bg, bd = '0';
+        if (planned) { bg = 'transparent'; bd = '1.5px dashed ' + COL[k]; }
+        else if (k === 'priv') { bg = 'rgba(196,181,253,0.16)'; bd = '1.5px dashed ' + COL.priv; }
+        else if (open) { bg = 'linear-gradient(90deg,' + COL[k] + ' 70%,rgba(0,0,0,0))'; }
+        else bg = COL[k];
+        segs.push({l:l.toFixed(3), w:Math.max(0.3, r - l - 0.08).toFixed(3), bg, bd, rad: st < A0 ? '0 4px 4px 0' : '4px'});
+      });
+      const marks = KEYS.filter(k => p[k] && k !== 'ret' && ut(p[k]) >= A0 && ut(p[k]) < A1).map(k => ({l:pct(ut(p[k])).toFixed(3), c:COL[k]}));
+      const sel = p.id === s.sel;
+      const parts = present.map(k => STLABEL[k] + ' ' + fmt(p[k]));
+      const lastK = present.filter(k => k !== 'ret' && ut(p[k]) >= A0).pop();
+      return {
+        name:p.name, cur:curOf(p), segs, marks, sel,
+        hasRet: !!p.ret && ut(p.ret) < A1, retL: p.ret ? pct(ut(p.ret)).toFixed(3) : 0,
+        lbl: lastK ? STLABEL[lastK] + ' · ' + fmt(p[lastK]) : '', lblL: lastK ? pct(ut(p[lastK])).toFixed(3) : 0,
+        pressed: sel ? 'true' : 'false', bg: sel ? '#15302B' : 'transparent', trkBg: sel ? 'rgba(21,48,43,0.55)' : 'transparent',
+        fg: sel ? '#FFFFFF' : '#D5DAE3', weight: sel ? '600' : '400',
+        aria: p.name + ': ' + parts.join(', '),
+        pick: () => this.setState({sel:p.id})
+      };
+    };
+    const fams = FAM.map(fm => {
+      const ps = vis.filter(p => p.fam === fm.id);
+      const open = !s.collapsed[fm.id];
+      return {label:fm.label, count:ps.length, open, expanded: open ? 'true' : 'false', rot: open ? 90 : 0, rows:ps.map(rowOf),
+        toggle: () => { const c = Object.assign({}, s.collapsed); c[fm.id] = !c[fm.id]; this.setState({collapsed:c}); }};
+    }).filter(f => f.count);
+
+    const qCount = new Array(20).fill(0);
+    vis.forEach(p => KEYS.forEach(k => { if (p[k]) { const a = p[k].split('-'); const i = (+a[0] - 2024) * 4 + Math.floor((+a[1] - 1) / 3); if (i >= 0 && i < 20) qCount[i]++; } }));
+    const mx = Math.max.apply(null, qCount.concat([1]));
+    const todayQ = (2026 - 2024) * 4 + 3;
+    const ovBars = qCount.map((n, i) => ({h: Math.max(3, Math.round(n / mx * 52)), c: i === todayQ ? '#5EE0C1' : (i > todayQ ? '#3A4256' : '#6B7591'),
+      aria:'Q' + (i % 4 + 1) + ' ' + (2024 + Math.floor(i / 4)) + ': ' + n + ' milestones. Jump there', jump: () => this.scrollToPct(i / 20 * 100)}));
+
+    const facet = (grp, label, defs, glyph, countFn) => {
+      const g = s.f[grp];
+      return {
+        label, active:Object.keys(g).length > 0,
+        reset: () => { const f = JSON.parse(JSON.stringify(s.f)); f[grp] = {}; this.setState({f}); },
+        items: defs.map(d => { const v = g[d.id] || 0; return {
+          id:d.id, label:d.label, glyph, count:countFn(d.id), inc:v === 1, exc:v === -1,
+          cbc: v === 1 ? 'cb-in' : v === -1 ? 'cb-ex' : '', lc: v === -1 ? 'lbl-ex' : '',
+          aria: d.label + (v === 1 ? ', included' : v === -1 ? ', excluded' : '') + '. Activate to ' + (v === 0 ? 'include' : v === 1 ? 'exclude' : 'clear'),
+          toggle: () => this.cycle(grp, d.id)}; })
+      };
+    };
+    const groups = [
+      facet('st', 'Current status', ST, true, id => P.filter(p => pass(p, 'st') && (id === 'ret' ? !!p.ret : curOf(p) === id)).length),
+      facet('fam', 'Product family', FAM, false, id => P.filter(p => p.fam === id && pass(p, 'fam')).length),
+      facet('src', 'Related content', SRC, false, id => vis.reduce((n, p) => n + (relCounts(p)[id] || 0), 0))
+    ];
+    const names = {st:'Status', fam:'Family', src:'Source'};
+    const chips = [];
+    ['st','fam','src'].forEach(grp => { Object.keys(s.f[grp]).forEach(id => {
+      const inc = s.f[grp][id] === 1;
+      chips.push({group:names[grp], text:(inc ? '' : 'not ') + LAB[id], inc, exc:!inc, bc: inc ? '#2F6F62' : '#7A3F2E', aria:'Remove filter ' + names[grp] + ' ' + LAB[id], remove: () => this.setF(grp, id, 0)});
+    }); });
+
+    const sp = P.find(p => p.id === s.sel) || P[0];
+    const rc = relCounts(sp); const relTotal = Object.keys(rc).filter(k => this.ok(s.f.src, k)).reduce((n, k) => n + rc[k], 0);
+    const z = ZOOMS.find(x => x.id === s.zoom);
+    const done = vis.filter(p => p.ga && ut(p.ga) <= today).length;
+    return {
+      onSearch: e => this.setState({q:e.target.value}),
+      groups, chips, hasChips: chips.length > 0, noChips: chips.length === 0,
+      clearAll: () => this.setState({f:{st:{},fam:{},src:{}}}),
+      summary: vis.length + ' products · ' + done + ' generally available · ' + (vis.length - done) + ' in preview or announced',
+      zooms: ZOOMS.map(x => ({label:x.label, pressed: x.id === s.zoom ? 'true' : 'false', pick: () => this.setState({zoom:x.id}, () => requestAnimationFrame(() => this.measure()))})),
+      trackW: z.w,
+      setRef: el => { this.el = el; },
+      onScroll: () => this.measure(),
+      goToday: () => this.scrollToPct(pct(today)),
+      years: [2024, 2025, 2026, 2027, 2028].map(y => ({label:String(y)})),
+      quarters: new Array(20).fill(0).map((_, i) => ({label:'Q' + (i % 4 + 1), line: i % 4 === 0 ? '#2A3040' : '#1C2130'})),
+      fams, todayL: pct(today).toFixed(3),
+      ovBars, winL: (s.sl * 100).toFixed(2), winW: (Math.min(1, s.sw) * 100).toFixed(2),
+      selFam: FAMLAB[sp.fam], selName: sp.name,
+      selStages: KEYS.filter(k => sp[k]).map(k => ({id:k, label:STLABEL[k], date:fmt(sp[k]), bs: ut(sp[k]) > today ? 'dashed' : 'solid'})),
+      selRel: relTotal + ' related sources indexed'
+    };
+  }
+}
+</script>
+</body>
+</html>
