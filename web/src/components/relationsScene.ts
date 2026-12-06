@@ -21,6 +21,11 @@ const FADE = 0.87;
 export const SIZE = { family: 54, feature: 8, content: 8 };
 const DIST_BASE = { overview: 1500, family: 700, feature: 240, content: 160, min: 50, max: 3200 };
 const PITCH_MAX = 1.35;
+const OVERVIEW_PITCH = 0.42;
+/** Auto-orbit, radians per second (a full turn in about a minute). */
+const AUTO_SPEED = 0.1;
+/** How quickly the camera eases to where it is going (per second). */
+const EASE_RATE = 6;
 
 function canvasTexture(draw: (g: CanvasRenderingContext2D, s: number) => void, size = 128) {
   const c = document.createElement('canvas');
@@ -61,7 +66,6 @@ const square = (filled: boolean) =>
 
 export interface Style {
   focus: number | null;
-  hover: number | null;
   /** Steps from the focus; nodes missing from it fade. Null: nothing fades. */
   hop: Map<number, number> | null;
 }
@@ -78,6 +82,8 @@ export interface Projected {
 export interface RelationsScene {
   setGraph(g: RGraph): void;
   setStyle(s: Style): void;
+  /** Moves the hover ring only: cheap, called on pointer moves. */
+  setHover(i: number | null): void;
   flyTo(i: number | null): void;
   orbit(d: number): void;
   tilt(d: number): void;
@@ -89,6 +95,15 @@ export interface RelationsScene {
   /** The node under a point (canvas pixels), if any. */
   pick(x: number, y: number): number | null;
   onFrame(cb: () => void): void;
+  /** Draws the next frame even if nothing moved (e.g. new labels to place). */
+  /**
+   * Bands at the top and bottom of the canvas (pixels) covered by the path, help, camera controls and
+   * legend: the overview is framed in what's left.
+   */
+  setInsets(top: number, bottom: number): void;
+  redraw(): void;
+  /** Where the drawn map sits in the canvas, 0–1 (for tests): the box around 96% of the nodes. */
+  frame(): { x0: number; y0: number; x1: number; y1: number };
   dispose(): void;
 }
 
@@ -128,11 +143,13 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
   scene.add(focusRing, hoverRing);
 
   let graph: RGraph | undefined;
+  let first = true;
+  let dirty = true;
   /** Node index → its instance (features) or sprite. */
   let slot: number[] = [];
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  const cam = { yaw: 0.7, pitch: 0.38, dist: 2600, target: new THREE.Vector3() };
-  const goal = { yaw: 0.7, pitch: 0.38, dist: 2600, target: new THREE.Vector3() };
+  const cam = { yaw: 0.7, pitch: OVERVIEW_PITCH, dist: 2600, target: new THREE.Vector3() };
+  const goal = { yaw: 0.7, pitch: OVERVIEW_PITCH, dist: 2600, target: new THREE.Vector3() };
   let auto = !reduced;
   let over = false;
   let frameCb: (() => void) | undefined;
@@ -161,23 +178,93 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
     sprites = [];
   }
 
-  /** The ring of families lies flat, so its width is what has to fit: the horizontal field of view. */
-  let extent = 900;
+  /**
+   * The overview frames the map. The camera turns around the middle of the nodes (not the world origin:
+   * big families pull the mass to one side), raised or lowered so that, seen from above at an angle,
+   * the near side doesn't sink to the bottom of the view. The distance is fitted to the box around
+   * 96% of the nodes as they appear on screen, a few rounds, for this canvas shape.
+   */
+  const home = { target: new THREE.Vector3(), dist: DIST_BASE.overview };
+  const probe = new THREE.PerspectiveCamera();
+  const pv = new THREE.Vector3();
+  function boxFrom(cam: THREE.PerspectiveCamera) {
+    const g = graph!;
+    const xs: number[] = [];
+    const ys: number[] = [];
+    for (const n of g.nodes) {
+      pv.set(...n.pos).project(cam);
+      if (pv.z < 1) {
+        xs.push(pv.x);
+        ys.push(pv.y);
+      }
+    }
+    xs.sort((a, b) => a - b);
+    ys.sort((a, b) => a - b);
+    const at = (a: number[], q: number) => a[Math.min(a.length - 1, Math.floor(a.length * q))] ?? 0;
+    return { x0: at(xs, 0.02), x1: at(xs, 0.98), y0: at(ys, 0.02), y1: at(ys, 0.98) };
+  }
+  function aim(c: THREE.PerspectiveCamera, target: THREE.Vector3, yaw: number, pitch: number, dist: number) {
+    const cp = Math.cos(pitch);
+    c.position.set(
+      target.x + dist * cp * Math.sin(yaw),
+      target.y + dist * Math.sin(pitch),
+      target.z + dist * cp * Math.cos(yaw),
+    );
+    c.lookAt(target);
+    c.updateMatrixWorld();
+  }
+  let insetTop = 0;
+  let insetBottom = 0;
   function fitOverview() {
-    const halfH = Math.tan((camera.fov * Math.PI) / 360) * Math.min(Math.max(camera.aspect, 0.6), 1.8);
-    DIST.overview = Math.min(6000, (extent / halfH) * 1.08);
-    DIST.max = Math.max(3200, DIST.overview * 1.5);
-    if (overview) goal.dist = DIST.overview;
+    if (!graph || graph.nodes.length === 0) return;
+    // The free band between the overlays, in normalised device coordinates (-1 bottom, 1 top).
+    const free = Math.max(0.3, 1 - (insetTop + insetBottom) / height);
+    const freeMid = (insetBottom - insetTop) / height;
+    const nodes = graph.nodes;
+    // The middle of the map as a shape (the box around 96% of the nodes, seen from above), so turning
+    // keeps it in place; the mean would sit inside the biggest families.
+    const q = (d: number) => {
+      const v = nodes.map((n) => n.pos[d]!).sort((x, y) => x - y);
+      return (v[Math.floor(v.length * 0.02)]! + v[Math.min(v.length - 1, Math.floor(v.length * 0.98))]!) / 2;
+    };
+    const mid = new THREE.Vector3(q(0), q(1), q(2));
+    probe.fov = camera.fov;
+    probe.aspect = camera.aspect;
+    probe.near = camera.near;
+    probe.far = camera.far;
+    probe.updateProjectionMatrix();
+    const target = mid.clone();
+    let dist = home.dist;
+    const halfTan = Math.tan((camera.fov * Math.PI) / 360);
+    // Seen from eight sides, so the fit holds while the map turns.
+    const yaws = Array.from({ length: 8 }, (_, k) => goal.yaw + (k * Math.PI) / 4);
+    for (let round = 0; round < 6; round++) {
+      let span = 0;
+      let cy = 0;
+      for (const yaw of yaws) {
+        aim(probe, target, yaw, OVERVIEW_PITCH, dist);
+        const b = boxFrom(probe);
+        span = Math.max(span, (b.x1 - b.x0) / 2 / 0.86, (b.y1 - b.y0) / 2 / (0.9 * free));
+        cy += (b.y0 + b.y1) / 2 / yaws.length;
+      }
+      // Lift or lower the aim so the box sits in the middle of the free band.
+      target.y += ((cy - freeMid) * dist * halfTan) / Math.cos(OVERVIEW_PITCH);
+      dist = Math.min(6000, Math.max(300, dist * span));
+    }
+    home.target.copy(target);
+    home.dist = dist;
+    DIST.overview = dist;
+    DIST.max = Math.max(3200, dist * 1.6);
+    if (overview) {
+      goal.target.copy(home.target);
+      goal.dist = home.dist;
+    }
   }
 
   function setGraph(g: RGraph) {
     clearGraph();
     graph = g;
     slot = new Array(g.nodes.length).fill(-1);
-    // The overview fits most of the graph (90% of its nodes), not its outliers: the ring of families
-    // fills the view instead of floating small in the middle.
-    const radii = g.nodes.map((n) => Math.hypot(...n.pos)).sort((a, b) => a - b);
-    extent = Math.max(300, radii[Math.floor(radii.length * 0.9)] ?? 300);
     fitOverview();
     const featureNodes = g.nodes.map((n, i) => [n, i] as const).filter(([n]) => n.kind === 'feature');
     features = new THREE.InstancedMesh(sphere, sphereMat, Math.max(1, featureNodes.length));
@@ -216,10 +303,16 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
     geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.edges.length * 6), 3));
     lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true }));
     scene.add(lines);
-    setStyle({ focus: null, hover: null, hop: null });
+    setStyle({ focus: null, hop: null });
+    if (first && overview) {
+      first = false;
+      cam.target.copy(goal.target);
+      cam.dist = goal.dist;
+    }
+    dirty = true;
   }
 
-  function setStyle({ focus, hover, hop }: Style) {
+  function setStyle({ focus, hop }: Style) {
     if (!graph || !features) return;
     const g = graph;
     const c = new THREE.Color();
@@ -258,15 +351,30 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
       ring.scale.setScalar(sizeOf(i) * scale);
     };
     place(focusRing, focus, 1.9);
-    place(hoverRing, hover !== focus ? hover : null, 1.6);
+    focusAt = focus;
+    setHover(hoverAt);
+    dirty = true;
+  }
+
+  let focusAt: number | null = null;
+  let hoverAt: number | null = null;
+  function setHover(i: number | null) {
+    hoverAt = i;
+    const show = i !== null && i !== focusAt && !!graph && i < graph.nodes.length;
+    hoverRing.visible = show;
+    if (show) {
+      hoverRing.position.set(...graph!.nodes[i]!.pos);
+      hoverRing.scale.setScalar(sizeOf(i) * 1.6);
+    }
+    dirty = true;
   }
 
   function flyTo(i: number | null) {
     overview = i === null || !graph;
     if (i === null || !graph) {
-      goal.target.set(0, 0, 0);
-      goal.dist = DIST.overview;
-      goal.pitch = 0.42;
+      goal.target.copy(home.target);
+      goal.dist = home.dist;
+      goal.pitch = OVERVIEW_PITCH;
       return;
     }
     const n = graph.nodes[i]!;
@@ -285,20 +393,22 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
       cam.target.z + cam.dist * cp * Math.cos(cam.yaw),
     );
     camera.lookAt(cam.target);
+    camera.updateMatrixWorld();
+    camera.getWorldDirection(toCam);
     const fog = scene.fog as THREE.Fog;
     fog.near = cam.dist * 0.55;
     fog.far = cam.dist * 2.4;
   }
 
   const v = new THREE.Vector3();
+  const w = new THREE.Vector3();
   const toCam = new THREE.Vector3();
+  let focal = 1;
   function project(i: number): Projected {
     if (!graph?.nodes[i]) return { x: 0, y: 0, r: 0, visible: false };
     v.set(...graph.nodes[i]!.pos);
-    camera.getWorldDirection(toCam);
-    const depth = v.clone().sub(camera.position).dot(toCam);
+    const depth = w.copy(v).sub(camera.position).dot(toCam);
     v.project(camera);
-    const focal = height / 2 / Math.tan((camera.fov * Math.PI) / 360);
     return {
       x: ((v.x + 1) / 2) * width,
       y: ((1 - v.y) / 2) * height,
@@ -334,23 +444,38 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
     renderer.domElement.style.height = '100%';
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    focal = height / 2 / Math.tan((camera.fov * Math.PI) / 360);
     fitOverview();
+    dirty = true;
   };
   const ro = new ResizeObserver(resize);
   ro.observe(host);
   resize();
 
   let raf = 0;
-  const step = () => {
-    if (auto && !over) goal.yaw += 0.0018;
-    const ease = reduced ? 1 : 0.1;
-    cam.yaw += (goal.yaw - cam.yaw) * ease;
-    cam.pitch += (goal.pitch - cam.pitch) * ease;
-    cam.dist += (goal.dist - cam.dist) * ease;
-    cam.target.lerp(goal.target, ease);
-    place();
-    renderer.render(scene, camera);
-    frameCb?.();
+  let last = performance.now();
+  const settled = () =>
+    Math.abs(goal.yaw - cam.yaw) < 1e-4 &&
+    Math.abs(goal.pitch - cam.pitch) < 1e-4 &&
+    Math.abs(goal.dist - cam.dist) < 0.05 &&
+    cam.target.distanceToSquared(goal.target) < 0.01;
+  const step = (now: number) => {
+    // Steps scale with the time since the last frame, so speed is the same at 30, 60 or 144 Hz.
+    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+    last = now;
+    if (auto && !over) goal.yaw += AUTO_SPEED * dt;
+    const moving = !settled();
+    if (moving || dirty) {
+      const ease = reduced ? 1 : 1 - Math.exp(-EASE_RATE * dt);
+      cam.yaw += (goal.yaw - cam.yaw) * ease;
+      cam.pitch += (goal.pitch - cam.pitch) * ease;
+      cam.dist += (goal.dist - cam.dist) * ease;
+      cam.target.lerp(goal.target, ease);
+      place();
+      renderer.render(scene, camera);
+      frameCb?.();
+      dirty = false;
+    }
     raf = requestAnimationFrame(step);
   };
   raf = requestAnimationFrame(step);
@@ -358,6 +483,7 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
   return {
     setGraph,
     setStyle,
+    setHover,
     flyTo,
     orbit: (d) => {
       goal.yaw += d;
@@ -368,16 +494,33 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
     zoom: (f) => {
       goal.dist = clampDist(goal.dist * f);
     },
+    frame: () => {
+      if (!graph) return { x0: 0, y0: 0, x1: 0, y1: 0 };
+      const b = boxFrom(camera);
+      return { x0: (b.x0 + 1) / 2, x1: (b.x1 + 1) / 2, y0: (1 - b.y1) / 2, y1: (1 - b.y0) / 2 };
+    },
     setAuto: (on) => {
       auto = on;
+      dirty = true;
     },
     setPointerOver: (on) => {
       over = on;
     },
     project,
     pick,
+    redraw: () => {
+      dirty = true;
+    },
+    setInsets: (top, bottom) => {
+      if (Math.abs(top - insetTop) < 2 && Math.abs(bottom - insetBottom) < 2) return;
+      insetTop = top;
+      insetBottom = bottom;
+      fitOverview();
+      dirty = true;
+    },
     onFrame: (cb) => {
       frameCb = cb;
+      dirty = true;
     },
     dispose: () => {
       cancelAnimationFrame(raf);

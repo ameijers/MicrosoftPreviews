@@ -2885,3 +2885,21 @@ h3 {
   accent-color: var(--accent);
   cursor: pointer;
 }
+
+/* Relations 3D: the legend folds to one line (the node count) with a toggle */
+.rel-legend-toggle {
+  align-self: flex-start;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.rel-legend-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rel-legend-keys > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

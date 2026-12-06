@@ -284,6 +284,102 @@ test('relations 3D: fly to, travel, path, neighbourhood and camera controls', as
   expect(await index.json()).toHaveProperty('items');
 });
 
+test('relations 3D: framed in the middle, while turning and after travelling, and smooth', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => localStorage.setItem('radar.relations.autoRotate', 'false'));
+  await page.goto('/relations');
+  const map = page.locator('.rmap');
+  await expect(map.locator('canvas')).toBeVisible();
+  type Frame = { x0: number; y0: number; x1: number; y1: number };
+  const frame = () =>
+    map.evaluate((el) => (el as HTMLElement & { mapFrame: () => Frame }).mapFrame()) as Promise<Frame>;
+  // The camera eases in: wait until the frame stops changing.
+  const settled = async () => {
+    let last = '';
+    await expect
+      .poll(
+        async () => {
+          const now = JSON.stringify(await frame());
+          const same = now === last;
+          last = now;
+          return same;
+        },
+        { intervals: [400] },
+      )
+      .toBe(true);
+    return frame();
+  };
+  const centred = (f: Frame) => {
+    expect((f.x0 + f.x1) / 2).toBeGreaterThan(0.4);
+    expect((f.x0 + f.x1) / 2).toBeLessThan(0.6);
+    expect((f.y0 + f.y1) / 2).toBeGreaterThan(0.3);
+    expect((f.y0 + f.y1) / 2).toBeLessThan(0.6);
+    // On screen, and filling a good part of it.
+    expect(f.x0).toBeGreaterThanOrEqual(0);
+    expect(f.x1).toBeLessThanOrEqual(1);
+    expect(f.y0).toBeGreaterThanOrEqual(0);
+    expect(f.y1).toBeLessThanOrEqual(1);
+    expect(f.x1 - f.x0).toBeGreaterThan(0.5);
+  };
+
+  centred(await settled());
+  // Turning keeps it in place.
+  for (let k = 0; k < 2; k++) {
+    for (let i = 0; i < 12; i++) await map.press('ArrowRight');
+    centred(await settled());
+  }
+
+  // Travelling puts the feature in the middle; Home goes back to the framed overview.
+  await page
+    .getByRole('group', { name: 'Go to' })
+    .getByRole('combobox', { name: 'Family' })
+    .selectOption('Azure');
+  const pick = page.getByRole('combobox', { name: 'Feature' });
+  await pick.selectOption((await pick.locator('option').nth(1).getAttribute('value'))!);
+  await settled();
+  const at = await page.evaluate(() => {
+    const m = document.querySelector('.rmap')!.getBoundingClientRect();
+    const r = document.querySelector('.rel-label.focus')!.getBoundingClientRect();
+    return { x: (r.left + r.width / 2 - m.left) / m.width, y: (r.top - m.top) / m.height };
+  });
+  expect(Math.abs(at.x - 0.5)).toBeLessThan(0.05);
+  expect(Math.abs(at.y - 0.5)).toBeLessThan(0.1);
+  await map.press('Home');
+  await expect(page.getByRole('complementary', { name: 'The whole map' })).toBeVisible();
+  centred(await settled());
+
+  // The legend folds to one line, and is remembered.
+  const toggle = page.getByRole('button', { name: 'Legend' });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(page.locator('#rel-legend-keys')).toContainText('Product family');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Legend' })).toHaveAttribute('aria-expanded', 'true');
+  centred(await settled());
+
+  // Smooth: hovering across the map and zooming never blocks the page for long.
+  await page.evaluate(() => {
+    (window as unknown as { longTasks: number[] }).longTasks = [];
+    new PerformanceObserver((l) =>
+      l
+        .getEntries()
+        .forEach((e) => (window as unknown as { longTasks: number[] }).longTasks.push(e.duration)),
+    ).observe({ type: 'longtask', buffered: false });
+  });
+  const box = (await map.boundingBox())!;
+  for (let i = 0; i < 60; i++)
+    await page.mouse.move(
+      box.x + 40 + ((i * 37) % (box.width - 80)),
+      box.y + 80 + ((i * 53) % (box.height - 160)),
+    );
+  for (let i = 0; i < 10; i++) await page.mouse.wheel(0, i < 5 ? -120 : 120);
+  await page.waitForTimeout(500);
+  const long = await page.evaluate(() => (window as unknown as { longTasks: number[] }).longTasks);
+  expect(Math.max(0, ...long)).toBeLessThan(250);
+});
+
 test('watchlist: watch from another view, cards, change feed and alert settings', async ({ page }) => {
   // Watch a feature from the Quarter view's detail panel.
   await page.goto(`/?${Q}`);

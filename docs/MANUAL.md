@@ -1,0 +1,275 @@
+# Preview Radar user manual
+
+Preview Radar shows what Microsoft is previewing, rolling out, releasing and retiring across Azure,
+Microsoft 365, Dynamics 365, Power Platform, Security, Fabric, Windows and developer tools. It collects
+this from Microsoft's public roadmaps, update feeds and documentation, and shows it by quarter, on a
+timeline and on a 3D map of related features.
+
+This manual is for people using the site. To install or run it yourself, see the
+[README](../README.md).
+
+## Contents
+
+- [Where the data comes from](#where-the-data-comes-from)
+- [When it's refreshed](#when-its-refreshed)
+- [Reading statuses and dates](#reading-statuses-and-dates)
+- [Finding your way around](#finding-your-way-around)
+- [Filters, search and saved views](#filters-search-and-saved-views)
+- [The views](#the-views): [Quarter](#quarter), [Compare](#compare), [Timeline](#timeline),
+  [Relations 3D](#relations-3d), [Watchlist](#watchlist), [Sources](#sources)
+- [Sharing and exporting](#sharing-and-exporting)
+- [What's kept in your browser](#whats-kept-in-your-browser)
+- [Keyboard](#keyboard)
+- [Questions and problems](#questions-and-problems)
+
+## Where the data comes from
+
+Everything comes from public Microsoft sources. Nothing needs a sign-in, and nothing is added by hand.
+
+| Source                     | What it contributes                                                               |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| Microsoft Copilot Roadmap  | The Microsoft 365 roadmap: Microsoft 365, Dynamics 365, Power Platform, Security… |
+| Azure Updates              | Azure previews, general availability and retirements                              |
+| Fabric roadmap             | Microsoft Fabric features, planned and released                                   |
+| Microsoft Learn What's new | Entra, Intune, Defender XDR, Purview, Sentinel, Copilot Studio and Fabric         |
+| Edge Beta release notes    | Microsoft Edge features and announcements                                         |
+| Windows Insider blog       | Windows features being tested with Insiders                                       |
+| GitHub changelog           | GitHub features and changes                                                       |
+
+Each feature also gets **related content**: Microsoft Learn documentation and training, Microsoft code
+samples, Microsoft DevBlogs posts, GitHub repositories and answered Stack Overflow questions. Each link
+is marked as published by **Microsoft** or by the **community**.
+
+The site isn't affiliated with Microsoft. When the radar and Microsoft's own page disagree, Microsoft's
+page is right: every feature links to its source.
+
+## When it's refreshed
+
+| What                          | How often                                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------ |
+| Features, statuses and dates  | Every 6 hours (at about 00:07, 06:07, 12:07 and 18:07 UTC)                           |
+| Features that were removed    | Once a week, a full read of each source finds features the source no longer lists    |
+| The 3D map and "similar" list | After each 6-hourly refresh, for the features that changed                           |
+| Related content               | Every hour, a batch at a time: each feature's links are looked up again every 7 days |
+| What you see in the browser   | When you open or reload the page; the site doesn't update an open page by itself     |
+
+The top bar shows when the sources were last read ("Sources synced 2 h ago"). If one failed, its dot
+turns amber; the [Sources](#sources) page says which one and why.
+
+Some things to know:
+
+- **New features appear within about 6 hours** of Microsoft publishing them, plus however long it takes
+  the source itself to publish.
+- **Related content for a new feature takes up to a day** to appear. It's only collected for active
+  features (planned, in preview or rolling out) dated in the last 12 months, so older and generally
+  available features show a note instead.
+- **Reload the page** to see the latest data. Answers are cached for up to 5 minutes, so a reload just
+  after a refresh may still show the previous data.
+
+## Reading statuses and dates
+
+Every status has a shape as well as a colour, so you can tell them apart without colour:
+
+| Shape                      | Status                                        |
+| -------------------------- | --------------------------------------------- |
+| Dashed grey ring           | **Planned**: announced, no preview yet        |
+| Dashed violet ring         | **Private preview**: by invitation or sign-up |
+| Half-filled amber circle   | **Public preview**: anyone can try it         |
+| Three-quarters filled blue | **Rolling out**: reaching tenants over time   |
+| Filled blue circle         | **Generally available**                       |
+| Grey circle with a slash   | **Retiring**                                  |
+
+**Dates are only as precise as the source.** If Microsoft says "Q1 2027", the radar says "Q1 2027" and
+never invents a day. A date known only to the month spans the whole month in the Quarter view.
+Milestones still to come are drawn dashed and marked **Planned**.
+
+A feature's **status** in the views is the stage it has reached by today, from its dates. It can differ
+from the source's own status label for a few days around a milestone.
+
+## Finding your way around
+
+- **Top bar:** the views (Quarter, Compare, Timeline, Relations 3D, Watchlist), the search box, when the
+  sources were last read, **Save view** and **Export**.
+- **Filters**, on the left. On a narrow screen they fold behind a **Filters** button.
+- **The view** in the middle.
+- **Details**, on the right, for the selected feature: its lifecycle with dates, how to get access,
+  related content, its description and a link to the source.
+
+**Resize the side panels** by dragging the inner edge of the filters or the details panel. A teal line
+shows when you're on it. Double-click the edge to reset it. With the keyboard, tab to the edge and use
+the arrow keys (Shift moves faster); Home resets. This works on screens at least 1,100 pixels wide.
+
+## Filters, search and saved views
+
+**Filters have three states.** Click a value once to **include** it (a tick), again to **exclude** it (a
+minus), and a third time to clear it. Within a group, included values combine with "or", and an excluded
+value always wins. Different groups combine with "and". The number next to each value is how many
+features you'd see if you picked it.
+
+| Group            | What it filters                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------ |
+| Lifecycle status | Planned, private preview, public preview, rolling out, generally available, retiring |
+| Product family   | A family, or one product within it (open the family with its arrow)                  |
+| Related content  | Docs, blogs, code and community links, and **Microsoft sources only**                |
+
+Every active filter shows as a chip above the view. Remove one with its ×, or **Clear all**.
+
+**Hide a site** you don't want to see with the hide button beside any related link. Hidden sites apply
+everywhere, including the watchlist; remove them from the chips to see them again.
+
+**Search** finds features by title, product and tag. Press `/` anywhere to jump to the search box.
+
+**Saved views** keep a set of filters under a name. Four come built in: **Everything**, **Previews to
+watch**, **Newly generally available** and **Cloud & data, no community**. To add your own, set your
+filters and use **Save view** in the top bar. Saved views are kept in this browser only.
+
+## The views
+
+### Quarter
+
+Every milestone (preview, rollout, general availability, retirement) that falls in one quarter, on a
+month grid with a line for today.
+
+- Move between quarters with the arrows beside the title (2024 to 2028). It opens on the current quarter.
+- **Group lanes by** family or by status.
+- Click a milestone to see the feature in the details panel.
+
+### Compare
+
+Two quarters side by side; by default the same quarter last year against this one.
+
+- Pick the quarters with **Quarter A** and **Quarter B**, or swap them.
+- Tiles show each kind of milestone and how much it changed.
+- **Moved forward** lists features that progressed between the two quarters (for example from preview to
+  general availability).
+- Below, both quarters' milestones by kind, each linking to the feature in the Quarter view, and a chart
+  per family.
+
+### Timeline
+
+2024 to 2028, one row per feature, grouped by family. Each stage is a coloured bar segment, retirement is
+a tick, and a line marks today.
+
+- It **opens on today**, showing 2 years. **Jump to today** brings you back.
+- **Zoom** with the slider, or the − and + buttons: from all 5 years down to 6 months. Hold Ctrl (⌘ on a
+  Mac) and scroll over the timeline to zoom around the pointer.
+- Scroll sideways to move through time, or click a quarter in the overview bar below to jump there.
+- Each family shows 10 features at first, those with several stages and closest to today. **Show 50
+  more** adds more; a family's name folds it away.
+- Select a feature to see its stages below the timeline, with links to the Quarter view and Relations 3D.
+
+### Relations 3D
+
+A 3D map: families orbit the centre, each feature sits beside its family, close to features that read
+alike, and the selected feature's related content sits beside it.
+
+**Moving around**
+
+- **Drag** to turn the map, **scroll** to zoom, **click** a point to travel there.
+- **Go to**, above the map: pick a family, then a feature in it, without clicking in the map.
+- **Fly to**, in the left panel: search for a feature, family or source, or click a family name.
+- The **camera buttons** (bottom left) tilt, turn, zoom and go back to the overview (the house button).
+- **Path**, top left, shows where you've been; click a step to go back.
+
+**What you see**
+
+- Rings are families, spheres are features (coloured by status) and squares are related content (filled
+  for Microsoft, outlined for the community). Open **Legend** (bottom right) for the key.
+- Lines join similar features. The line from a feature to its family stays faint unless you're on it.
+- The panel on the right lists every connection of the selected node: its family, similar features (with
+  how similar), and related content. Everything on the map can be reached from that list too.
+- Hover over any point to see its name. Labels that would overlap are hidden to keep the map readable.
+
+**Making it calmer or busier** (in the left panel, under **Layout**)
+
+- **Neighbourhood of focus:** 1 hop, 2 hops or everything; what's further away fades back.
+- **Features drawn:** 150, 400 (the default) or 1,000. Fewer reads more easily and runs faster on slow
+  computers. Features left out are still reachable with Go to and Fly to.
+- **Spacing:** spreads families and their features further apart (1× to 3×).
+- **Auto-rotate the map:** the slow turn. Untick it to keep the map still. It pauses anyway while the
+  pointer is over the map.
+
+### Watchlist
+
+Follow the features you care about.
+
+- **Watch a feature** with the **Watch** button in its details (Quarter, Timeline or Relations 3D), or
+  search for it at the top of the Watchlist.
+- Each card shows the feature's status, its next milestone and when ("in 3 months"), or when it reached
+  its latest stage. An amber warning shows when an announced date moved, and by how much.
+- **What changed** lists, newest first: milestones reached, dates announced or moved, and new related
+  content, for the last 12 months. Tabs filter by kind. Changes from the last 14 days are marked **New**
+  until you **Mark all as read**. The Watchlist link in the top bar shows how many are unread.
+- **Alert settings** let you choose what you'd like to be alerted about and how (email frequency, a
+  Teams channel, an RSS feed).
+
+> **Alerts are not sent yet.** Sending them needs sign-in and a server-side store, which the site
+> doesn't have. Your watchlist and settings are kept in this browser only, so they don't follow you to
+> another computer or browser.
+
+The watchlist only knows about date changes that happened since the radar started tracking a feature,
+so "date moved" warnings build up over time.
+
+### Sources
+
+Every source: what it covers, how it's read, the addresses it reads, how many features it contributes,
+when it was last read, and the error if the last read failed. Each links to its features in the Quarter
+view.
+
+## Sharing and exporting
+
+- **The address is the view.** Filters, the quarter, the zoom and the selected feature are all in the
+  link, so copy the address bar to share exactly what you see.
+- **Export** downloads the features in the current view as a CSV file you can open in Excel.
+- The home page reopens the last view you used.
+
+## What's kept in your browser
+
+These are stored in your browser's local storage, not on the server, and only on this computer and
+browser:
+
+- your saved views and the last view you used;
+- the widths of the side panels;
+- Relations 3D layout: features drawn, spacing, auto-rotate and whether the legend is open;
+- your watchlist, what you've read, and your alert settings.
+
+To start fresh, clear this site's data in your browser's settings (site settings, then "Clear data").
+
+## Keyboard
+
+| Key               | Where                 | Does                                      |
+| ----------------- | --------------------- | ----------------------------------------- |
+| `/`               | Anywhere              | Jump to the search box                    |
+| Tab, Shift+Tab    | Anywhere              | Move between controls                     |
+| Arrow keys        | A panel's resize edge | Make the panel wider or narrower          |
+| Home              | A panel's resize edge | Reset its width                           |
+| Arrow keys        | Relations 3D map      | Turn (left and right) and tilt (up, down) |
+| `+` and `-`       | Relations 3D map      | Zoom in and out                           |
+| Home              | Relations 3D map      | Back to the overview                      |
+| Ctrl (⌘) + scroll | Timeline              | Zoom around the pointer                   |
+
+Every view works with the keyboard and a screen reader. In Relations 3D, the panel on the right lists
+every connection, so you can travel the map without the mouse.
+
+## Questions and problems
+
+**A feature I know about is missing.** It may not be in any of the sources yet, it may fall outside 2024
+to 2028, or a filter may be hiding it: check the chips above the view, or pick the **Everything** saved
+view. New features take up to 6 hours to appear.
+
+**A date looks wrong.** The radar shows what the source says, only as precisely as it says it. Follow
+the source link in the details panel to check. If the source changed the date, the change appears after
+the next refresh.
+
+**There's no related content for a feature.** It's collected only for active features dated in the last
+12 months, and a new feature's links take up to a day. When little is found, the panel shows links
+found for the most similar earlier features instead.
+
+**Relations 3D is slow or busy.** Set **Features drawn** to 150, lower the **Spacing**, or untick
+**Auto-rotate**. The view needs WebGL; if your browser has it turned off, the map says so.
+
+**The data looks old.** Reload the page. If "Sources synced" in the top bar says more than 6 hours ago,
+a refresh may have failed: the [Sources](#sources) page shows which source and why.
+
+**My watchlist is gone.** It's kept in the browser you made it in. Clearing site data, a private window
+or another browser starts with an empty watchlist.

@@ -100,6 +100,19 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
   // Layout, kept in this browser: how many features are drawn, and how far apart.
   const [density, setDensity] = usePersistentState<number>('radar.relations.density', 400, isDensity);
   const [spacing, setSpacing] = usePersistentState<number>('radar.relations.spacing', 1.6, isSpacing);
+  const [legendOpen, setLegendOpen] = usePersistentState<boolean>(
+    'radar.relations.legend',
+    false,
+    (v): v is boolean => typeof v === 'boolean',
+  );
+  // The slider (and the saved value) move at once; the map is rebuilt when it settles, not on every
+  // step of a drag.
+  const [builtSpacing, setBuiltSpacing] = useState(spacing);
+  useEffect(() => {
+    if (builtSpacing === spacing) return;
+    const t = setTimeout(() => setBuiltSpacing(spacing), 150);
+    return () => clearTimeout(t);
+  }, [spacing, builtSpacing]);
   // Slow rotation: on by default (off when the system asks for reduced motion); the choice is kept.
   const [auto, setAuto] = usePersistentState<boolean>(
     'radar.relations.autoRotate',
@@ -133,10 +146,10 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
         ...(index ? { index } : {}),
         today,
         max: density,
-        spacing,
+        spacing: builtSpacing,
         ...(anchor ? { focus: anchor, content: { feature: anchor, links } } : {}),
       }),
-    [items, meaning, index, today, anchor, links, density, spacing],
+    [items, meaning, index, today, anchor, links, density, builtSpacing],
   );
   const focusIdx = focus !== null ? (graph.index.get(focus) ?? null) : null;
   const focusNode = focusIdx !== null ? graph.nodes[focusIdx]! : undefined;
@@ -185,6 +198,7 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
   const labelEls = useRef(new Map<number, HTMLSpanElement>());
   const labelIdx = useRef<number[]>([]);
   const hoverRef = useRef<number | null>(null);
+  const overlays = useRef<ResizeObserver | undefined>(undefined);
   const [webgl, setWebgl] = useState(true);
 
   useEffect(() => {
@@ -192,6 +206,26 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
     try {
       const s = createRelationsScene(host.current);
       scene.current = s;
+      // For the end-to-end tests: where the drawn map sits in the canvas.
+      (host.current as HTMLElement & { mapFrame?: () => unknown }).mapFrame = () => s.frame();
+      // Frame the overview between the overlays: measure what they cover whenever any of them resizes.
+      const el = host.current;
+      const measure = () => {
+        const box = el.getBoundingClientRect();
+        const top = [...el.querySelectorAll<HTMLElement>('.rel-path, .rel-help')]
+          .filter((o) => o.offsetParent !== null)
+          .reduce((m, o) => Math.max(m, o.getBoundingClientRect().bottom - box.top), 0);
+        const bottom = [...el.querySelectorAll<HTMLElement>('.rel-controls, .rel-legend')]
+          .filter((o) => o.offsetParent !== null)
+          .reduce((m, o) => Math.max(m, box.bottom - o.getBoundingClientRect().top), 0);
+        s.setInsets(top, bottom);
+      };
+      const watch = new ResizeObserver(measure);
+      watch.observe(el);
+      el.querySelectorAll('.rel-path, .rel-help, .rel-controls, .rel-legend').forEach((o) =>
+        watch.observe(o),
+      );
+      overlays.current = watch;
       // Labels are placed in priority order (what's hovered, the focus, families, neighbours); one that
       // would overlap a label already placed is hidden, so names never pile up. Hover reads any of them.
       const sizes = new WeakMap<HTMLElement, { w: number; h: number }>();
@@ -224,13 +258,15 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
       setWebgl(false);
     }
     return () => {
+      overlays.current?.disconnect();
       scene.current?.dispose();
       scene.current = undefined;
     };
   }, []);
 
   useEffect(() => scene.current?.setGraph(graph), [graph]);
-  useEffect(() => scene.current?.setStyle({ focus: focusIdx, hover, hop }), [graph, focusIdx, hover, hop]);
+  useEffect(() => scene.current?.setStyle({ focus: focusIdx, hop }), [graph, focusIdx, hop]);
+  useEffect(() => scene.current?.setHover(hover), [graph, hover]);
   useEffect(() => scene.current?.setAuto(auto), [auto]);
   const flown = useRef<string | undefined>(undefined);
   const focusAt = focusNode ? `${focus}@${focusNode.pos.join(',')}` : focus === null ? 'overview' : undefined;
@@ -259,6 +295,8 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
     return [...out];
   }, [graph, focusIdx, hover, hop]);
   labelIdx.current = labels;
+  // New labels are placed on the next frame.
+  useEffect(() => scene.current?.redraw(), [labels]);
   hoverRef.current = hover;
 
   // Pointer: drag to orbit, click to travel, hover to label; the wheel zooms.
@@ -815,26 +853,39 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
           </div>
 
           <div className="rel-legend">
-            <span>
-              <span className="g g-family" />
-              Product family
-            </span>
-            <span>
-              <span className="lg-sphere" />
-              Feature, coloured by status
-            </span>
-            <span>
-              <span className="g g-content" />
-              Microsoft source
-            </span>
-            <span>
-              <span className="g g-content g-community" />
-              Community source
-            </span>
-            <span>
-              <span className="lg-line" />
-              Similar (reads alike)
-            </span>
+            <button
+              type="button"
+              className="link-btn rel-legend-toggle"
+              aria-expanded={legendOpen}
+              aria-controls="rel-legend-keys"
+              onClick={() => setLegendOpen(!legendOpen)}
+            >
+              Legend
+            </button>
+            {legendOpen && (
+              <div className="rel-legend-keys" id="rel-legend-keys">
+                <span>
+                  <span className="g g-family" />
+                  Product family
+                </span>
+                <span>
+                  <span className="lg-sphere" />
+                  Feature, coloured by status
+                </span>
+                <span>
+                  <span className="g g-content" />
+                  Microsoft source
+                </span>
+                <span>
+                  <span className="g g-content g-community" />
+                  Community source
+                </span>
+                <span>
+                  <span className="lg-line" />
+                  Similar (reads alike)
+                </span>
+              </div>
+            )}
             <span className="rel-count" aria-live="polite">
               {focusNode
                 ? `Showing ${inFocus.toLocaleString()} of ${graph.nodes.length.toLocaleString()} nodes in focus`
