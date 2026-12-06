@@ -2006,7 +2006,7 @@ h3 {
   top: 0;
   flex: none;
   min-height: 560px;
-  height: calc(100vh - 130px);
+  height: calc(100vh - 190px);
   overflow: hidden;
   touch-action: none;
   user-select: none;
@@ -2752,4 +2752,136 @@ h3 {
   .sw-knob {
     transition: none;
   }
+}
+
+/* Timeline zoom slider */
+.tl-zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.tl-zoom input[type='range'] {
+  width: 160px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.tl-zoom-label {
+  min-width: 72px;
+  padding: 0 6px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Side panels resize by dragging their inner edge (wide screens, where their width is fixed). */
+.rail,
+.detail {
+  position: relative;
+}
+.resizer {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .resizer {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 9px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+  .resizer-rail {
+    right: -5px;
+  }
+  .resizer-detail {
+    left: -5px;
+  }
+  .resizer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 4px;
+    width: 1px;
+    background: transparent;
+    transition: background 0.15s;
+  }
+  .resizer:hover::after,
+  .resizer:focus-visible::after,
+  body.resizing .resizer::after {
+    left: 3px;
+    width: 3px;
+    background: var(--accent);
+  }
+  .resizer:focus-visible {
+    outline: none;
+  }
+  body.resizing {
+    cursor: col-resize;
+    user-select: none;
+  }
+}
+
+/* Relations 3D: pick a family and a feature without clicking in the map */
+.rel-goto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.rel-goto-field {
+  display: flex;
+  min-width: 0;
+}
+.rel-goto-field select {
+  min-width: 180px;
+  max-width: 100%;
+  cursor: pointer;
+}
+.rel-goto-feature {
+  flex: 1 1 280px;
+}
+.rel-goto-feature select {
+  width: 100%;
+}
+
+/* Relations 3D: layout controls */
+.rel-spacing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.rel-spacing input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.rel-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--target-min);
+  padding: 0 8px;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.rel-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
 }

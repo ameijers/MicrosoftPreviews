@@ -282,3 +282,9 @@ export const TickIcon = () => (
     />
   </svg>
 );
+
+export const PlusIcon = () => (
+  <svg {...svg(10)} viewBox="0 0 10 10">
+    <path d="M2.2 5h5.6M5 2.2v5.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
+);

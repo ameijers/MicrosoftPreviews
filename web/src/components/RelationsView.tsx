@@ -9,12 +9,14 @@ import {
 import { fetchGraph, fetchResources } from '../api';
 import { domainOf, LIFECYCLE_LABEL, relTypeOf, type RelType } from '../facets';
 import { lifecycleOf } from '../quarter';
-import { buildGraph, hopsFrom, type RGraph, type RNode } from '../relations';
+import { usePersistentState } from '../persist';
+import { buildGraph, familyId, hopsFrom, MAX_FEATURES, type RGraph, type RNode } from '../relations';
 import { serializeState, type ViewState } from '../state';
 import { monthDate } from '../timeline';
 import { Link } from './common';
 import { visibleLinks } from './DetailPanel';
 import { ChevronLeft, ChevronRight, ExternalIcon, SearchIcon } from './icons';
+import { PanelResizer } from './PanelResizer';
 import { WatchButton } from './WatchButton';
 import { createRelationsScene, DRAG, type RelationsScene } from './relationsScene';
 
@@ -24,6 +26,11 @@ const CONTENT_KIND: Record<RelType, string> = {
   code: 'Code sample',
   community: 'Community answer',
 };
+/** How many features the map draws (the issue asks for smooth at about 1,000; fewer reads better). */
+const DENSITY = [150, 400, MAX_FEATURES];
+const isDensity = (v: unknown): v is number => typeof v === 'number' && DENSITY.includes(v);
+const isSpacing = (v: unknown): v is number => typeof v === 'number' && v >= 1 && v <= 3;
+
 const HOPS = [
   { v: 1, label: '1 hop' },
   { v: 2, label: '2 hops' },
@@ -90,7 +97,15 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
   const [anchor, setAnchor] = useState<string | undefined>(state.item);
   const [trail, setTrail] = useState<{ id: string; label: string }[]>([]);
   const [hops, setHops] = useState(2);
-  const [auto, setAuto] = useState(() => !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+  // Layout, kept in this browser: how many features are drawn, and how far apart.
+  const [density, setDensity] = usePersistentState<number>('radar.relations.density', 400, isDensity);
+  const [spacing, setSpacing] = usePersistentState<number>('radar.relations.spacing', 1.6, isSpacing);
+  // Slow rotation: on by default (off when the system asks for reduced motion); the choice is kept.
+  const [auto, setAuto] = usePersistentState<boolean>(
+    'radar.relations.autoRotate',
+    !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+    (v): v is boolean => typeof v === 'boolean',
+  );
   const [hover, setHover] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
@@ -117,9 +132,11 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
         ...(meaning ? { graph: meaning } : {}),
         ...(index ? { index } : {}),
         today,
+        max: density,
+        spacing,
         ...(anchor ? { focus: anchor, content: { feature: anchor, links } } : {}),
       }),
-    [items, meaning, index, today, anchor, links],
+    [items, meaning, index, today, anchor, links, density, spacing],
   );
   const focusIdx = focus !== null ? (graph.index.get(focus) ?? null) : null;
   const focusNode = focusIdx !== null ? graph.nodes[focusIdx]! : undefined;
@@ -167,6 +184,7 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
   const scene = useRef<RelationsScene>(undefined);
   const labelEls = useRef(new Map<number, HTMLSpanElement>());
   const labelIdx = useRef<number[]>([]);
+  const hoverRef = useRef<number | null>(null);
   const [webgl, setWebgl] = useState(true);
 
   useEffect(() => {
@@ -174,13 +192,32 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
     try {
       const s = createRelationsScene(host.current);
       scene.current = s;
+      // Labels are placed in priority order (what's hovered, the focus, families, neighbours); one that
+      // would overlap a label already placed is hidden, so names never pile up. Hover reads any of them.
+      const sizes = new WeakMap<HTMLElement, { w: number; h: number }>();
       s.onFrame(() => {
-        for (const i of labelIdx.current) {
+        const placed: { x0: number; y0: number; x1: number; y1: number }[] = [];
+        const order = hoverRef.current !== null ? [hoverRef.current, ...labelIdx.current] : labelIdx.current;
+        const done = new Set<number>();
+        for (const i of order) {
+          if (done.has(i)) continue;
+          done.add(i);
           const el = labelEls.current.get(i);
           if (!el) continue;
           const p = s.project(i);
-          el.style.display = p.visible ? '' : 'none';
-          el.style.transform = `translate(${p.x.toFixed(1)}px, ${(p.y + p.r + 6).toFixed(1)}px) translateX(-50%)`;
+          let size = sizes.get(el);
+          if (!size || size.w === 0) {
+            size = { w: el.offsetWidth, h: el.offsetHeight };
+            sizes.set(el, size);
+          }
+          const y = p.y + p.r + 6;
+          const box = { x0: p.x - size.w / 2, y0: y, x1: p.x + size.w / 2, y1: y + size.h };
+          const clash = placed.some((b) => box.x0 < b.x1 && box.x1 > b.x0 && box.y0 < b.y1 && box.y1 > b.y0);
+          const show = p.visible && !clash;
+          el.style.visibility = show ? '' : 'hidden';
+          if (!show) continue;
+          placed.push(box);
+          el.style.transform = `translate(${p.x.toFixed(1)}px, ${y.toFixed(1)}px) translateX(-50%)`;
         }
       });
     } catch {
@@ -212,7 +249,9 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
     graph.nodes.forEach((n, i) => {
       if (n.kind === 'family' && (!hop || hop.has(i))) out.add(i);
     });
-    if (focusIdx !== null)
+    // A family has hundreds of features: naming them all would bury the map. The side panel lists
+    // them, and hovering names one.
+    if (focusIdx !== null && graph.nodes[focusIdx]!.kind !== 'family')
       for (const { to } of graph.adj[focusIdx]!) {
         if (out.size >= LABEL_MAX) break;
         out.add(to);
@@ -220,6 +259,7 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
     return [...out];
   }, [graph, focusIdx, hover, hop]);
   labelIdx.current = labels;
+  hoverRef.current = hover;
 
   // Pointer: drag to orbit, click to travel, hover to label; the wheel zooms.
   const drag = useRef<{ x: number; y: number; moved: number } | null>(null);
@@ -232,7 +272,7 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      scene.current?.zoom(Math.exp(e.deltaY * 0.0012));
+      scene.current?.zoom(Math.exp(e.deltaY * 0.002));
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
@@ -246,9 +286,9 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
       ArrowRight: () => s.orbit(0.25),
       ArrowUp: () => s.tilt(0.18),
       ArrowDown: () => s.tilt(-0.18),
-      '+': () => s.zoom(0.78),
-      '=': () => s.zoom(0.78),
-      '-': () => s.zoom(1.28),
+      '+': () => s.zoom(0.65),
+      '=': () => s.zoom(0.65),
+      '-': () => s.zoom(1.55),
       Home: () => travel(null),
     };
     const f = act[e.key];
@@ -287,6 +327,18 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
   }, [term, graph, items]);
 
   const families = graph.nodes.filter((n) => n.kind === 'family');
+  const focusFamily = focusNode?.family ?? '';
+  const [pickFamily, setPickFamily] = useState('');
+  // Travelling (on the map, by search or a connection) moves the family dropdown along.
+  useEffect(() => setPickFamily(''), [focusFamily]);
+  const goFamily = pickFamily || focusFamily;
+  const familyFeatures = useMemo(
+    () =>
+      graph.nodes
+        .filter((n) => n.kind === 'feature' && n.family === goFamily)
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    [graph, goFamily],
+  );
   const top = (
     <>
       <section className="rel-nav" aria-labelledby="flyto-h">
@@ -345,6 +397,44 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
         </div>
         <span className="rel-hint">Everything further away fades back.</span>
       </section>
+      <section className="rel-nav" aria-labelledby="layout-h">
+        <h2 className="eyebrow" id="layout-h" style={{ padding: '0 8px' }}>
+          Layout
+        </h2>
+        <div className="segmented rel-hops" role="group" aria-label="Features drawn">
+          {DENSITY.map((d) => (
+            <button
+              key={d}
+              className="seg"
+              type="button"
+              aria-pressed={density === d}
+              onClick={() => setDensity(d)}
+            >
+              {d.toLocaleString()}
+            </button>
+          ))}
+        </div>
+        <span className="rel-hint">Features drawn: the rest stay one search away.</span>
+        <label className="rel-spacing">
+          <span>Spacing</span>
+          <input
+            type="range"
+            min={1}
+            max={3}
+            step={0.1}
+            value={spacing}
+            aria-valuetext={`${spacing.toFixed(1)} times`}
+            onChange={(e) => setSpacing(Number(e.target.value))}
+          />
+          <span className="num" aria-hidden="true">
+            {spacing.toFixed(1)}×
+          </span>
+        </label>
+        <label className="rel-check">
+          <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} />
+          Auto-rotate the map
+        </label>
+      </section>
     </>
   );
 
@@ -389,6 +479,7 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
 
   const panel = (
     <aside className="detail rel-panel" aria-labelledby="rel-focus-h">
+      <PanelResizer panel="detail" />
       {!focusNode && (
         <div className="rel-card">
           <span className="eyebrow">Overview</span>
@@ -507,6 +598,48 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
         <h1 className="visually-hidden" id="rel-h">
           Relations 3D
         </h1>
+        <div className="rel-goto" role="group" aria-label="Go to">
+          <span className="eyebrow" aria-hidden="true">
+            Go to
+          </span>
+          <label className="rel-goto-field">
+            <span className="visually-hidden">Family</span>
+            <select
+              className="field"
+              value={goFamily}
+              onChange={(e) => {
+                setPickFamily(e.target.value);
+                if (e.target.value) travel(familyId(e.target.value));
+                else travel(null);
+              }}
+            >
+              <option value="">Whole map</option>
+              {families.map((n) => (
+                <option key={n.id} value={n.family}>
+                  {n.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="rel-goto-field rel-goto-feature">
+            <span className="visually-hidden">Feature</span>
+            <select
+              className="field"
+              value={focusNode?.kind === 'feature' ? focusNode.id : ''}
+              disabled={!goFamily}
+              onChange={(e) => e.target.value && travel(e.target.value)}
+            >
+              <option value="">
+                {goFamily ? `Feature in ${goFamily} (${familyFeatures.length})` : 'Pick a family first'}
+              </option>
+              {familyFeatures.map((n) => (
+                <option key={n.id} value={n.id}>
+                  {n.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         <div
           className="rmap"
           ref={host}
@@ -657,7 +790,7 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
                 className="ctl"
                 type="button"
                 aria-label="Zoom in"
-                onClick={() => scene.current?.zoom(0.78)}
+                onClick={() => scene.current?.zoom(0.65)}
               >
                 <Icon d="M8 3v10M3 8h10" />
               </button>
@@ -665,7 +798,7 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
                 className="ctl"
                 type="button"
                 aria-label="Zoom out"
-                onClick={() => scene.current?.zoom(1.28)}
+                onClick={() => scene.current?.zoom(1.55)}
               >
                 <Icon d="M3 8h10" />
               </button>

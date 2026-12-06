@@ -4,6 +4,7 @@ import { cycle, FAMILY_ORDER, isEmpty, LIFECYCLE, REL_TYPES, type FacetGroup, ty
 import { filtersOf, sameFilters, type Filters, type SavedView } from '../savedViews';
 import type { ViewState } from '../state';
 import { BookmarkIcon, CheckIcon, ChevronRight, MinusIcon, XIcon } from './icons';
+import { PanelResizer } from './PanelResizer';
 
 export interface FacetCounts {
   st: Record<string, number>;
@@ -227,6 +228,7 @@ export function FilterRail({
   const [open, setOpen] = useState(false);
   return (
     <aside className={`rail${open || saving ? ' open' : ''}`} aria-label="Filters">
+      <PanelResizer panel="rail" />
       <button
         type="button"
         className="btn rail-toggle"

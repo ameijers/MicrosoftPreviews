@@ -2,7 +2,17 @@ import { describe, expect, it } from 'vitest';
 import type { FuzzyDate, ItemSummary } from '@radar/shared';
 import { relatedCount } from '../src/counts';
 import { parseState, serializeState } from '../src/state';
-import { axisPct, groupRows, monthDate, quarterCounts, rowOf, shownRows } from '../src/timeline';
+import {
+  axisPct,
+  groupRows,
+  monthDate,
+  monthsOf,
+  quarterCounts,
+  rowOf,
+  shownRows,
+  sliderOf,
+  zoomLabel,
+} from '../src/timeline';
 
 const TODAY = '2026-12-06';
 const NOW = new Date('2026-12-06T12:00:00Z');
@@ -110,8 +120,14 @@ describe('timeline rows', () => {
 
   it('names months, keeps the zoom in the URL, and counts related links through the content filters', () => {
     expect(monthDate(day('2026-10-14'))).toBe('Oct 2026');
-    expect(serializeState(parseState('?zoom=1y', NOW), NOW)).toBe('?zoom=1y');
-    expect(parseState('?zoom=9y', NOW).zoom).toBe('5y');
+    // Months on screen; links from before the slider (5y, 2y, 1y) still work.
+    expect(parseState('', NOW).zoom).toBe(24);
+    expect(serializeState(parseState('?zoom=1y', NOW), NOW)).toBe('?zoom=12');
+    expect(serializeState(parseState('?zoom=2y', NOW), NOW)).toBe('');
+    expect(parseState('?zoom=999', NOW).zoom).toBe(60);
+    expect(parseState('?zoom=abc', NOW).zoom).toBe(24);
+    expect([monthsOf(0), monthsOf(100), monthsOf(sliderOf(24))]).toEqual([60, 6, 24]);
+    expect([zoomLabel(24), zoomLabel(12), zoomLabel(18)]).toEqual(['2 years', '1 year', '18 months']);
 
     const index = {
       items: {

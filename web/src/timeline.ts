@@ -1,7 +1,7 @@
 import type { FuzzyDate, ItemSummary, Stage } from '@radar/shared';
 import { FAMILY_ORDER } from './facets';
 import { milestonesOf, shortDate, STAGE_SHORT, type QuarterMilestone } from './quarter';
-import type { Zoom } from './state';
+import { ZOOM_MAX, ZOOM_MIN, type Zoom } from './state';
 
 /**
  * The multi-year timeline (design/screens/Timeline.dc.html, DESIGN.md §3): one row per feature, with
@@ -13,9 +13,23 @@ export const AXIS_END = '2029-01-01';
 export const YEARS = [2024, 2025, 2026, 2027, 2028];
 export const QUARTER_COUNT = YEARS.length * 4;
 
-/** How wide the track is, relative to the visible area. */
-export const ZOOM_WIDTH: Record<Zoom, number> = { '5y': 100, '2y': 250, '1y': 500 };
-export const ZOOM_LABEL: Record<Zoom, string> = { '5y': '5 years', '2y': '2 years', '1y': '1 year' };
+/** How wide the track is, as a percentage of the visible area: the axis spans 60 months. */
+export const zoomWidth = (months: Zoom) => (60 / months) * 100;
+
+/** "2 years", "18 months", "6 months". */
+export function zoomLabel(months: Zoom): string {
+  if (months % 12 === 0) return months === 12 ? '1 year' : `${months / 12} years`;
+  return `${months} months`;
+}
+
+/**
+ * The slider runs 0–100 from zoomed out (5 years) to zoomed in (6 months), on a log scale so every
+ * step feels the same size.
+ */
+export const sliderOf = (months: Zoom) =>
+  Math.round((Math.log(ZOOM_MAX / months) / Math.log(ZOOM_MAX / ZOOM_MIN)) * 100);
+export const monthsOf = (slider: number) =>
+  Math.round(ZOOM_MAX * Math.pow(ZOOM_MIN / ZOOM_MAX, slider / 100));
 
 const DAY = 86_400_000;
 const t = (iso: string) => Date.parse(`${iso}T00:00:00Z`);

@@ -15,6 +15,7 @@ import { clean } from '../sanitize';
 import type { ViewState } from '../state';
 import { Link } from './common';
 import { ExternalIcon, HideIcon, RelationsIcon, TimelineIcon } from './icons';
+import { PanelResizer } from './PanelResizer';
 import { WatchButton } from './WatchButton';
 
 const formatDate = (iso: string) =>
@@ -212,6 +213,7 @@ export function DetailPanel({ item, state, search, today, onChange, onSelect }: 
   if (!item)
     return (
       <aside className="detail" aria-label="Selected feature">
+        <PanelResizer panel="detail" />
         <p className="muted">Select a milestone to see its lifecycle and related content.</p>
       </aside>
     );
@@ -227,6 +229,7 @@ export function DetailPanel({ item, state, search, today, onChange, onSelect }: 
 
   return (
     <aside className="detail" aria-labelledby="detail-title">
+      <PanelResizer panel="detail" />
       <div className="detail-head">
         <span className="eyebrow">
           {item.productFamily}

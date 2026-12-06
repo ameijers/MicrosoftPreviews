@@ -29,8 +29,19 @@ export function viewOf(path: string): View | undefined {
 }
 export type ColorBy = 'stage' | 'milestone';
 export type Lanes = 'family' | 'status';
-/** Timeline zoom: how many years fit the width. */
-export type Zoom = '5y' | '2y' | '1y';
+/** Timeline zoom: how many months fit the visible width (6 to 60). */
+export type Zoom = number;
+export const ZOOM_MIN = 6;
+export const ZOOM_MAX = 60;
+export const ZOOM_DEFAULT = 24;
+const LEGACY_ZOOM: Record<string, number> = { '5y': 60, '2y': 24, '1y': 12 };
+
+/** Months from the URL; links from before the slider used 5y, 2y and 1y. */
+export function parseZoom(v: string | null): Zoom {
+  if (v === null) return ZOOM_DEFAULT;
+  const n = LEGACY_ZOOM[v] ?? Number(v);
+  return Number.isFinite(n) ? Math.round(Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, n))) : ZOOM_DEFAULT;
+}
 
 export interface ViewState {
   /** Lifecycle status, product family (and product), related content type. */
@@ -124,7 +135,7 @@ export function parseState(search: string, now = new Date()): ViewState {
     qa: parseQuarter(p.get('qa')) ?? yearBefore(now),
     qb: parseQuarter(p.get('qb')) ?? currentQuarter(now),
     lanes: p.get('lanes') === 'status' ? 'status' : 'family',
-    zoom: p.get('zoom') === '2y' || p.get('zoom') === '1y' ? (p.get('zoom') as Zoom) : '5y',
+    zoom: parseZoom(p.get('zoom')),
     ...(ITEM_ID.test(item) ? { item } : {}),
   };
 }
@@ -143,7 +154,7 @@ export function serializeState(s: ViewState, now = new Date()): string {
   if (s.qa !== yearBefore(now)) p.set('qa', quarterParam(s.qa));
   if (s.qb !== currentQuarter(now)) p.set('qb', quarterParam(s.qb));
   if (s.lanes !== 'family') p.set('lanes', s.lanes);
-  if (s.zoom !== '5y') p.set('zoom', s.zoom);
+  if (s.zoom !== ZOOM_DEFAULT) p.set('zoom', String(s.zoom));
   if (s.item) p.set('item', s.item);
   const out = p.toString().replace(/%3A/g, ':');
   return out ? `?${out}` : '';

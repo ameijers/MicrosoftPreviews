@@ -109,6 +109,8 @@ export interface GraphInput {
   /** The related links drawn as content nodes beside their feature. */
   content?: { feature: string; links: ResourceLink[] };
   max?: number;
+  /** Spreads families apart and their features out: 1 is the compact layout, up to 3. */
+  spacing?: number;
 }
 
 export function buildGraph({
@@ -119,6 +121,7 @@ export function buildGraph({
   focus,
   content,
   max = MAX_FEATURES,
+  spacing = 1,
 }: GraphInput): RGraph {
   const now = Date.parse(`${today}T00:00:00Z`);
   const at = new Map(graph?.ids.map((id, i) => [id, i]) ?? []);
@@ -163,7 +166,7 @@ export function buildGraph({
       kind: 'family',
       label: f,
       family: f,
-      pos: [Math.cos(a) * ORBIT, (i % 2 ? 1 : -1) * 80, Math.sin(a) * ORBIT],
+      pos: [Math.cos(a) * ORBIT * spacing, (i % 2 ? 1 : -1) * 80 * spacing, Math.sin(a) * ORBIT * spacing],
     });
   });
 
@@ -172,7 +175,8 @@ export function buildGraph({
     const centre = nodes[indexOf.get(familyId(f))!]!.pos;
     const members = features.filter((i) => i.productFamily === f).sort((a, b) => a.id.localeCompare(b.id));
     // Size and centre come from the family as a whole, not from what happens to be drawn.
-    const radius = Math.max(90, 42 * Math.cbrt(Math.max(1, top.filter((i) => i.productFamily === f).length)));
+    const radius =
+      spacing * Math.max(90, 42 * Math.cbrt(Math.max(1, top.filter((i) => i.productFamily === f).length)));
     const posOf = (id: string) => {
       const k = at.get(id);
       return k === undefined || !graph

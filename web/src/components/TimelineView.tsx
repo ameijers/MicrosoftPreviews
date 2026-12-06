@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { quarterStart, trimProductPrefix, type ItemSummary } from '@radar/shared';
 import { LIFECYCLE_LABEL } from '../facets';
 import { STAGE_SHORT } from '../quarter';
-import { serializeState, type ViewState, type Zoom } from '../state';
+import { serializeState, ZOOM_DEFAULT, ZOOM_MAX, ZOOM_MIN, type ViewState, type Zoom } from '../state';
 import {
   axisPct,
   groupRows,
@@ -12,14 +12,16 @@ import {
   quarterIndex,
   rowOf,
   shownRows,
+  monthsOf,
+  sliderOf,
   YEARS,
-  ZOOM_LABEL,
-  ZOOM_WIDTH,
+  zoomLabel,
+  zoomWidth,
   type TimelineRow,
 } from '../timeline';
 import { CLEARED } from './ActiveFilters';
 import { Link } from './common';
-import { ChevronRight } from './icons';
+import { ChevronRight, MinusIcon, PlusIcon } from './icons';
 import { WatchButton } from './WatchButton';
 
 /** Rows a family shows at first, and how many more each "Show more" adds. */
@@ -100,38 +102,89 @@ export function TimelineView({
     if (el && el.scrollWidth)
       setWin({ left: el.scrollLeft / el.scrollWidth, width: el.clientWidth / el.scrollWidth });
   }, []);
-  const pending = useRef<number | undefined>(undefined);
+  /** Puts a point of the axis (0–100) in the middle of the visible track. */
   const scrollTo = useCallback(
     (pct: number) => {
       const el = scroller.current;
       if (!el) return;
-      el.scrollLeft = Math.max(0, (pct / 100) * el.scrollWidth - el.clientWidth * 0.3);
+      el.scrollLeft = Math.max(0, (pct / 100) * el.scrollWidth - el.clientWidth / 2);
       measure();
     },
     [measure],
   );
-  const jump = (pct: number) => {
-    // At 5 years everything is visible: zoom in to 2 years first, then scroll.
-    if (state.zoom === '5y') {
-      pending.current = pct;
-      onChange({ zoom: '2y' }, { replace: true });
-    } else scrollTo(pct);
+
+  // Zoom: the slider moves the track at once; the URL follows when it settles.
+  const [zoom, setZoomNow] = useState<Zoom>(state.zoom);
+  useEffect(() => setZoomNow(state.zoom), [state.zoom]);
+  useEffect(() => {
+    if (zoom === state.zoom) return;
+    const t = setTimeout(() => onChange({ zoom }, { replace: true }), 250);
+    return () => clearTimeout(t);
+  }, [zoom, state.zoom, onChange]);
+  // What stays in the middle while zooming: the centre of the view, or a point to jump to.
+  const anchor = useRef<number | undefined>(undefined);
+  const centre = () => {
+    const el = scroller.current;
+    return el && el.scrollWidth ? ((el.scrollLeft + el.clientWidth / 2) / el.scrollWidth) * 100 : undefined;
+  };
+  const setZoom = (months: Zoom, at?: number) => {
+    const next = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(months)));
+    anchor.current = at ?? centre();
+    setZoomNow(next);
   };
   useLayoutEffect(() => {
-    if (pending.current !== undefined) {
-      scrollTo(pending.current);
-      pending.current = undefined;
+    if (anchor.current !== undefined) {
+      scrollTo(anchor.current);
+      anchor.current = undefined;
     } else measure();
-  }, [state.zoom, scrollTo, measure]);
+  }, [zoom, scrollTo, measure]);
+  const jump = (pct: number) => {
+    // With all five years on screen there is nowhere to scroll: zoom in first.
+    if (zoom >= ZOOM_MAX) setZoom(ZOOM_DEFAULT, pct);
+    else scrollTo(pct);
+  };
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
+  const pointer = useRef<{ at: number; offset: number } | undefined>(undefined);
+  // Ctrl + wheel over the track zooms around the pointer, like a map.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      const at = ((el.scrollLeft + e.clientX - r.left) / el.scrollWidth) * 100;
+      const months = Math.min(
+        ZOOM_MAX,
+        Math.max(ZOOM_MIN, Math.round(zoomRef.current * Math.exp(e.deltaY * 0.002))),
+      );
+      if (months === zoomRef.current) return;
+      // Keep the date under the pointer under the pointer.
+      const offset = (e.clientX - r.left) / el.clientWidth;
+      pointer.current = { at, offset };
+      setZoomNow(months);
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, []);
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    const p = pointer.current;
+    if (!el || !p) return;
+    pointer.current = undefined;
+    el.scrollLeft = Math.max(0, (p.at / 100) * el.scrollWidth - p.offset * el.clientWidth);
+    measure();
+  }, [zoom, measure]);
 
-  // Opened from another view with a feature: bring its row into view, and today into view when zoomed.
+  // On arrival: today in the middle, and the selected feature's row in view.
   const arrived = useRef(false);
   useEffect(() => {
     if (arrived.current || rows.length === 0) return;
     arrived.current = true;
-    if (state.zoom !== '5y') scrollTo(axisPct(today));
+    scrollTo(axisPct(today));
     if (current) document.getElementById(`tl-${current.item.id}`)?.scrollIntoView({ block: 'center' });
-  }, [rows.length, current, state.zoom, today, scrollTo]);
+  }, [rows.length, current, today, scrollTo]);
 
   const todayL = axisPct(today);
   const todayQ = quarterIndex(today);
@@ -181,21 +234,38 @@ export function TimelineView({
             <span className="today-mark" aria-hidden="true" />
             Jump to today
           </button>
-          <div className="segmented" role="group" aria-label="Zoom">
-            <span className="segmented-label" aria-hidden="true">
-              Zoom
+          <div className="tl-zoom" role="group" aria-label="Zoom">
+            <button
+              className="ibtn"
+              type="button"
+              aria-label="Zoom out"
+              disabled={zoom >= ZOOM_MAX}
+              onClick={() => setZoom(monthsOf(sliderOf(zoom) - 20))}
+            >
+              <MinusIcon />
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={sliderOf(zoom)}
+              aria-label="Zoom: time shown"
+              aria-valuetext={`${zoomLabel(zoom)} on screen`}
+              onChange={(e) => setZoom(monthsOf(Number(e.target.value)))}
+            />
+            <button
+              className="ibtn"
+              type="button"
+              aria-label="Zoom in"
+              disabled={zoom <= ZOOM_MIN}
+              onClick={() => setZoom(monthsOf(sliderOf(zoom) + 20))}
+            >
+              <PlusIcon />
+            </button>
+            <span className="tl-zoom-label" aria-hidden="true">
+              {zoomLabel(zoom)}
             </span>
-            {(Object.keys(ZOOM_LABEL) as Zoom[]).map((z) => (
-              <button
-                key={z}
-                className="seg"
-                type="button"
-                aria-pressed={state.zoom === z}
-                onClick={() => onChange({ zoom: z }, { replace: true })}
-              >
-                {ZOOM_LABEL[z]}
-              </button>
-            ))}
           </div>
         </div>
       </div>
@@ -287,7 +357,7 @@ export function TimelineView({
           role="region"
           aria-label="Timeline track: scroll sideways to move through the years"
         >
-          <div className="tl-track" style={{ width: `${ZOOM_WIDTH[state.zoom]}%` }}>
+          <div className="tl-track" style={{ width: `${zoomWidth(zoom)}%` }}>
             <div className="tl-years" aria-hidden="true">
               {YEARS.map((y) => (
                 <div key={y}>{y}</div>

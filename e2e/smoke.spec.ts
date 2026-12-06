@@ -51,6 +51,37 @@ test('quarter board: filters, detail panel, URL state and CSV', async ({ page })
   expect(download.suggestedFilename()).toBe('preview-radar.csv');
 });
 
+test('the side panels resize by drag or keyboard, and keep their width', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`/?${Q}`);
+  const rail = page.getByRole('complementary', { name: 'Filters' });
+  const handle = page.getByRole('separator', { name: 'Resize the filters panel' });
+  const before = (await rail.boundingBox())!.width;
+
+  // Drag the inner edge 100 px to the right.
+  const h = (await handle.boundingBox())!;
+  await page.mouse.move(h.x + h.width / 2, h.y + 200);
+  await page.mouse.down();
+  await page.mouse.move(h.x + h.width / 2 + 100, h.y + 200, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(async () => Math.round((await rail.boundingBox())!.width - before)).toBe(100);
+
+  // Keyboard: arrows move it, Home resets.
+  await handle.focus();
+  await page.keyboard.press('Home');
+  await expect(handle).toHaveAttribute('aria-valuenow', '272');
+  await page.keyboard.press('ArrowRight');
+  await expect(handle).toHaveAttribute('aria-valuenow', '288');
+
+  // The details panel resizes the other way, and both are remembered.
+  const detail = page.getByRole('separator', { name: 'Resize the details panel' });
+  await detail.focus();
+  await page.keyboard.press('ArrowLeft');
+  await page.reload();
+  await expect(handle).toHaveAttribute('aria-valuenow', '288');
+  await expect(detail).toHaveAttribute('aria-valuenow', '356');
+});
+
 test('filters survive switching views, and saved views are kept in this browser', async ({ page }) => {
   await page.goto(`/?${Q}&st=public-preview&fam=-Azure`);
   await page.getByRole('navigation', { name: 'Views' }).getByRole('link', { name: 'Timeline' }).click();
@@ -98,11 +129,31 @@ test('timeline: zoom, family groups, selected feature strip and overview', async
   await expect(group).toHaveAttribute('aria-expanded', 'false');
   await group.click();
 
-  // The overview zooms in and scrolls to a quarter; zoom is kept in the URL.
+  // It opens on today: the track is scrolled, with the today line in the visible part.
+  const track = page.getByRole('region', { name: /^Timeline track/ });
+  const todayInView = () =>
+    track.evaluate((el) => {
+      const line = el.querySelector('.tl-today')!.getBoundingClientRect();
+      const box = el.getBoundingClientRect();
+      return el.scrollLeft > 0 && line.left > box.left && line.left < box.right;
+    });
+  expect(await todayInView()).toBe(true);
+
+  // Zoom: a slider with buttons either side; the months shown are kept in the URL.
+  const zoom = page.getByRole('group', { name: 'Zoom' });
+  const slider = zoom.getByRole('slider', { name: 'Zoom: time shown' });
+  await expect(slider).toHaveAttribute('aria-valuetext', '2 years on screen');
+  await zoom.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(page).toHaveURL(/zoom=1[0-9]\b/);
+  await slider.fill('0');
+  await expect(slider).toHaveAttribute('aria-valuetext', '5 years on screen');
+  await expect(page).toHaveURL(/zoom=60/);
+  await expect(zoom.getByRole('button', { name: 'Zoom out' })).toBeDisabled();
+
+  // The overview zooms back in and scrolls to a quarter.
   await page.getByRole('button', { name: /^Q1 2025: [\d,]+ milestones?\. Jump there$/ }).click();
-  await expect(page).toHaveURL(/zoom=2y/);
-  await page.getByRole('group', { name: 'Zoom' }).getByRole('button', { name: '1 year' }).click();
-  await expect(page).toHaveURL(/zoom=1y/);
+  await expect(slider).toHaveAttribute('aria-valuetext', '2 years on screen');
+  await expect(page).not.toHaveURL(/zoom=/);
 
   // From the strip to the quarter view, with the feature selected there.
   await strip.getByRole('link', { name: 'Open in quarter view' }).click();
@@ -153,6 +204,36 @@ test('relations 3D: fly to, travel, path, neighbourhood and camera controls', as
   await page.goto('/relations');
   await expect(page.locator('.rmap canvas')).toBeVisible();
   await expect(page.getByRole('complementary', { name: 'The whole map' })).toBeVisible();
+
+  // Go to a family and a feature with the dropdowns, without clicking in the map.
+  const goto = page.getByRole('group', { name: 'Go to' });
+  const featurePick = goto.getByRole('combobox', { name: 'Feature' });
+  await expect(featurePick).toBeDisabled();
+  await goto.getByRole('combobox', { name: 'Family' }).selectOption('Microsoft 365');
+  await expect(page.getByRole('complementary', { name: 'Microsoft 365' })).toBeVisible();
+  await expect(featurePick).toBeEnabled();
+  const pickValue = await featurePick.locator('option').nth(1).getAttribute('value');
+  const pickName = (await featurePick.locator('option').nth(1).textContent())!.trim();
+  await featurePick.selectOption(pickValue!);
+  await expect(page).toHaveURL(new RegExp(`item=${pickValue}`));
+  await expect(page.getByRole('complementary', { name: pickName })).toBeVisible();
+  await goto.getByRole('combobox', { name: 'Family' }).selectOption('');
+  await expect(page.getByRole('complementary', { name: 'The whole map' })).toBeVisible();
+
+  // Layout: how many features are drawn, spacing, and auto-rotate; all kept in this browser.
+  const legend = page.locator('.rel-legend');
+  await page.getByRole('group', { name: 'Features drawn' }).getByRole('button', { name: '150' }).click();
+  await expect(legend).toContainText('150 of');
+  await page.getByRole('slider', { name: /Spacing/ }).fill('2.5');
+  const rotate = page.getByRole('checkbox', { name: 'Auto-rotate the map' });
+  await rotate.uncheck();
+  await expect(page.getByRole('button', { name: 'Auto-orbit' })).toHaveAttribute('aria-pressed', 'false');
+  await page.reload();
+  await expect(rotate).not.toBeChecked();
+  await expect(legend).toContainText('150 of');
+  await expect(page.getByRole('slider', { name: /Spacing/ })).toHaveValue('2.5');
+  await page.getByRole('button', { name: 'Auto-orbit' }).click();
+  await expect(rotate).toBeChecked();
 
   // Fly to a family with its jump button.
   const rail = page.getByRole('complementary', { name: 'Filters' });

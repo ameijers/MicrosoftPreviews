@@ -34,6 +34,7 @@ import {
   type View,
   type ViewState,
 } from './state';
+import { panelStyle, usePanelWidths } from './panels';
 import { useWatch } from './watch';
 import { useWatchData } from './watchData';
 
@@ -141,6 +142,7 @@ export function App() {
   );
 
   // The watchlist: its unread count shows in the nav on every view.
+  const widths = usePanelWidths();
   const watch = useWatch();
   const watchData = useWatchData(watch.ids, watch.read, byId, state, today);
 
@@ -196,7 +198,7 @@ export function App() {
         exportCount={visibleItems.length}
         unread={watchData.unread}
       />
-      <div className="shell">
+      <div className="shell" style={panelStyle(widths)}>
         {view === 'watchlist' && load.status === 'ok' ? (
           <WatchlistView
             all={all}

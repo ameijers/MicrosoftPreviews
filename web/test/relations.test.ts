@@ -111,4 +111,13 @@ describe('relations graph', () => {
     // Without a focus pin, 1 ↔ 3 (0.68) is below the edge cut-off, so the Azure side is unreachable.
     expect(hopsFrom(g.adj, focus, 99).size).toBe(3);
   });
+
+  it('spreads the layout out with spacing, keeping its shape', () => {
+    const one = buildGraph({ items, graph: meaning, today: TODAY });
+    const two = buildGraph({ items, graph: meaning, today: TODAY, spacing: 2 });
+    for (const n of one.nodes) {
+      const m = two.nodes[two.index.get(n.id)!]!;
+      n.pos.forEach((v, d) => expect(m.pos[d]).toBeCloseTo(v * 2, 6));
+    }
+  });
 });

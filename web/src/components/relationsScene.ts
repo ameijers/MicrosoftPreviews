@@ -10,7 +10,8 @@ import { STATUS_COLOR, type RGraph } from '../relations';
 const BG = new THREE.Color('#0B0E13');
 const ACCENT = new THREE.Color('#5EE0C1');
 const EDGE: Record<string, { color: THREE.Color; mix: number }> = {
-  belongs: { color: new THREE.Color('#4A5266'), mix: 0.72 },
+  // Every feature has one: kept faint, or a family becomes a starburst of lines. Lit when in focus.
+  belongs: { color: new THREE.Color('#4A5266'), mix: 0.9 },
   similar: { color: new THREE.Color('#8891A5'), mix: 0.3 },
   documents: { color: new THREE.Color('#8891A5'), mix: 0.2 },
 };
@@ -18,7 +19,7 @@ const EDGE: Record<string, { color: THREE.Color; mix: number }> = {
 const FADE = 0.87;
 
 export const SIZE = { family: 54, feature: 8, content: 8 };
-const DIST_BASE = { overview: 1900, family: 900, feature: 360, content: 220, min: 120, max: 3200 };
+const DIST_BASE = { overview: 1500, family: 700, feature: 240, content: 160, min: 50, max: 3200 };
 const PITCH_MAX = 1.35;
 
 function canvasTexture(draw: (g: CanvasRenderingContext2D, s: number) => void, size = 128) {
@@ -160,15 +161,24 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
     sprites = [];
   }
 
+  /** The ring of families lies flat, so its width is what has to fit: the horizontal field of view. */
+  let extent = 900;
+  function fitOverview() {
+    const halfH = Math.tan((camera.fov * Math.PI) / 360) * Math.min(Math.max(camera.aspect, 0.6), 1.8);
+    DIST.overview = Math.min(6000, (extent / halfH) * 1.08);
+    DIST.max = Math.max(3200, DIST.overview * 1.5);
+    if (overview) goal.dist = DIST.overview;
+  }
+
   function setGraph(g: RGraph) {
     clearGraph();
     graph = g;
     slot = new Array(g.nodes.length).fill(-1);
-    // The overview fits the whole graph: its radius seen through the field of view.
-    const extent = Math.max(300, ...g.nodes.map((n) => Math.hypot(...n.pos)));
-    DIST.overview = Math.min(6000, (extent / Math.sin((camera.fov * Math.PI) / 360)) * 0.95);
-    DIST.max = Math.max(3200, DIST.overview * 1.5);
-    if (overview) goal.dist = DIST.overview;
+    // The overview fits most of the graph (90% of its nodes), not its outliers: the ring of families
+    // fills the view instead of floating small in the middle.
+    const radii = g.nodes.map((n) => Math.hypot(...n.pos)).sort((a, b) => a - b);
+    extent = Math.max(300, radii[Math.floor(radii.length * 0.9)] ?? 300);
+    fitOverview();
     const featureNodes = g.nodes.map((n, i) => [n, i] as const).filter(([n]) => n.kind === 'feature');
     features = new THREE.InstancedMesh(sphere, sphereMat, Math.max(1, featureNodes.length));
     features.count = featureNodes.length;
@@ -228,10 +238,13 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
 
     const col = lines!.geometry.getAttribute('color') as THREE.BufferAttribute;
     g.edges.forEach((e, k) => {
-      const hot = focus !== null && (e.a === focus || e.b === focus);
+      const touches = focus !== null && (e.a === focus || e.b === focus);
+      // A focused family touches every one of its features: those lines show, but quietly.
+      const quiet = touches && g.nodes[focus]!.kind === 'family';
+      const hot = touches && !quiet;
       const style = EDGE[e.kind]!;
       c.copy(hot ? ACCENT : style.color);
-      if (!hot) c.lerp(BG, style.mix);
+      if (!hot) c.lerp(BG, quiet ? 0.45 : style.mix);
       if (faded(e.a) || faded(e.b)) c.lerp(BG, FADE);
       col.setXYZ(k * 2, c.r, c.g, c.b);
       col.setXYZ(k * 2 + 1, c.r, c.g, c.b);
@@ -302,7 +315,8 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
       const p = project(i);
       if (!p.visible) continue;
       const d = Math.hypot(p.x - x, p.y - y);
-      const reach = Math.max(9, p.r + 3);
+      // Generous: small, far-away points are still easy to hit.
+      const reach = Math.max(14, p.r + 6);
       // Prefer the nearest node to the camera among close hits: a smaller distance relative to reach.
       if (d <= reach && d / reach < bestD) {
         bestD = d / reach;
@@ -320,6 +334,7 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
     renderer.domElement.style.height = '100%';
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    fitOverview();
   };
   const ro = new ResizeObserver(resize);
   ro.observe(host);
