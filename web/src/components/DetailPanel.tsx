@@ -195,10 +195,12 @@ interface Props {
   today: string;
   onChange: (patch: Partial<ViewState>) => void;
   onSelect: (id: string) => void;
+  /** Shown beside the timeline: no "Show on timeline" button. */
+  onTimeline?: boolean;
 }
 
 /** The selected feature (design/screens/Main.dc.html, right panel). */
-export function DetailPanel({ item, state, search, today, onChange, onSelect }: Props) {
+export function DetailPanel({ item, state, search, today, onChange, onSelect, onTimeline }: Props) {
   const [full, setFull] = useState<PreviewItem | undefined>();
   useEffect(() => {
     if (!item) return;
@@ -214,7 +216,9 @@ export function DetailPanel({ item, state, search, today, onChange, onSelect }: 
     return (
       <aside className="detail" aria-label="Selected feature">
         <PanelResizer panel="detail" />
-        <p className="muted">Select a milestone to see its lifecycle and related content.</p>
+        <p className="muted">
+          Select {onTimeline ? 'a feature' : 'a milestone'} to see its lifecycle and related content.
+        </p>
       </aside>
     );
 
@@ -261,10 +265,12 @@ export function DetailPanel({ item, state, search, today, onChange, onSelect }: 
       )}
 
       <div className="detail-actions">
-        <Link className="btn" href={withItem('/timeline')}>
-          <TimelineIcon size={14} />
-          Show on timeline
-        </Link>
+        {!onTimeline && (
+          <Link className="btn" href={withItem('/timeline')}>
+            <TimelineIcon size={14} />
+            Show on timeline
+          </Link>
+        )}
         <Link className="btn" href={withItem('/relations')}>
           <RelationsIcon size={14} />
           Explore relations

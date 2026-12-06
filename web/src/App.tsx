@@ -147,6 +147,8 @@ export function App() {
   const watchData = useWatchData(watch.ids, watch.read, byId, state, today);
 
   const selected = (state.item && byId.get(state.item)) || visibleMs[0]?.item;
+  // The timeline has no first milestone to fall back on: only what was picked.
+  const timelineItem = state.item ? byId.get(state.item) : undefined;
   const select = useCallback((id: string) => update({ item: id }, { replace: true }), [update]);
   const pickView = useCallback((f: Filters) => update({ ...f }), [update]);
 
@@ -285,6 +287,17 @@ export function App() {
                 today={today}
                 onChange={(patch) => update(patch)}
                 onSelect={select}
+              />
+            )}
+            {view === 'timeline' && load.status === 'ok' && (
+              <DetailPanel
+                {...(timelineItem ? { item: timelineItem } : {})}
+                state={state}
+                search={search}
+                today={today}
+                onChange={(patch) => update(patch)}
+                onSelect={select}
+                onTimeline
               />
             )}
           </>

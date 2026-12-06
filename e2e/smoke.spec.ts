@@ -122,6 +122,11 @@ test('timeline: zoom, family groups, selected feature strip and overview', async
   await expect(second).toHaveAttribute('aria-pressed', 'true');
   const strip = page.getByRole('region', { name: title });
   await expect(strip.getByRole('list', { name: 'Lifecycle' }).getByRole('listitem').first()).toBeVisible();
+  // ...and the details panel on the right, without a link back to the timeline.
+  const detail = page.getByRole('complementary', { name: title });
+  await expect(detail.getByRole('heading', { name: title })).toBeVisible();
+  await expect(detail.getByRole('link', { name: 'Show on timeline' })).toHaveCount(0);
+  await expect(detail.getByRole('link', { name: 'Explore relations' })).toBeVisible();
 
   // Family groups collapse.
   const group = timeline.locator('.grpbtn').first();

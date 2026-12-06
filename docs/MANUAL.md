@@ -156,7 +156,9 @@ a tick, and a line marks today.
 - Scroll sideways to move through time, or click a quarter in the overview bar below to jump there.
 - Each family shows 10 features at first, those with several stages and closest to today. **Show 50
   more** adds more; a family's name folds it away.
-- Select a feature to see its stages below the timeline, with links to the Quarter view and Relations 3D.
+- Select a feature to see its details in the panel on the right (lifecycle, how to get access, related
+  content and description), and its stages below the timeline, with links to the Quarter view and
+  Relations 3D.
 
 ### Relations 3D
 
