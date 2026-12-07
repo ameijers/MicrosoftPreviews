@@ -107,13 +107,16 @@ minus), and a third time to clear it. Within a group, included values combine wi
 value always wins. Different groups combine with "and". The number next to each value is how many
 features you'd see if you picked it.
 
-| Group            | What it filters                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------ |
-| Lifecycle status | Planned, private preview, public preview, rolling out, generally available, retiring |
-| Product family   | A family, or one product within it (open the family with its arrow)                  |
-| Related content  | Docs, blogs, code and community links, and **Microsoft sources only**                |
+| Group            | What it filters                                                                         |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| Lifecycle status | Planned, private preview, public preview, rolling out, generally available, retiring    |
+| Product family   | A family, or one product within it (open the family with its arrow)                     |
+| Cloud            | Commercial, GCC, GCC High, DoD, or **Not stated** (only the Microsoft 365 roadmap says) |
+| Related content  | Docs, blogs, code and community links, and **Microsoft sources only**                   |
 
-Every active filter shows as a chip above the view. Remove one with its ×, or **Clear all**.
+Every active filter, and the search, shows as a chip above the view. Remove one with its ×, or **Clear all**.
+A product the other filters leave nothing of stays listed at 0, so the list never loses one. **Reset all
+filters** at the top of the filter panel clears every filter and the search.
 
 **Hide a site** you don't want to see with the hide button beside any related link. Hidden sites apply
 everywhere, including the watchlist; remove them from the chips to see them again.

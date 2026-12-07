@@ -1,7 +1,16 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { NO_PRODUCT, type ProductFamily, type Stage } from '@radar/shared';
-import { cycle, FAMILY_ORDER, isEmpty, LIFECYCLE, REL_TYPES, type FacetGroup, type Tri } from '../facets';
+import {
+  CLOUDS,
+  cycle,
+  FAMILY_ORDER,
+  isEmpty,
+  LIFECYCLE,
+  REL_TYPES,
+  type FacetGroup,
+  type Tri,
+} from '../facets';
 import { filtersOf, sameFilters, type Filters, type SavedView } from '../savedViews';
 import type { ViewState } from '../state';
 import { BookmarkIcon, CheckIcon, ChevronRight, MinusIcon, XIcon } from './icons';
@@ -11,6 +20,7 @@ import { PanelResizer } from './PanelResizer';
 export interface FacetCounts {
   st: Record<string, number>;
   fam: Record<string, number>;
+  cl: Record<string, number>;
   /** Per family: product key → count. */
   products: Record<string, [string, number][]>;
   rel: Record<string, number>;
@@ -223,6 +233,7 @@ export function FilterRail({
     Object.keys(state.st).length +
     Object.keys(state.fam).length +
     Object.keys(state.rel).length +
+    Object.keys(state.cl).length +
     (state.ms ? 1 : 0) +
     state.hide.length +
     state.src.length +
@@ -306,6 +317,19 @@ export function FilterRail({
               onToggle={(v) => onChange({ fam: cycle(state.fam, v) })}
             />
           ))}
+        </Group>
+
+        <Group title="Cloud" group={state.cl} onReset={() => onChange({ cl: {} })}>
+          {CLOUDS.map((c) => (
+            <FacetRow
+              key={c.id}
+              label={c.label}
+              value={state.cl[c.id]}
+              count={counts.cl[c.id] ?? 0}
+              onToggle={() => onChange({ cl: cycle(state.cl, c.id) })}
+            />
+          ))}
+          <p className="rail-note">Only the Microsoft 365 roadmap says which clouds a feature is in.</p>
         </Group>
 
         <Group title="Related content" group={state.rel} onReset={() => onChange({ rel: {} })}>

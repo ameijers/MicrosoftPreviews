@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { addQuarters, fuzzyDateEnd, type FuzzyDate, type ItemSummary, type Stage } from '@radar/shared';
-import { FAMILY_ORDER, familyValues, LIFECYCLE, passes } from './facets';
+import { cloudValues, FAMILY_ORDER, familyValues, LIFECYCLE, passes, type Skip } from './facets';
 import type { Lanes, ViewState } from './state';
 
 /**
@@ -97,9 +97,10 @@ export function quarterMilestones(items: ItemSummary[], q: Quarter, today: strin
 }
 
 /** Status and family filters plus search, as on the board: status means the stage reached. */
-export function milestonePasses(m: QuarterMilestone, s: ViewState, skip?: 'st' | 'fam'): boolean {
+export function milestonePasses(m: QuarterMilestone, s: ViewState, skip?: Skip): boolean {
   if (skip !== 'st' && !passes(s.st, m.stage)) return false;
   if (skip !== 'fam' && !passes(s.fam, familyValues(m.item))) return false;
+  if (skip !== 'cl' && !passes(s.cl, cloudValues(m.item))) return false;
   if (s.src.length && !s.src.includes(m.item.source)) return false;
   if (!s.q) return true;
   const hay = [m.item.title, m.item.productFamily, ...m.item.products, ...m.item.tags]

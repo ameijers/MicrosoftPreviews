@@ -215,6 +215,41 @@ describe('Quarter view', () => {
   });
 });
 
+describe('cloud filter', () => {
+  const gcc = item('1', { clouds: ['Worldwide', 'GCC'] });
+  const ww = item('2', { clouds: ['Worldwide'] });
+  const azure = item('3', { productFamily: 'Azure' });
+
+  it('round-trips through the URL and drops unknown clouds', () => {
+    const s = parseState('?cl=GCC&cl=-none&cl=Mars', NOW);
+    expect(s.cl).toEqual({ GCC: 1, none: -1 });
+    expect(serializeState(s, NOW)).toBe('?cl=GCC&cl=-none');
+  });
+
+  it('includes and excludes, with "none" for features whose source says nothing', () => {
+    const pass = (q: string) =>
+      [gcc, ww, azure].filter((i) => itemPasses(i, parseState(q, NOW))).map((i) => i.title);
+    const [g, w, a] = [gcc.title, ww.title, azure.title];
+    expect(pass('?cl=GCC')).toEqual([g]);
+    expect(pass('?cl=-none')).toEqual([g, w]);
+    expect(pass('?cl=none')).toEqual([a]);
+  });
+
+  it('counts each cloud without its own filter', () => {
+    const s = parseState('?cl=GCC', NOW);
+    const rows = [gcc, ww, azure].map((i) => ({
+      item: i,
+      stage: i.stage,
+      passes: (skip?: 'st' | 'fam' | 'cl') => itemPasses(i, s, skip),
+    }));
+    expect(countFacets(rows, [gcc], undefined, s, [gcc, ww, azure]).cl).toEqual({
+      Worldwide: 2,
+      GCC: 1,
+      none: 1,
+    });
+  });
+});
+
 describe('facet counts', () => {
   it('counts each group without its own filter, and related content after source filters', () => {
     const a = item('1', { stage: 'ga' });

@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { ItemSummary, ResourceIndex } from '@radar/shared';
 import type { FacetCounts } from './components/FilterRail';
-import { familyValues, passes, relTypeOf } from './facets';
+import { cloudValues, familyValues, passes, relTypeOf, type Skip } from './facets';
 import type { ViewState } from './state';
 
 /**
@@ -9,7 +9,7 @@ import type { ViewState } from './state';
  * product in `allItems` is listed, with 0 when the filters leave none, so the rail never loses one.
  */
 export function countFacets(
-  rows: { item: ItemSummary; stage: string; passes: (skip?: 'st' | 'fam') => boolean }[],
+  rows: { item: ItemSummary; stage: string; passes: (skip?: Skip) => boolean }[],
   visibleItems: ItemSummary[],
   index: ResourceIndex | undefined,
   state: ViewState,
@@ -17,6 +17,7 @@ export function countFacets(
 ): FacetCounts {
   const st: Record<string, number> = {};
   const fam: Record<string, number> = {};
+  const cl: Record<string, number> = {};
   const prod: Record<string, Map<string, number>> = {};
   for (const item of allItems) {
     const [family, ...products] = familyValues(item);
@@ -25,6 +26,7 @@ export function countFacets(
   }
   for (const r of rows) {
     if (r.passes('st')) st[r.stage] = (st[r.stage] ?? 0) + 1;
+    if (r.passes('cl')) for (const c of cloudValues(r.item)) cl[c] = (cl[c] ?? 0) + 1;
     if (r.passes('fam')) {
       const [family, ...products] = familyValues(r.item);
       fam[family!] = (fam[family!] ?? 0) + 1;
@@ -48,7 +50,7 @@ export function countFacets(
       const t = relTypeOf(kind);
       rel[t] = (rel[t] ?? 0) + 1;
     }
-  return { st, fam, products, rel };
+  return { st, fam, cl, products, rel };
 }
 
 /** Related links indexed for one feature that the content filters let through. */

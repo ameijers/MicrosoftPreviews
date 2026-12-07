@@ -640,6 +640,11 @@ h3 {
 .row.row-zero:not(:hover) .num {
   color: var(--faint);
 }
+.rail-note {
+  margin: 2px 8px 6px;
+  font-size: 12px;
+  color: var(--faint);
+}
 .rail-reset {
   display: flex;
   justify-content: flex-end;

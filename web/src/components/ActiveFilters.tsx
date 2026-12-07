@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { NO_PRODUCT } from '@radar/shared';
-import { LIFECYCLE_LABEL, REL_TYPES, setValue, type FacetGroup, type Tri } from '../facets';
+import { CLOUD_LABEL, LIFECYCLE_LABEL, REL_TYPES, setValue, type FacetGroup, type Tri } from '../facets';
 import { noFilters, type ViewState } from '../state';
 import { CheckIcon, CloseIcon, MinusIcon } from './icons';
 
@@ -35,9 +35,10 @@ export function chipsOf(s: ViewState): Chip[] {
       remove: { q: '' },
       aria: `Clear search ${s.q}`,
     });
-  const groups: [keyof Pick<ViewState, 'st' | 'fam' | 'rel'>, string, (v: string) => string][] = [
+  const groups: [keyof Pick<ViewState, 'st' | 'fam' | 'rel' | 'cl'>, string, (v: string) => string][] = [
     ['st', 'Status', (v) => LIFECYCLE_LABEL[v as keyof typeof LIFECYCLE_LABEL] ?? v],
     ['fam', 'Family', famLabel],
+    ['cl', 'Cloud', (v) => CLOUD_LABEL[v] ?? v],
     ['rel', 'Content', (v) => REL_LABEL[v] ?? v],
   ];
   for (const [name, group, label] of groups) {
@@ -84,7 +85,16 @@ export function chipsOf(s: ViewState): Chip[] {
   return chips;
 }
 
-export const CLEARED: Partial<ViewState> = { st: {}, fam: {}, rel: {}, ms: false, hide: [], src: [], q: '' };
+export const CLEARED: Partial<ViewState> = {
+  st: {},
+  fam: {},
+  rel: {},
+  cl: {},
+  ms: false,
+  hide: [],
+  src: [],
+  q: '',
+};
 
 export function ActiveFilters({
   state,

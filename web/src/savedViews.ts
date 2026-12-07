@@ -7,7 +7,7 @@ import type { ViewState } from './state';
  * Saved views: a set of filters with a name. The design's presets are always there; views you save
  * are kept in this browser (the design leaves storage open, and there is no sign-in).
  */
-export type Filters = Pick<ViewState, 'st' | 'fam' | 'rel' | 'ms' | 'hide' | 'src'>;
+export type Filters = Pick<ViewState, 'st' | 'fam' | 'rel' | 'cl' | 'ms' | 'hide' | 'src'>;
 
 export interface SavedView {
   id: string;
@@ -16,7 +16,7 @@ export interface SavedView {
   preset?: boolean;
 }
 
-const none: Filters = { st: {}, fam: {}, rel: {}, ms: false, hide: [], src: [] };
+const none: Filters = { st: {}, fam: {}, rel: {}, cl: {}, ms: false, hide: [], src: [] };
 
 export const PRESETS: SavedView[] = [
   { id: 'all', label: 'Everything', preset: true, filters: none },
@@ -39,6 +39,7 @@ export const filtersOf = (s: ViewState): Filters => ({
   st: s.st,
   fam: s.fam,
   rel: s.rel,
+  cl: s.cl,
   ms: s.ms,
   hide: s.hide,
   src: s.src,
@@ -53,6 +54,7 @@ export const sameFilters = (a: Filters, b: Filters) =>
   sameGroup(a.st, b.st) &&
   sameGroup(a.fam, b.fam) &&
   sameGroup(a.rel, b.rel) &&
+  sameGroup(a.cl, b.cl) &&
   a.ms === b.ms &&
   a.hide.length === b.hide.length &&
   a.hide.every((h) => b.hide.includes(h)) &&
@@ -80,11 +82,15 @@ const isViews = (v: unknown): v is SavedView[] =>
       Array.isArray((x as SavedView).filters?.hide),
   );
 
-/** Views saved before the source filter existed have no `src`. */
+/** Views saved before the source and cloud filters existed have no `src` or `cl`. */
 export const loadSavedViews = (): SavedView[] =>
   (readStored(KEY, isViews) ?? []).map((v) => ({
     ...v,
-    filters: { ...v.filters, src: v.filters.src ?? [] },
+    filters: {
+      ...v.filters,
+      src: v.filters.src ?? [],
+      cl: isGroup(v.filters.cl) ? v.filters.cl : {},
+    },
   }));
 
 export function addSavedView(views: SavedView[], label: string, filters: Filters): SavedView[] {

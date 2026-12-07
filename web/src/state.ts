@@ -7,7 +7,16 @@ import {
   type ItemSummary,
   type Stage,
 } from '@radar/shared';
-import { familyValues, isEmpty, passes, type FacetGroup, type Tri } from './facets';
+import {
+  CLOUDS,
+  cloudValues,
+  familyValues,
+  isEmpty,
+  passes,
+  type FacetGroup,
+  type Skip,
+  type Tri,
+} from './facets';
 
 /**
  * Everything the user can set, shared by every view and kept in the URL (design/DESIGN.md §2.6), so
@@ -50,6 +59,8 @@ export interface ViewState {
   st: FacetGroup;
   fam: FacetGroup;
   rel: FacetGroup;
+  /** Cloud (tenant type): Worldwide, GCC, GCC High, DoD, or "none" when the source doesn't say. */
+  cl: FacetGroup;
   /** Related content from Microsoft only. */
   ms: boolean;
   /** Hidden source domains of related content. */
@@ -121,6 +132,7 @@ function writeGroup(p: URLSearchParams, name: string, g: FacetGroup) {
 const validStage = (v: string) => STAGE_ORDER.includes(v as Stage);
 const validRel = (v: string) => ['docs', 'blog', 'code', 'community'].includes(v);
 const validFam = (v: string) => v.length <= 200;
+const validCloud = (v: string) => CLOUDS.some((c) => c.id === v);
 
 export function parseState(search: string, now = new Date()): ViewState {
   const p = new URLSearchParams(search);
@@ -130,6 +142,7 @@ export function parseState(search: string, now = new Date()): ViewState {
     st: readGroup(p, 'st', validStage),
     fam: readGroup(p, 'fam', validFam),
     rel: readGroup(p, 'rel', validRel),
+    cl: readGroup(p, 'cl', validCloud),
     ms: p.get('ms') === '1',
     hide: p
       .getAll('hide')
@@ -157,6 +170,7 @@ export function serializeState(s: ViewState, now = new Date()): string {
   writeGroup(p, 'st', s.st);
   writeGroup(p, 'fam', s.fam);
   writeGroup(p, 'rel', s.rel);
+  writeGroup(p, 'cl', s.cl);
   if (s.ms) p.set('ms', '1');
   for (const d of s.hide) p.append('hide', d);
   for (const d of s.src) p.append('src', d);
@@ -173,11 +187,12 @@ export function serializeState(s: ViewState, now = new Date()): string {
   return out ? `?${out}` : '';
 }
 
-/** True when no filter is applied (search, quarter and selection don't count). */
+/** True when no filter and no search is applied (quarter and selection don't count). */
 export const noFilters = (s: ViewState) =>
   isEmpty(s.st) &&
   isEmpty(s.fam) &&
   isEmpty(s.rel) &&
+  isEmpty(s.cl) &&
   !s.ms &&
   s.hide.length === 0 &&
   s.src.length === 0 &&
@@ -187,9 +202,10 @@ export const noFilters = (s: ViewState) =>
  * Item-level filtering for views that show items rather than milestones. `skip` leaves one group out,
  * which is how each facet's own count is computed.
  */
-export function itemPasses(item: ItemSummary, s: ViewState, skip?: 'st' | 'fam'): boolean {
+export function itemPasses(item: ItemSummary, s: ViewState, skip?: Skip): boolean {
   if (skip !== 'st' && !passes(s.st, item.stage)) return false;
   if (skip !== 'fam' && !passes(s.fam, familyValues(item))) return false;
+  if (skip !== 'cl' && !passes(s.cl, cloudValues(item))) return false;
   if (s.src.length && !s.src.includes(item.source)) return false;
   return !s.q || matchesFilter(item, { q: s.q });
 }

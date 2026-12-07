@@ -57,6 +57,25 @@ export const LIFECYCLE_LABEL = Object.fromEntries(LIFECYCLE.map((s) => [s.id, s.
   string
 >;
 
+/**
+ * Clouds (tenant types) as the Microsoft 365 roadmap names them; "Worldwide" is the commercial cloud.
+ * Other sources don't say, so their features are "none" (shown as "Not stated").
+ */
+export const CLOUD_NONE = 'none';
+export const CLOUDS: { id: string; label: string }[] = [
+  { id: 'Worldwide', label: 'Commercial' },
+  { id: 'GCC', label: 'GCC' },
+  { id: 'GCC High', label: 'GCC High' },
+  { id: 'DoD', label: 'DoD' },
+  { id: CLOUD_NONE, label: 'Not stated' },
+];
+export const CLOUD_LABEL: Record<string, string> = Object.fromEntries(CLOUDS.map((c) => [c.id, c.label]));
+export const cloudValues = (item: Pick<ItemSummary, 'clouds'>): readonly string[] =>
+  item.clouds?.length ? item.clouds : [CLOUD_NONE];
+
+/** The groups a facet count can leave out (its own). */
+export type Skip = 'st' | 'fam' | 'cl';
+
 /** Product families in the design's order. */
 export const FAMILY_ORDER: ProductFamily[] = [
   'Azure',
