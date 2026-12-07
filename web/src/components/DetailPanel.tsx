@@ -260,6 +260,12 @@ export function DetailPanel({
         </span>
       </div>
 
+      {full && (
+        <section aria-label="Description">
+          <div className="detail-text" dangerouslySetInnerHTML={{ __html: clean(full.descriptionHtml) }} />
+        </section>
+      )}
+
       {steps.length > 0 ? (
         <ol className="lifecycle" aria-label="Lifecycle">
           {steps.map((s) => (
@@ -320,11 +326,10 @@ export function DetailPanel({
             ))}
           </section>
 
-          <section aria-labelledby="desc-h">
+          <section aria-labelledby="facts-h">
             <div className="detail-section-head">
-              <h3 id="desc-h">Description</h3>
+              <h3 id="facts-h">Source</h3>
             </div>
-            <div className="detail-text" dangerouslySetInnerHTML={{ __html: clean(full.descriptionHtml) }} />
             <dl className="detail-facts">
               <dt>Source</dt>
               <dd>
