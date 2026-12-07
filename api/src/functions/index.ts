@@ -11,6 +11,7 @@ import { createAppContext, type AppContext } from '../context.js';
 import { encodeResponse } from '../http-api/encode.js';
 import { createApiService, type ApiResponse, type ApiService } from '../http-api/service.js';
 import { runIngestion } from '../ingest/run.js';
+import { INGEST_SCHEDULE, startedByHand } from '../ingest/schedule.js';
 
 const contextLogger = (ctx: InvocationContext): Logger => ({
   info: (m, p) => ctx.log(m, p ? JSON.stringify(p) : ''),
@@ -93,14 +94,14 @@ async function ingest(ctx: InvocationContext, overrides: { force?: boolean; full
 
 app.timer('ingestTimer', {
   // Every 6 hours, at minute 7 so we don't hit sources exactly on the hour with everyone else.
-  schedule: '0 7 */6 * * *',
+  schedule: INGEST_SCHEDULE,
   runOnStartup: false,
   handler: async (timer, ctx) => {
-    // A scheduled run carries the schedule's status; a run started by hand (the portal's Test/Run, or
-    // POST /admin/functions/ingestTimer with the master key) doesn't, and is forced: it reads every
-    // source now instead of only those not read in the last 6 hours. On Azure this is the way to run
-    // ingestion by hand: the Static Web App's sign-in check sits in front of the HTTP routes.
-    const manual = !timer?.scheduleStatus;
+    // A run started by hand (the portal's Test/Run, or POST /admin/functions/ingestTimer with the master
+    // key) is forced: it reads every source now instead of only those not read in the last 6 hours. On
+    // Azure this is the way to run ingestion by hand: the Static Web App's sign-in check sits in front of
+    // the HTTP routes. The host passes the same timer data either way, so the start time decides.
+    const manual = startedByHand(new Date(), timer?.isPastDue ?? false);
     if (manual) contextLogger(ctx).info('ingest started by hand: forced', {});
     const results = await ingest(ctx, manual ? { force: true } : {});
     if (results.some((r) => r.status === 'failed')) {
