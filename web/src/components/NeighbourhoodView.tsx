@@ -2,7 +2,15 @@ import { useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from
 import type { ItemSummary } from '@radar/shared';
 import { LIFECYCLE_LABEL } from '../facets';
 import { useMeaning } from '../meaning';
-import { BOX, LINK_MIN, neighbourhoodOf, type NLink, type NNode } from '../neighbourhood';
+import {
+  BOX,
+  LINK_MIN,
+  neighbourhoodOf,
+  shortName,
+  wrapLabel,
+  type NLink,
+  type NNode,
+} from '../neighbourhood';
 import { milestonesOf } from '../quarter';
 import { STATUS_COLOR } from '../relations';
 import type { ViewState } from '../state';
@@ -29,6 +37,67 @@ function suggestions(items: ItemSummary[], today: string): { item: ItemSummary; 
       });
   }
   return out.sort((a, b) => a.date.localeCompare(b.date)).slice(0, SUGGEST);
+}
+
+interface Label {
+  r: number;
+  anchor: 'start' | 'middle' | 'end';
+  dx: number;
+  dy: number;
+  /** Line height. */
+  lh: number;
+  /** Empty when it would overlap a label already placed (the tooltip still names it). */
+  lines: string[];
+}
+
+/**
+ * Where each node's name goes. Names wrap onto two lines, and around the middle a "Product:" prefix
+ * that only repeats the product is left out. The middle and the inner ring are placed first; an
+ * outer-ring name that would overlap one already placed is left out.
+ */
+function layoutLabels(nodes: NNode[]): Map<string, Label> {
+  const out = new Map<string, Label>();
+  const placed: { x0: number; x1: number; y0: number; y1: number }[] = [];
+  for (const n of [...nodes].sort((a, b) => a.ring - b.ring)) {
+    const left = n.x < BOX.w / 2 - 20;
+    const right = n.x > BOX.w / 2 + 20;
+    const r = n.ring === 0 ? 18 : n.ring === 1 ? 10 : 7;
+    const anchor = n.ring === 0 ? 'middle' : left ? 'end' : right ? 'start' : 'middle';
+    const dx = n.ring === 0 ? 0 : left ? -(r + 6) : right ? r + 6 : 0;
+    // As long as the side it's on has room for (about 0.56 em per character).
+    const room = anchor === 'end' ? n.x + dx : anchor === 'start' ? BOX.w - n.x - dx : BOX.w;
+    const em = n.ring === 0 ? 17 : n.ring === 1 ? 13.5 : 11.5;
+    const char = em * 0.56;
+    const fits = Math.floor((room - 8) / char);
+    let lines = wrapLabel(
+      n.ring === 0 ? n.item.title : shortName(n.item),
+      Math.min(fits, n.ring === 0 ? 60 : n.ring === 1 ? 34 : 26),
+    );
+    const lh = em * 1.15;
+    const extra = (lines.length - 1) * lh;
+    // First line's baseline: side labels centre on the node, others grow away from it.
+    const dy =
+      n.ring === 0
+        ? r + 22
+        : anchor === 'middle'
+          ? n.y < BOX.h / 2
+            ? -(r + 8) - extra
+            : r + 16
+          : 4 - extra / 2;
+    const w = Math.max(...lines.map((l) => l.length)) * char;
+    const x = n.x + dx;
+    const box = {
+      x0: anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2,
+      x1: anchor === 'end' ? x : anchor === 'start' ? x + w : x + w / 2,
+      y0: n.y + dy - em * 0.8,
+      y1: n.y + dy + extra + em * 0.25,
+    };
+    const hits = placed.some((p) => box.x0 < p.x1 && box.x1 > p.x0 && box.y0 < p.y1 && box.y1 > p.y0);
+    if (n.ring === 2 && hits) lines = [];
+    else placed.push(box);
+    out.set(n.id, { r, anchor, dx, dy, lh, lines });
+  }
+  return out;
 }
 
 interface Props {
@@ -86,6 +155,7 @@ export function NeighbourhoodView({ items, all, state, today, onSelect, onChange
   };
 
   const nodeOf = new Map(hood?.nodes.map((n) => [n.id, n]) ?? []);
+  const labels = useMemo(() => layoutLabels(hood?.nodes ?? []), [hood]);
   const lit = (l: NLink) => hover !== undefined && (l.a === hover || l.b === hover);
   const hovered = hover ? nodeOf.get(hover) : undefined;
   const why = (n: NNode) => {
@@ -218,18 +288,7 @@ export function NeighbourhoodView({ items, all, state, today, onSelect, onChange
               })}
             </g>
             {hood.nodes.map((n) => {
-              const left = n.x < BOX.w / 2 - 20;
-              const right = n.x > BOX.w / 2 + 20;
-              const r = n.ring === 0 ? 18 : n.ring === 1 ? 10 : 7;
-              const anchor = n.ring === 0 ? 'middle' : left ? 'end' : right ? 'start' : 'middle';
-              const dx = n.ring === 0 ? 0 : left ? -(r + 6) : right ? r + 6 : 0;
-              // As long as the side it's on has room for (about 0.56 em per character).
-              const room = anchor === 'end' ? n.x + dx : anchor === 'start' ? BOX.w - n.x - dx : BOX.w;
-              const em = n.ring === 0 ? 17 : n.ring === 1 ? 13.5 : 11.5;
-              const fits = Math.floor((room - 8) / (em * 0.56));
-              const label = short(n.item.title, Math.min(fits, n.ring === 0 ? 60 : n.ring === 1 ? 38 : 28));
-              const dy =
-                n.ring === 0 ? r + 22 : anchor === 'middle' ? (n.y < BOX.h / 2 ? -(r + 8) : r + 16) : 4;
+              const { r, anchor, dx, dy, lh, lines } = labels.get(n.id)!;
               const desc = `${n.item.title}. ${LIFECYCLE_LABEL[n.item.stage] ?? n.item.stage}, ${n.item.productFamily}. ${why(n)}`;
               return (
                 <g
@@ -252,7 +311,11 @@ export function NeighbourhoodView({ items, all, state, today, onSelect, onChange
                   {n.ring === 0 && <circle r={r + 8} className="halo" />}
                   <circle r={r} fill={STATUS_COLOR[n.item.stage]} />
                   <text x={dx} y={dy} textAnchor={anchor} className={`lbl lbl-${n.ring}`}>
-                    {label}
+                    {lines.map((line, i) => (
+                      <tspan key={i} x={dx} dy={i ? lh : 0}>
+                        {line}
+                      </tspan>
+                    ))}
                   </text>
                 </g>
               );

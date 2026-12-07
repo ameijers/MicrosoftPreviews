@@ -109,3 +109,38 @@ export function neighbourhoodOf(
   });
   return { nodes, links };
 }
+
+/**
+ * Splits a label into at most `lines` lines of at most `width` characters, breaking between words.
+ * Whatever still doesn't fit ends the last line with an ellipsis (the full name is in the tooltip).
+ */
+export function wrapLabel(text: string, width: number, lines = 2): string[] {
+  const out: string[] = [];
+  let rest = text.trim();
+  while (rest.length > width && out.length < lines - 1) {
+    const cut = rest.lastIndexOf(' ', width);
+    const at = cut > 0 ? cut : width;
+    out.push(rest.slice(0, at).trimEnd());
+    rest = rest.slice(at).trimStart();
+  }
+  if (rest.length > width) {
+    const cut = rest.lastIndexOf(' ', width - 1);
+    rest = `${rest.slice(0, cut > width / 2 ? cut : width - 1).trimEnd()}…`;
+  }
+  if (rest) out.push(rest);
+  return out;
+}
+
+const lower = (s: string) => s.toLowerCase().replace(/^(microsoft|azure)\s+/, '');
+
+/**
+ * A name without the "Product name:" it starts with, when that only repeats its product or family
+ * ("Microsoft Purview compliance portal: eDiscovery hold reports" → "eDiscovery hold reports").
+ */
+export function shortName(item: Pick<ItemSummary, 'title' | 'products' | 'productFamily'>): string {
+  const m = /^([^:]{3,60}):\s+(.{8,})$/.exec(item.title);
+  if (!m) return item.title;
+  const head = lower(m[1]!);
+  const names = [...item.products, item.productFamily].map(lower).filter((n) => n.length >= 3);
+  return names.some((n) => head.startsWith(n) || n.startsWith(head)) ? m[2]! : item.title;
+}

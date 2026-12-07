@@ -6,11 +6,13 @@ shows them quarter by quarter, side by side, on a timeline, grouped into topics 
 that read alike, with
 "how to get access" guidance and related documentation, samples and articles for each feature.
 
-- **Using the site:** see the [user manual](docs/MANUAL.md): the views, filters, when data is refreshed,
-  and questions.
+- **Using the site:** see the [user manual](docs/MANUAL.md): the views (with screenshots), filters,
+  when data is refreshed, and questions.
 - **Running it yourself:** read on. This README is for developers and operators.
 
 Live: <https://purple-sky-0240b2b0f.3.azurestaticapps.net>
+
+![Preview Radar, Relations view: the features that read most like the selected one, with why each is linked](docs/images/relations.png)
 
 ## Contents
 
@@ -388,7 +390,10 @@ feature's neighbours, and says why each is linked (the same product, or title wo
 [`shared/src/words.ts`](shared/src/words.ts)). **Relations**
 ([`web/src/neighbourhood.ts`](web/src/neighbourhood.ts)) lays one feature's neighbourhood out in 2D:
 neighbours at ≥ 60% on an inner ring (distance by similarity), two of each one's own neighbours on an
-outer ring, and a line between inner neighbours that are ≥ 70% alike.
+outer ring, and a line between inner neighbours that are ≥ 70% alike. Names wrap onto two lines; on
+the rings a "Product:" prefix that only repeats the item's product or family is dropped (`shortName`),
+and outer-ring names that would overlap a name already placed are hidden (the tooltip and the
+screen-reader label keep the full title).
 
 **Topics** ([`api/src/relations/topics.ts`](api/src/relations/topics.ts)) are built from the same graph
 after it changes:

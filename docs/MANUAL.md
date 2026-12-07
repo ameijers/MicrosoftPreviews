@@ -131,6 +131,13 @@ filters and use **Save view** in the top bar. Saved views are kept in this brows
 Every milestone (preview, rollout, general availability, retirement) that falls in one quarter, on a
 month grid with a line for today.
 
+![The Quarter view: Q4 2026 with lanes per family, and a feature selected in the details panel](images/quarter.png)
+
+_Above: Q4 2026, in lanes by family. Each card is one milestone: its shape and colour give the stage,
+and the line marked **Today** splits what happened from what's planned. A family shows its first
+milestones; **Show all** lists the rest. The selected feature is on the right, with its lifecycle and
+its similar features._
+
 - Move between quarters with the arrows beside the title (2024 to 2028). It opens on the current quarter.
 - **Group lanes by** family or by status.
 - Click a milestone to see the feature in the details panel.
@@ -138,6 +145,13 @@ month grid with a line for today.
 ### Compare
 
 Two quarters side by side; by default the same quarter last year against this one.
+
+![The Compare view: Q4 2025 against Q4 2026](images/compare.png)
+
+_Above: Q4 2025 against Q4 2026. The tiles count each kind of milestone in both quarters (grey, then
+white) with the change in between. **Moved forward in both quarters** lists features that were in
+preview in the first quarter and generally available in the second. Below, each quarter's
+milestones._
 
 - Pick the quarters with **Quarter A** and **Quarter B**, or swap them.
 - Tiles show each kind of milestone and how much it changed.
@@ -150,6 +164,12 @@ Two quarters side by side; by default the same quarter last year against this on
 
 2024 to 2028, one row per feature, grouped by family. Each stage is a coloured bar segment, retirement is
 a tick, and a line marks today.
+
+![The Timeline view: two years around today, with a feature selected](images/timeline.png)
+
+_Above: the timeline zoomed to 2 years. Amber is public preview and blue generally available; the
+diamonds are the milestones. The selected row is highlighted, with its latest milestone labelled on
+the bar ("GA · Nov 2026"), and its details are on the right._
 
 - It **opens on today**, showing 2 years. **Jump to today** brings you back.
 - **Zoom** with the slider, or the − and + buttons: from all 5 years down to 6 months. Hold Ctrl (⌘ on a
@@ -164,7 +184,8 @@ a tick, and a line marks today.
 **Similar features**, in the details panel of every view, lists the features that read most like the
 selected one, most alike first: how alike (as a percentage) and what they share ("same product: Entra
 ID", "both mention passkeys"). The first 5 show; **Show all** lists the rest. If the feature belongs to a
-topic, a link above the list opens it. Only features that pass your filters are listed.
+topic, a link above the list opens it. Only features that pass your filters are listed. The Quarter
+and Timeline screenshots show it in the panel on the right.
 
 ### Topics
 
@@ -173,6 +194,13 @@ immutable vaults". Nobody files them by hand: after each refresh the radar group
 is close (see [how the links are made](#how-the-links-are-made)) and names each group after the products
 and words its features share. Only features dated 2024 to 2028 are grouped. A feature belongs to one
 topic at most, and features that don't fit any group closely aren't in one.
+
+![The Topics view: topic cards sorted by most active](images/topics.png)
+
+_Above: the most active topics. Each card shows the topic's name (product · shared words), its size and
+families, a bar of its features' statuses, what happened in the 90 days either side of today, and a
+chart of milestones per quarter with a mark for today. **Across families** marks topics whose features
+come from more than one family._
 
 **The list**
 
@@ -195,6 +223,12 @@ topic at most, and features that don't fit any group closely aren't in one.
 - A timeline of its features, 2024 to 2028, earliest first. Select one to see its details on the right.
 - **‹ All topics** goes back to the list. The page's address can be shared like any other view.
 
+![A topic's page: Power Apps · model driven](images/topic-page.png)
+
+_Above: the "Power Apps · model driven" topic. **What they share** shows the products (in green) and
+words that name it. The tiles give its numbers, and the timeline lists its 41 features, earliest
+first. One is selected, and its details panel links back to the topic._
+
 Topics are rebuilt after each refresh. A topic keeps its address while most of its features stay in it,
 but its name can change as features join or leave.
 
@@ -204,6 +238,14 @@ The neighbourhood of one feature. The selected feature is in the middle. The fea
 like it sit around it, closer and joined by a thicker line the more alike they are. On an outer ring,
 each of those brings its own closest matches.
 
+![The Relations view: the neighbourhood of an eDiscovery feature, with one neighbour hovered](images/relations.png)
+
+_Above: the neighbourhood of "eDiscovery (Premium) – Hold reports". Each feature on the inner ring
+reads like it, and each brings two of its own closest matches on the outer ring. The pointer is on
+"eDiscovery-Tenant level process report": its lines light up, the rest fades, and the caption below
+says why it's linked (75% alike, the same product, both mention "ediscovery"). On the right, the same
+links as a list._
+
 - **Pick a feature:** select one in any other view, use **Find a feature** above the map, or start from
   one of the features with a milestone coming up.
 - **Hover over** (or tab to) a feature to see how alike it is and what the two share. Its lines light
@@ -212,6 +254,10 @@ each of those brings its own closest matches.
   you've been; click a step to go back.
 - Colour is status. A line between two features on the inner ring means they read alike too (70% or
   more).
+- **Names** wrap onto two lines. Around the middle, a name leaves out a leading product name that only
+  repeats its product ("Microsoft Purview compliance portal: eDiscovery hold reports" shows as
+  "eDiscovery hold reports"). An outer-ring name that would overlap another is hidden. Hover over a
+  feature (or tab to it) for its full name.
 - Up to 8 features sit on the inner ring (60% alike or more) and up to 12 on the outer ring. Only
   features that pass your filters are drawn; the feature in the middle stays even if it doesn't.
 - The details panel on the right shows the feature in the middle, with its full **Similar features**
@@ -222,6 +268,12 @@ each of those brings its own closest matches.
 **3D map**, in the Relations view, opens a 3D map of everything at once. It's experimental: good for a
 first look at how families and features cluster, but harder to read than the other views. **Back to the
 neighbourhood** returns to Relations.
+
+![The experimental 3D map: families orbiting the centre](images/map-3d.png)
+
+_Above: the 3D map from a distance. Each ring is a family, with its features around it; the lines
+join features that read alike. Fly to, the neighbourhood and the layout settings are on the left, and
+the camera buttons at the bottom._
 
 Families orbit the centre, each feature sits beside its family, close to features that read alike, and
 the selected feature's related content sits beside it.
@@ -298,6 +350,11 @@ so "date moved" warnings build up over time.
 Every source: what it covers, how it's read, the addresses it reads, how many features it contributes,
 when it was last read, and the error if the last read failed. Each links to its features in the Quarter
 view.
+
+![The Sources page: each source with its status](images/sources.png)
+
+_Above: each source says what it covers, how it's read, how many features it contributes and when it
+was last read. **Up to date** means the last read worked._
 
 ## Sharing and exporting
 

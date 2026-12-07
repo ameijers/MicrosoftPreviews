@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ItemSummary, RelationsGraph, Topic } from '@radar/shared';
-import { BOX, LINK_MIN, neighbourhoodOf } from '../src/neighbourhood';
+import { BOX, LINK_MIN, neighbourhoodOf, shortName, wrapLabel } from '../src/neighbourhood';
 import { parseState, serializeState } from '../src/state';
 import { sortTopics, topicMatches, topicStats } from '../src/topics';
 
@@ -120,6 +120,33 @@ describe('neighbourhoodOf', () => {
       expect(n.y).toBeGreaterThan(0);
       expect(n.y).toBeLessThan(BOX.h);
     }
+  });
+
+  it('wraps long names onto a second line, between words, and ends what still does not fit with …', () => {
+    expect(wrapLabel('Short name', 20)).toEqual(['Short name']);
+    expect(wrapLabel('Passkeys for Entra ID', 20)).toEqual(['Passkeys for Entra', 'ID']);
+    expect(wrapLabel('Passkeys for Microsoft Entra ID sign-in', 20)).toEqual([
+      'Passkeys for',
+      'Microsoft Entra ID…',
+    ]);
+    for (const l of wrapLabel('A very long feature name that goes on and on and on', 18))
+      expect(l.length).toBeLessThanOrEqual(18);
+  });
+
+  it('leaves out a "Product:" prefix only when it repeats the product or family', () => {
+    const purview = { products: ['Microsoft Purview'], productFamily: 'Security' };
+    expect(
+      shortName({ ...purview, title: 'Microsoft Purview compliance portal: eDiscovery hold reports' }),
+    ).toBe('eDiscovery hold reports');
+    expect(shortName({ ...purview, title: 'Microsoft Purview: eDiscovery - review set limit' })).toBe(
+      'eDiscovery - review set limit',
+    );
+    // Not the product: kept.
+    expect(shortName({ ...purview, title: 'Retirement notice: legacy eDiscovery' })).toBe(
+      'Retirement notice: legacy eDiscovery',
+    );
+    // Too little left after the colon: kept.
+    expect(shortName({ ...purview, title: 'Microsoft Purview: DLP' })).toBe('Microsoft Purview: DLP');
   });
 
   it('leaves out features filtered away', () => {
