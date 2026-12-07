@@ -178,13 +178,29 @@ alike, and the selected feature's related content sits beside it.
 - Rings are families, spheres are features (coloured by status) and squares are related content (filled
   for Microsoft, outlined for the community). Open **Legend** (bottom right) for the key.
 - Lines join similar features. The line from a feature to its family stays faint unless you're on it.
-- The panel on the right lists every connection of the selected node: its family, similar features (with
-  how similar), and related content. Everything on the map can be reached from that list too.
+- **When you select something, it stands out:** it and what it's connected to grow, and the rest of the
+  map fades to a faint backdrop. Choose how far "connected" reaches under **Neighbourhood of focus**.
+- The panel on the right lists every connection of the selected node: its family, similar features and
+  related content. Everything on the map can be reached from that list too.
+- **Why two features are linked:** each similar feature shows how similar it is, and what the two share:
+  the same product, or words both use ("both mention passkeys, entra"). Some read alike without sharing
+  words. **How are these linked?**, under the name of the selected node, explains the rules.
+
+**How the links are made**
+
+- **Similar:** a language model that runs inside the radar (nothing is sent to an outside service) reads
+  each feature's title, products and summary, and turns them into a fingerprint of its meaning. Features
+  whose fingerprints are at least 70% alike are linked, up to 4 each; for the feature you selected, 65%
+  and up to 8. Similar features also sit close together within their family.
+- **Part of:** the product family the source files the feature under.
+- **Related content:** found by searching Microsoft Learn, DevBlogs, GitHub and Stack Overflow for the
+  feature, and kept only when it reads like the feature.
 - Hover over any point to see its name. Labels that would overlap are hidden to keep the map readable.
 
 **Making it calmer or busier** (in the left panel, under **Layout**)
 
-- **Neighbourhood of focus:** 1 hop, 2 hops or everything; what's further away fades back.
+- **Neighbourhood of focus:** 1 hop (direct links only), 2 hops (the default: also what those link to) or
+  everything (nothing fades). The family is a stop, not a route: 2 hops doesn't light up the whole family.
 - **Features drawn:** 150, 400 (the default), 1,000 or **All**. Fewer reads more easily and runs faster on
   slow computers; All draws every feature that passes your filters, which is busy unless you filter first.
   Features left out are still reachable with Go to and Fly to.

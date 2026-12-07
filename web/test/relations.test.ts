@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { ItemSummary, RelationsGraph, ResourceLink } from '@radar/shared';
-import { ALL_FEATURES, buildGraph, contentId, familyId, hopsFrom, MAX_FEATURES } from '../src/relations';
+import {
+  ALL_FEATURES,
+  buildGraph,
+  contentId,
+  familyId,
+  hopsFrom,
+  MAX_FEATURES,
+  whyLinked,
+} from '../src/relations';
 
 const TODAY = '2026-12-06';
 
@@ -110,6 +118,37 @@ describe('relations graph', () => {
     );
     // Without a focus pin, 1 ↔ 3 (0.68) is below the edge cut-off, so the Azure side is unreachable.
     expect(hopsFrom(g.adj, focus, 99).size).toBe(3);
+  });
+
+  it('does not walk through a family hub, unless it starts there', () => {
+    // A star: family 0 holds features 1, 2 and 3; feature 1 is similar to feature 4 (another family).
+    const adj = [
+      [{ to: 1 }, { to: 2 }, { to: 3 }],
+      [{ to: 0 }, { to: 4 }],
+      [{ to: 0 }],
+      [{ to: 0 }],
+      [{ to: 1 }],
+    ].map((l) => l.map((e) => ({ ...e, kind: 'belongs' as const })));
+    const hub = (i: number) => i === 0;
+    expect([...hopsFrom(adj, 1, 2, hub).keys()].sort()).toEqual([0, 1, 4]);
+    expect([...hopsFrom(adj, 1, 2).keys()].sort()).toEqual([0, 1, 2, 3, 4]);
+    expect([...hopsFrom(adj, 0, 2, hub).keys()].sort()).toEqual([0, 1, 2, 3, 4]);
+  });
+
+  it('says why two features are linked: shared products and words', () => {
+    const a = item('a', {
+      title: 'Cross-subscription backup for Azure Virtual Machines',
+      products: ['Azure Backup', 'Virtual Machines'],
+    });
+    const b = item('b', {
+      title: 'Public preview: immutable vaults for Azure Backup',
+      products: ['Azure Backup'],
+    });
+    // "azure" and "backup" are in the shared product already; "public preview" says nothing.
+    expect(whyLinked(a, b)).toEqual({ products: ['Azure Backup'], words: [] });
+    const c = item('c', { title: 'Passkeys in Microsoft Entra ID', products: ['Entra ID'] });
+    const d = item('d', { title: 'Passwordless sign-in with Entra passkeys', products: ['Entra'] });
+    expect(whyLinked(c, d)).toEqual({ products: [], words: ['passkeys', 'entra'] });
   });
 
   it('spreads features out with spacing more than it moves families apart', () => {

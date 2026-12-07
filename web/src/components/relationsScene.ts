@@ -17,6 +17,11 @@ const EDGE: Record<string, { color: THREE.Color; mix: number }> = {
 };
 /** Nodes beyond the neighbourhood fade to 13% (blended into the background). */
 const FADE = 0.87;
+/** With a focus, what isn't connected to it all but disappears, so the neighbourhood stands out. */
+const FADE_FOCUS = 0.92;
+/** Node sizes by steps from the focus (0 is the focus); anything further away, or faded, shrinks. */
+const GROW = [2, 1.5, 1.1];
+const SHRINK = 0.6;
 
 export const SIZE = { family: 54, feature: 8, content: 8 };
 const DIST_BASE = { overview: 1500, family: 700, feature: 240, content: 160, min: 50, max: 3200 };
@@ -156,9 +161,11 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
   let width = 1;
   let height = 1;
 
+  /** Each node's size factor from the current style (1 when nothing is focused). */
+  let grow: Float32Array = new Float32Array(0);
   const sizeOf = (i: number) => {
     const n = graph!.nodes[i]!;
-    return SIZE[n.kind];
+    return SIZE[n.kind] * (grow[i] ?? 1);
   };
 
   function clearGraph() {
@@ -317,17 +324,32 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
     const g = graph;
     const c = new THREE.Color();
     const faded = (i: number) => hop !== null && !hop.has(i);
+    // A focus with a neighbourhood: fade the rest further, and size nodes by their distance to it.
+    const fade = focus !== null && hop !== null ? FADE_FOCUS : FADE;
+    grow = new Float32Array(g.nodes.length).fill(1);
+    if (focus !== null && hop !== null)
+      g.nodes.forEach((n, i) => {
+        const d = hop.get(i);
+        // Families keep their size: they are the landmarks.
+        if (n.kind !== 'family') grow[i] = d === undefined ? SHRINK : (GROW[d] ?? 1);
+      });
+    const m = new THREE.Matrix4();
     g.nodes.forEach((n, i) => {
       const k = slot[i]!;
       if (n.kind === 'feature') {
         c.set(STATUS_COLOR[n.item!.stage]);
-        if (faded(i)) c.lerp(BG, FADE);
+        if (faded(i)) c.lerp(BG, fade);
         features!.setColorAt(k, c);
+        const r = (SIZE.feature / 2) * grow[i]!;
+        features!.setMatrixAt(k, m.makeScale(r, r, r).setPosition(...n.pos));
       } else {
-        sprites[k]!.material.opacity = faded(i) ? 1 - FADE : 1;
+        sprites[k]!.material.opacity = faded(i) ? 1 - fade : 1;
+        sprites[k]!.scale.setScalar(SIZE[n.kind] * grow[i]!);
       }
     });
     if (features.instanceColor) features.instanceColor.needsUpdate = true;
+    features.instanceMatrix.needsUpdate = true;
+    features.computeBoundingSphere();
 
     const col = lines!.geometry.getAttribute('color') as THREE.BufferAttribute;
     g.edges.forEach((e, k) => {
@@ -338,7 +360,7 @@ export function createRelationsScene(host: HTMLElement): RelationsScene {
       const style = EDGE[e.kind]!;
       c.copy(hot ? ACCENT : style.color);
       if (!hot) c.lerp(BG, quiet ? 0.45 : style.mix);
-      if (faded(e.a) || faded(e.b)) c.lerp(BG, FADE);
+      if (faded(e.a) || faded(e.b)) c.lerp(BG, fade);
       col.setXYZ(k * 2, c.r, c.g, c.b);
       col.setXYZ(k * 2 + 1, c.r, c.g, c.b);
     });

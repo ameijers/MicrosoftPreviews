@@ -14,6 +14,7 @@ import {
   buildGraph,
   familyId,
   hopsFrom,
+  whyLinked,
   ALL_FEATURES,
   MAX_FEATURES,
   type RGraph,
@@ -59,6 +60,17 @@ function glyphOf(n: RNode): string {
   if (n.kind === 'feature') return `g g-${n.item!.stage}`;
   if (n.kind === 'family') return 'g g-family';
   return `g g-content${n.link?.origin === 'microsoft' ? '' : ' g-community'}`;
+}
+
+/** Why a similar feature is linked to the focus: what they share, in words a reader can check. */
+function whyOf(focus: RNode | undefined, n: RNode): string {
+  if (!focus?.item || !n.item) return '';
+  const { products, words } = whyLinked(focus.item, n.item);
+  const parts = [
+    ...(products.length ? [`same product: ${products.join(', ')}`] : []),
+    ...(words.length ? [`both mention ${words.map((w) => `“${w}”`).join(', ')}`] : []),
+  ];
+  return parts.length ? parts.join(' · ') : 'reads alike, without sharing words';
 }
 
 function subOf(n: RNode, score?: number): string {
@@ -167,7 +179,10 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
   const focusIdx = focus !== null ? (graph.index.get(focus) ?? null) : null;
   const focusNode = focusIdx !== null ? graph.nodes[focusIdx]! : undefined;
   const hop = useMemo(
-    () => (focusIdx !== null && hops < 99 ? hopsFrom(graph.adj, focusIdx, hops) : null),
+    () =>
+      focusIdx !== null && hops < 99
+        ? hopsFrom(graph.adj, focusIdx, hops, (i) => graph.nodes[i]!.kind === 'family')
+        : null,
     [graph, focusIdx, hops],
   );
 
@@ -564,6 +579,30 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
                   : `${focusNode.link!.origin === 'microsoft' ? 'Microsoft' : 'Community'} · ${domainOf(focusNode.link!.url)}`}
             </span>
           </div>
+          <details className="rel-why">
+            <summary>How are these linked?</summary>
+            <dl>
+              <dt>Similar features</dt>
+              <dd>
+                A language model running inside the radar (all-MiniLM-L6-v2, nothing is sent elsewhere) reads
+                each feature&apos;s title, products and summary, and turns it into a fingerprint of its
+                meaning. Features whose fingerprints are at least 70% alike are linked, up to 4 each (65% and
+                up to 8 for the one you selected). They don&apos;t need to share words: &ldquo;passkeys&rdquo;
+                and &ldquo;passwordless sign-in&rdquo; read alike. Each one lists what it does share.
+              </dd>
+              <dt>Part of</dt>
+              <dd>The product family the source files the feature under.</dd>
+              <dt>Related content</dt>
+              <dd>
+                Docs, samples, articles and answered questions found by searching Microsoft Learn, DevBlogs,
+                GitHub and Stack Overflow for the feature, and kept only when they read like it.
+              </dd>
+              <dt>Where things sit</dt>
+              <dd>
+                Each feature sits beside its family, close to the features of that family that read alike.
+              </dd>
+            </dl>
+          </details>
           {item && (
             <ol className="lifecycle" aria-label="Lifecycle">
               {lifecycleOf(item, today).map((s) => (
@@ -606,6 +645,9 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
                       <span className="conn-text">
                         <span className="conn-name">{n.label}</span>
                         <span className="conn-sub">{subOf(n, score)}</span>
+                        {g.label === 'Similar features' && (
+                          <span className="conn-why">{whyOf(focusNode, n)}</span>
+                        )}
                       </span>
                       <ChevronRight />
                     </button>
