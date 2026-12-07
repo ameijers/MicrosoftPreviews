@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="ms.date" content="2026-12-01T00:00:00Z" >
+<meta name="updated_at" content="2026-12-02T01:02:00Z" >
+<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/microsoft-365-docs-pr/blob/live/copilot/release-notes.md" >
+</head><body>
+<main id="main" role="main" lang="en-us">
+<div class="content">
+
+<h2 id="december-01-2026">December 01, 2026</h2>
+<p>Updates released between November 17, 2026, and December 01, 2026.</p>
+<h3 id="microsoft-365-copilot">Microsoft 365 Copilot</h3>
+
+<ul>
+<li><p><strong>Planner: Planner Agent chat in Basic Plans</strong> [Windows, Web]</p>
+<p>Introducing built-in Planner Agent chat with natural language Q&amp;A, smart task discovery, and in-plan task management.</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Planner now includes an integrated Agent chat feature in basic plans, enabling users to interact using natural language queries. Previously, this feature was limited or unavailable in basic plans. Users can discover tasks intelligently and manage them directly within the Planner interface, improving task handling efficiency.</p>
+<p><strong>Why:</strong> Adding Planner Agent chat to basic plans lowers the barrier for task management and enhances user productivity. Users can now:</p>
+<ul>
+<li>Ask questions about tasks using natural language</li>
+<li>Discover relevant tasks automatically</li>
+<li>Manage tasks without leaving the chat interface</li>
+</ul>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Open Planner and select a plan.</li>
+<li>Click the Agent chat icon to start a conversation.</li>
+<li>Ask questions like 'What tasks are due this week?' or 'Show my assigned tasks.'</li>
+</ul>
+<p><strong>Why this matters:</strong> This update simplifies task management and improves user engagement by providing conversational access to Planner features.</p>
+<p><strong>Business impact:</strong> Teams can coordinate and manage tasks more efficiently without switching between tools or interfaces.</p>
+<p><strong>Personal impact:</strong> Users save time by quickly finding and updating tasks through natural language interactions.</p>
+</li>
+</ul>
+
+<ul>
+<li><p><strong>Federated Copilot connectors support write, update, and delete actions</strong> [Windows, Web]</p>
+<p>Federated Copilot connectors now enable Microsoft 365 Copilot to create, update, and delete content in third-party services directly within Copilot Chat, improving workflow continuity.</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Previously, federated Copilot connectors (Microsoft Copilot Platform type) only allowed Microsoft 365 Copilot to read data from third-party services in real time. Now, these connectors support write, update, and delete actions, allowing users to complete tasks without leaving Copilot Chat. Copilot performs these actions using the user's own account and permissions on the third-party service. Each create, update, or delete action requires explicit user confirmation before execution. Administrators can review and disable connectors with read and write/delete capabilities in the Microsoft 365 admin center to enforce organizational policies.</p>
+<p><strong>Why:</strong> This update removes workflow interruptions caused by switching between Copilot and third-party services. Users can now:</p>
+<ul>
+<li>Perform content creation, updates, and deletions directly within Copilot Chat.</li>
+<li>Maintain security by requiring explicit confirmation for each action.</li>
+<li>Allow admins to control connector permissions to meet compliance requirements.</li>
+</ul>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>In Copilot Chat, initiate a task involving a supported third-party service.</li>
+<li>When prompted, review and confirm create, update, or delete actions before they run.</li>
+<li>Admins can open the Microsoft 365 admin center, navigate to connector settings, and disable any connectors that do not comply with policies.</li>
+</ul>
+<p><strong>Why this matters:</strong> Allowing write, update, and delete actions within Copilot Chat streamlines workflows and maintains security by requiring user confirmation and admin oversight.</p>
+<p><strong>Business impact:</strong> Teams can complete tasks involving third-party services faster without switching apps, while admins retain control over connector permissions to protect organizational data.</p>
+<p><strong>Personal impact:</strong> Users save time by managing third-party content directly in Copilot Chat and reduce task friction with clear action confirmations.</p>
+</li>
+</ul>
+
+<ul>
+<li><p><strong>Use Copilot Cowork to orchestrate service work</strong> [Web]</p>
+<p>The Customer Service plugin in Copilot Cowork is available out of the box and helps representatives prioritize cases, review urgency, draft responses, and manage escalations after an administrator enables it.</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Copilot Cowork now includes a Customer Service plugin that administrators can enable in Cowork settings for service representatives. The plugin surfaces high-attention cases, reviews severity against urgency signals, provides intake briefings with customer history and service-level agreement (SLA) context, and suggests likely causes and resolutions. It also matches knowledge articles, identifies content gaps, drafts customer email replies for review, and assembles information for escalations and handoffs. Human review checkpoints help support governance before changes are committed.</p>
+<p><strong>Why:</strong> Service representatives often spend time gathering information across cases, histories, and knowledge sources. This change brings Customer Service skills into Copilot Cowork to reduce manual research and support consistent case handling.</p>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Open Copilot Cowork and review prioritized cases after the Customer Service plugin is enabled.</li>
+<li>Ask Copilot to summarize a case, including customer history and SLA details.</li>
+<li>Review and edit a generated customer reply before sending it.</li>
+</ul>
+<p><strong>Why this matters:</strong> Representatives can access case insights and recommended actions in one place instead of manually collecting information from multiple sources.</p>
+<p><strong>Business impact:</strong> Service teams can standardize triage, escalation, and case resolution workflows while maintaining human oversight for customer-facing actions.</p>
+<p><strong>Personal impact:</strong> Representatives spend less time researching case history and more time resolving customer issues.</p>
+<p><strong>Learn:</strong></p>
+<ul>
+<li><a href="/en-us/dynamics365/customer-service/use/use-copilot-cowork-service-skills" data-linktype="absolute-path">Use Customer Service skills in Copilot Cowork</a></li>
+<li><a href="/en-us/dynamics365/customer-service/develop/connect-agent-model-context-protocol" data-linktype="absolute-path">Connect Dynamics 365 CX MCP Server - Service through Agent 365 Tooling Gateway</a></li>
+<li><a href="https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/06/16/copilot-cowork-dynamics-365" data-linktype="external">Turning Copilot into a system of action with Dynamics 365 Sales and Service plug-ins in Copilot Cowork</a></li>
+</ul>
+</li>
+</ul>
+
+<ul>
+<li><p><strong>Chat with Sales agent about opportunity insights</strong> [Web]</p>
+<p>Sellers can ask questions about opportunity research in Sales agent and start with concise, action-oriented insights before requesting deeper analysis.</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Sales agent now supports conversational questions about opportunity research directly within the sales workflow. Users can start with concise, action-focused guidance and then request additional analysis when more detail is needed. This approach provides opportunity insights in context rather than requiring users to search through separate research outputs.</p>
+<p><strong>Why:</strong> Sales conversations and deal decisions often require different levels of detail at different stages. This update helps users get immediate guidance while retaining the ability to explore supporting analysis when necessary.</p>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Open Sales agent and ask a question about an opportunity.</li>
+<li>Review the action-oriented insight provided for the opportunity.</li>
+<li>Request deeper analysis when you need additional context or validation.</li>
+</ul>
+<p><strong>Why this matters:</strong> Contextual access to opportunity research helps sellers make informed decisions without disrupting their workflow.</p>
+<p><strong>Business impact:</strong> Sales teams can evaluate opportunities more efficiently and keep deal discussions focused on the most relevant information.</p>
+<p><strong>Personal impact:</strong> Sellers spend less time searching for research and can access deeper insights only when needed.</p>
+</li>
+</ul>
+
+<ul>
+<li><p><strong>Dynamics 365 Contact Center: Unified routing - Orchestrate conversation distribution with natural language playbooks</strong> [Web]</p>
+<p>Conversation orchestration in Dynamics 365 Contact Center keeps every conversation actively managed throughout its lifecycle, from initiation through resolution. Instead of applying fixed rules at different stages of a conversation journey, conversation orchestration monitors each conversation as conditions evolve, like wait time increases, fast-filling queues, or service representatives going offline, and responds automatically with the right action. For example, administrators can define the intent using natural-language playbooks as follows: "If a premium customer waits for more than three minutes and no senior agents are available, increase their priority and offer a callback." Conversation orchestration then handles how it's run in real time. You can configure playbooks per scenario through guided templates that keep instructions focused and reliable. Built-in validation catches conflicts before anything goes live, so that you confidently publish changes without needing to test every edge case manually. The key capabilities are as follows:</p>
+<ul>
+<li><strong>Dynamic priority escalation</strong>: In traditional systems, conversation priority is typically set once, at entry, and never revisited. This means a customer who has been waiting for 10 minutes competes for the same expert as another customer who has just arrived, and a conversation that's transferred mid-journey resets to whatever the new queue's default priority is. Dynamic priority escalation fixes this by continuously re-evaluating priority as the conversation progresses. You define the conditions such as wait time thresholds, queue transfers, customer tier, or other context and conversation orchestration adjusts priority automatically throughout the conversation lifecycle. High-value or long-waiting customers move forward without anyone watching the queue manually.</li>
+<li><strong>Overflow handling across multiple conditions</strong>: Conversation orchestration supports a broader set of business triggered overflow conditions, allowing organizations to respond intelligently as queue conditions change. Administrators can define actions when a queue is outside operating hours, when all representatives in a queue are signed out or unavailable, when queue wait time exceeds a defined threshold, or when the number of waiting conversations surpasses a specified limit. Depending on the situation, orchestration can automatically offer callbacks, route conversations to alternate queues, expand assignment eligibility, notify supervisors, or deliver contextual customer messages. This ensures customers are never left waiting without a defined path forward. Admins can also configure overflow handling for direct inward dial calls now, when reps are not available or don't accept the calls.</li>
+<li><strong>Assign to a previously engaged or preferred representative</strong>: Customers often need to repeat information when they are connected to a new representative for every interaction. Conversation orchestration helps maintain continuity by reconnecting customers with previously engaged or preferred representatives whenever possible. Assignment decisions take into account historical interactions, queue membership alignment, representative availability, and workload capacity. For asynchronous conversations, organizations can choose to honor representative presence status and active conversation limits before reconnecting customers, ensuring returning conversations are assigned only when the preferred representative has capacity to engage. When the preferred or previously engaged representative is unavailable, conversations seamlessly fall back to the next best qualified representative. This reduces customer effort, improves resolution efficiency, and delivers a more personalized support experience.</li>
+<li><strong>Bullseye routing</strong>: Finding the right representative often requires balancing expertise with response times. Bullseye routing enables organizations to gradually expand the pool of eligible representatives when a conversation isn't assigned within a defined timeframe. Administrators can define progressive routing rings that begin with the most qualified representatives and then expand to broader groups based on skills, proficiency levels, teams, or other business criteria. This approach maximizes the likelihood of connecting customers with the best-qualified representative while ensuring conversations don't wait indefinitely for a specific resource.</li>
+</ul>
+<p>These capabilities are the first in a broad and growing set of orchestration scenarios that conversation orchestration will support across the full conversation lifecycle, spanning overflow management, priority handling, assignment strategies, in-conversation messaging, and escalation. Each new capability builds on the same natural-language playbook foundation, so organizations can adopt new scenarios without rebuilding what they have already configured.</p>
+<p><strong>Business Value:</strong> Traditional automatic conversation distribution systems rely on complex rules and static configuration that are difficult to maintain and can't adapt as conditions change throughout the conversation lifecycle. Unified routing with its new AI-powered conversation orchestration uses the power of agentic AI to continuously monitor events throughout the entire conversation lifecycle and responds with the right action when required. This is a shift from a static system to an orchestration layer that remains active and intelligent from the moment a conversation arrives in a queue until it's resolved. The new feature reduces administrative complexity and helps deliver more flexible customer experiences at scale, even under fluctuating demand.</p>
+<p><strong>Enabled for:</strong> Enabled by admins/makers/marketers for end users</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Dynamics 365 Contact Center now uses natural-language playbooks to orchestrate conversations throughout their lifecycle instead of relying only on fixed routing rules at specific stages. Guided templates help administrators define scenarios, and built-in validation identifies conflicts before publishing changes. Conversation orchestration continuously evaluates conditions such as wait time thresholds, queue transfers, customer tier, queue availability, representative availability, and workload capacity. It supports dynamic priority escalation, overflow handling, reconnection to preferred or previously engaged representatives, and bullseye routing that expands eligible representatives over time to balance expertise and responsiveness.</p>
+<p><strong>Why:</strong> Traditional routing configurations can be difficult to maintain and may not adapt when queue conditions change. Continuous orchestration helps organizations respond automatically to changing demand while reducing manual intervention and configuration complexity.</p>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Open Dynamics 365 Contact Center and create a conversation orchestration playbook for a routing scenario.</li>
+<li>Configure conditions for wait times, queue capacity, or representative availability and define the corresponding actions.</li>
+<li>Review validation results before publishing the playbook to production.</li>
+</ul>
+<p><strong>Why this matters:</strong> Conversations can be prioritized, reassigned, or escalated automatically as conditions change, improving routing consistency across the customer journey.</p>
+<p><strong>Business impact:</strong> Organizations can manage fluctuating contact volumes with fewer manual routing adjustments while maintaining service objectives and customer continuity.</p>
+<p><strong>Personal impact:</strong> Representatives and administrators spend less time monitoring queues and manually intervening when routing conditions change.</p>
+</li>
+</ul>
+<h3 id="microsoft-365-copilot-studio">Microsoft 365 Copilot Studio</h3>
+
+<ul>
+<li><p><strong>Invoke agents as workflow steps with the agent node</strong> [Web]</p>
+<p>The agent node lets you embed reasoning directly into your workflow. This means fewer manual handoffs, faster processing times, and workflows that can handle nuanced decisions without additional development effort, helping teams automate more of their end-to-end processes and reduce operational overhead.</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Workflows now include an agent node that performs data reasoning, calls tools, and returns responses within a single step. Previously, these actions required multiple workflow steps and manual coordination. This update enables workflows to handle nuanced decisions without extra development effort, improving automation and reducing operational overhead.</p>
+<p><strong>Why:</strong> Embedding reasoning into workflows simplifies automation and accelerates processing. Teams can:</p>
+<ul>
+<li>Automate more complex processes end-to-end.</li>
+<li>Reduce operational overhead by minimizing manual workflow steps.</li>
+</ul>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Add an agent node in Copilot Studio to your workflow.</li>
+<li>Configure the node to integrate reasoning and tool calls.</li>
+<li>Execute the workflow to observe streamlined processing.</li>
+</ul>
+<p><strong>Why this matters:</strong> This update reduces workflow complexity and enables faster, more capable automation.</p>
+<p><strong>Business impact:</strong> Teams improve process automation efficiency and reduce operational costs.</p>
+<p><strong>Personal impact:</strong> You save time by reducing manual workflow steps and gain more reliable automation.</p>
+</li>
+</ul>
+<h3 id="teams">Teams</h3>
+
+<ul>
+<li><p><strong>Refreshed Copilot experience in Teams</strong> [Windows, Web, Android, iOS, Mac]</p>
+<p>Copilot in Teams updates to a streamlined, chat-centered design that improves navigation, chat, and work organization.</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> We are introducing updates to the Microsoft Copilot experiences in Microsoft Teams that deliver a more streamlined, chat-centered experience aligned with the refreshed Microsoft Copilot app design. These updates simplify navigation, improve the chat experience, and provide new ways for users to organize work—helping them stay focused, maintain context, and move work forward efficiently.</p>
+<p><strong>Why:</strong> Updating the Copilot in Teams experience standardizes the user interface across Microsoft apps, reducing cognitive load and improving efficiency. Users can now:</p>
+<ul>
+<li>Navigate Copilot features more intuitively.</li>
+<li>Maintain context better during chats.</li>
+<li>Organize work more effectively within Teams.</li>
+</ul>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Open Microsoft Teams and access Copilot from the full-page view to experience the updated experience.</li>
+<li>Use the Copilot side pane during chats to see the refreshed contextual interface.</li>
+<li>Explore new navigation options and chat features to stay focused and organized.</li>
+</ul>
+<p><strong>Why this matters:</strong> A consistent and streamlined Copilot design helps users stay focused and move work forward more efficiently within Teams.</p>
+<p><strong>Business impact:</strong> Teams benefit from improved collaboration workflows with easier access to Copilot features and better context management.</p>
+<p><strong>Personal impact:</strong> Users save time navigating Copilot and experience less friction when organizing work and maintaining chat context.</p>
+</li>
+</ul>
+<h2 id="november-17-2026">November 17, 2026</h2>
+<p>Updates released between November 03, 2026, and November 17, 2026.</p>
+<h3 id="microsoft-365-admin-center">Microsoft 365 admin center</h3>
+
+<ul>
+<li><p><strong>Share custom organizational attributes with Microsoft 365 people experiences</strong>&nbsp;[Web]</p>
+<p>We're introducing a new capability in Microsoft 365 Organizational Data Service that enables organizations to share selected custom organizational attributes with the Microsoft 365 people store.</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Microsoft 365 Organizational Data Service now includes a setting that allows administrators to share selected custom organizational attributes with the Microsoft 365 people store. Custom attributes shared to Microsoft 365 experiences will be visible to all users in the tenant, and guests.
+This feature is off by default and requires administrator action to enable. During setup, administrators configure visibility for each attribute before it is shared. Organizations that do not use Microsoft 365 Organizational Data Service, or that do not enable this capability, experience no change.</p>
+<p><strong>Why:</strong> The change allows organizations to select custom organizational data to make available in Microsoft 365 people experiences.</p>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Review existing custom attributes in Microsoft 365 Organizational Data Service.</li>
+<li>Determine whether Microsoft 365 experiences would benefit from including any custom attributes.</li>
+<li>Review internal organizational privacy, governance, and data-sharing requirements before enabling the capability.</li>
+<li>Confirm that custom attributes are appropriate to be shared with all users and guests in the tenant.</li>
+<li>Configure app access settings in Microsoft 365 Organizational Data Service to select custom attributes to make available to Microsoft 365.</li>
+</ul>
+<p><strong>Why this matters:</strong> Organizations can enable new organizational data scenarios for Microsoft 365 while controlling which attributes are visible to Microsoft 365 experiences.</p>
+<p><strong>Business impact:</strong> Administrators can extend people-related experiences with approved organizational data while aligning with governance and privacy policies.</p>
+<p><strong>Personal impact:</strong> Users can access additional organizational information in Microsoft 365 experiences when their organization chooses to share it.</p>
+<p><strong>Learn:</strong> <a href="/en-us/microsoft-365-apps/org-data-service/distribute/applications" data-linktype="absolute-path">Applications powered by Microsoft 365 Organizational Data Service</a></p>
+</li>
+</ul>
+<h3 id="microsoft-365-copilot-extensibility">Microsoft 365 Copilot extensibility</h3>
+
+<ul>
+<li><p><strong>Support for refining query filters for the Confluence Cloud Copilot connector</strong>&nbsp;[Web]</p>
+<p>This feature gives admins more control over what the Confluence Cloud connector indexes. By default, the connector indexes all blogs and pages. Admins can now include or exclude specific spaces. For advanced scenarios, they can write a Confluence Query Language (CQL) string that sets the conditions for which pages are synced.</p>
+<p><strong>Roadmap ID:</strong> <a href="https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=503571" data-linktype="external">503571</a></p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> The Confluence Cloud connector now supports two kinds of filters. You can include or exclude spaces, and you can use CQL strings to sync only the pages that meet your conditions. For example, you can index only pages modified in the last two years. Before this release, the connector indexed all blogs and pages, and you had little control over its scope.</p>
+<p><strong>Why:</strong> These filters let you choose more precisely which content gets indexed. They help keep content that's outdated or out of scope out of Copilot results.</p>
+<p><strong>Try this:</strong></p>
+<ol>
+<li>Open your Confluence Cloud connector settings in Microsoft Copilot.</li>
+<li>Under Include or exclude data, select the spaces you want to include or exclude.</li>
+<li>To filter further, enter a CQL string. For example, lastModified &gt;= "2024/12/31" indexes only content modified after that date.</li>
+<li>Choose Preview results to check sample values for the selected properties and CQL string.</li>
+</ol>
+<p><strong>Why this matters:</strong> Better filters help users find relevant Confluence Cloud content faster, which makes Copilot search results more useful.</p>
+<p><strong>Business impact:</strong> Teams can control exactly which Confluence Cloud spaces and pages Copilot indexes. This helps with compliance and data governance and keeps outdated content out of results.</p>
+<p><strong>Personal impact:</strong> Users spend less time sorting through results that don't apply to them and get more current, relevant Confluence Cloud content in Copilot.</p>
+<p><strong>Learn:</strong> <a href="/en-us/microsoft-365/copilot/connectors/confluence-cloud-deployment#include-or-exclude-data" data-linktype="absolute-path">Deploy the Confluence Cloud connector in the Microsoft 365 admin center</a></p>
+</li>
+</ul>
+
+<ul>
+<li><p><strong>Connect Tableau data to Copilot</strong>&nbsp;[Web]</p>
+<p>Customers can connect Microsoft Copilot with Tableau to explore and interpret dashboards and visualizations through a Copilot connector.</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Microsoft Copilot now supports a Tableau Copilot connector. Users can explore and interpret Tableau dashboards and visualizations through Copilot using connected Tableau content.</p>
+<p>Previously, Tableau data was not available through this connector-based integration. Access to connected content continues to rely on the permissions enforced by the source system.</p>
+<p><strong>Why:</strong> Business information is often spread across analytics platforms and productivity tools. This integration helps users understand dashboard content through natural language interactions in Copilot.</p>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Open the Microsoft 365 admin experience and configure the Tableau Copilot connector.</li>
+<li>Ask Copilot questions about available Tableau dashboards and visualizations.</li>
+<li>Review Copilot-generated interpretations based on connected Tableau content.</li>
+</ul>
+<p><strong>Why this matters:</strong> Users can gain insights from Tableau content without manually navigating every dashboard.</p>
+<p><strong>Business impact:</strong> Organizations can extend Copilot access to analytics content and improve discoverability of business information.</p>
+<p><strong>Personal impact:</strong> Users can find and interpret dashboard information more quickly through conversational prompts.</p>
+</li>
+</ul>
+
+<ul>
+<li><p><strong>Access custom engine agents directly in Outlook</strong>&nbsp;[Web]</p>
+<p>Users can now access custom engine agents within Outlook to automate tasks and extend email workflows.</p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Custom engine agents are now available inside Outlook, allowing users to run tailored automation workflows without leaving the app. Previously, accessing these agents required separate tools or platforms.
+This integration supports consistent agent experiences across Microsoft 365 apps and enhances security by running agents within Outlook's trusted environment.</p>
+<p><strong>Why:</strong> Providing access to custom agents in Outlook streamlines email-related automation and reduces context switching.</p>
+<p>Users can now:</p>
+<ul>
+<li>Automate email processing and management</li>
+<li>Integrate custom workflows directly in Outlook</li>
+<li>Improve productivity by using agents where they work most</li>
+</ul>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Open Outlook and access the agent pane.</li>
+<li>Select a custom engine agent from your agent list.</li>
+<li>Run the agent to automate email tasks such as sorting or summarizing messages.</li>
+</ul>
+<p><strong>Why this matters:</strong> Integrating custom agents in Outlook enhances workflow automation where users spend significant time, improving efficiency and reducing manual effort.</p>
+<p><strong>Business impact:</strong> Teams benefit from consistent automation capabilities across Microsoft 365 apps, enabling streamlined email management and collaboration.</p>
+<p><strong>Personal impact:</strong> You save time managing emails and related tasks by using custom agents directly within Outlook.</p>
+</li>
+</ul>
+<h3 id="microsoft-365-copilot-studio-1">Microsoft 365 Copilot Studio</h3>
+
+<ul>
+<li><p><strong>Invoke agents as workflow steps with the agent node</strong>&nbsp;[Web]</p>
+<p>Add an agent node to your workflow to reason over data, call tools, and return a response, all within a single step. The agent node lets you embed reasoning directly into your workflow. This means fewer manual handoffs, faster processing times, and workflows that can handle nuanced decisions without additional development effort, helping teams automate more of their end-to-end processes and reduce operational overhead.</p>
+<p><strong>Roadmap ID:</strong> <a href="https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=562222" data-linktype="external">562222</a></p>
+<p><strong>What changed:</strong> The agent node now allows workflows to embed reasoning directly within a single step, replacing prior multi-step manual handoffs. This integration supports data reasoning, tool invocation, and response generation in one workflow node, reducing complexity and accelerating processing times. Workflows can now handle nuanced decisions without additional development effort, improving automation capabilities and lowering operational overhead.</p>
+<p><strong>Why:</strong> Embedding reasoning in workflows reduces manual intervention and speeds up process execution. Teams can now:</p>
+<ul>
+<li>Automate more end-to-end processes.</li>
+<li>Reduce operational overhead by simplifying workflow design.</li>
+</ul>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>In Copilot Studio, add an agent node to your workflow canvas.</li>
+<li>Configure the agent node to call specific tools and process data.</li>
+<li>Run the workflow to see combined reasoning and tool responses in one step.</li>
+</ul>
+<p><strong>Why this matters:</strong> This change streamlines workflows by reducing manual steps and enabling more complex automation without extra development.</p>
+<p><strong>Business impact:</strong> Teams can automate complex processes more efficiently, reducing delays and operational costs.</p>
+<p><strong>Personal impact:</strong> You save time by managing fewer workflow steps and reduce errors from manual handoffs.</p>
+</li>
+</ul>
+
+<ul>
+<li><p><strong>Invoke agents as workflow steps with the agent node</strong>&nbsp;[Web]</p>
+<p>The agent node lets you embed reasoning directly into your workflow. This means fewer manual handoffs, faster processing times, and workflows that can handle nuanced decisions without additional development effort, helping teams automate more of their end-to-end processes and reduce operational overhead.</p>
+<p><strong>Roadmap ID:</strong> <a href="https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=566998" data-linktype="external">566998</a></p>
+<p><strong>What changed:</strong> Workflows now include an agent node that performs data reasoning, calls tools, and returns responses within a single step. Previously, these actions required multiple workflow steps and manual coordination. This update enables workflows to handle nuanced decisions without extra development effort, improving automation and reducing operational overhead.</p>
+<p><strong>Why:</strong> Embedding reasoning into workflows simplifies automation and accelerates processing. Teams can:</p>
+<ul>
+<li>Automate more complex processes end-to-end.</li>
+<li>Reduce operational overhead by minimizing manual workflow steps.</li>
+</ul>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Add an agent node in Copilot Studio to your workflow.</li>
+<li>Configure the node to integrate reasoning and tool calls.</li>
+<li>Execute the workflow to observe streamlined processing.</li>
+</ul>
+<p><strong>Why this matters:</strong> This update reduces workflow complexity and enables faster, more capable automation.</p>
+<p><strong>Business impact:</strong> Teams improve process automation efficiency and reduce operational costs.</p>
+<p><strong>Personal impact:</strong> You save time by reducing manual workflow steps and gain more reliable automation.</p>
+</li>
+</ul>
+<h3 id="outlook">Outlook</h3>
+
+<ul>
+<li><p><strong>Sort improvements to the message list</strong>&nbsp;[Windows]</p>
+<p>When sorting on Outlook for Web or Outlook for Windows, if the Sort By field is not one of From, Subject, or Date Received, we will now show an additional column for the Sort By value (e.g., Size). We will also support sorting by Flag Due Date.</p>
+<p><strong>Roadmap ID:</strong> <a href="https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=564803" data-linktype="external">564803</a></p>
+<p><strong>What changed:</strong> Previously, sorting in Outlook for Web and Windows only displayed columns for From, Subject, or Date Received. Now, when sorting by other fields like Size or Flag Due Date, Outlook adds a new column showing the sorted value. This change applies to both Outlook for Web and Outlook for Windows, improving visibility of sort criteria.</p>
+<p><strong>Why:</strong> Adding a column for the Sort By value clarifies which attribute is controlling message order, reducing confusion and improving message list usability.</p>
+<p><strong>Try this:</strong></p>
+<ol>
+<li>Open Outlook for Web or Windows.</li>
+<li>Click the Sort By dropdown above your message list.</li>
+<li>Select a field like Size or Flag Due Date to see the new column appear.</li>
+</ol>
+<p><strong>Why this matters:</strong> This update helps users quickly identify how their messages are sorted, improving email management efficiency.</p>
+<p><strong>Business impact:</strong> Teams can organize and prioritize emails more effectively by clearly seeing the sorting criteria in their message list.</p>
+<p><strong>Personal impact:</strong> You save time by easily understanding message order without guessing which field controls sorting.</p>
+</li>
+</ul>
+<h3 id="teams-1">Teams</h3>
+
+<ul>
+<li><p><strong>Express voice enrollment in Microsoft Teams</strong>&nbsp;[Windows, Mac]</p>
+<p>Express voice enrollment makes registering your voice in Teams fast and easy. Your profile enables features like voice isolation, speaker recognition, identification in a meeting room, transcripts, and enhanced meeting recaps and insights from Microsoft 365 Copilot. If you don’t yet have a voice profile, go to the recognition tab in Teams settings and opt in to enroll your voice from audio during your Teams meetings.  Admins can enable or disable this feature.</p>
+<p><strong>Roadmap ID:</strong> <a href="https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=537269" data-linktype="external">537269</a></p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Teams now provides Express voice enrollment, allowing users to create a voice profile by opting in to enroll their voice from audio during their Teams meetings. Users who do not already have a voice profile can enroll through the Recognition tab in Teams settings. A voice profile supports voice isolation, speaker recognition, identification in meeting rooms and transcripts, and enhanced meeting recaps and insights from Microsoft 365 Copilot. Administrators can enable or disable this feature for their organization.</p>
+<p><strong>Why:</strong> Voice-based meeting features depend on accurate speaker recognition. This update simplifies enrollment and increases access to features that rely on a registered voice profile.</p>
+<p><strong>Try this:</strong></p>
+<ol>
+<li>Open Teams Settings and select the Recognition tab.</li>
+<li>Opt in to enroll your voice</li>
+<li>Speak during a couple of Teams meeting to complete enrollment.</li>
+</ol>
+<p><strong>Why this matters:</strong> Simpler voice enrollment helps more users access meeting features that depend on recognized speakers.</p>
+<p><strong>Business impact:</strong> Organizations can improve transcript attribution and meeting intelligence while maintaining administrative control over enrollment availability.</p>
+<p><strong>Personal impact:</strong> You gain quicker access to personalized meeting features without completing a separate enrollment process.</p>
+</li>
+</ul>
+
+<ul>
+<li><p><strong>Ability for IT admins to customize the user notification messages for recording and transcription in calls</strong>&nbsp;[Windows, Mac]</p>
+<p>This feature enables IT admins to customize a portion of the user notification messages for recording and transcription during Teams calls.</p>
+<p><strong>Roadmap ID:</strong> <a href="https://www.microsoft.com/microsoft-365/roadmap?filters=&amp;searchterms=567302" data-linktype="external">567302</a></p>
+<p><strong>Details:</strong></p>
+<p><strong>What changed:</strong> Microsoft Teams now allows IT admins to customize some user notification messages shown for recording and transcription during calls. Previously, these notifications used standard system-provided text.</p>
+<p>The change provides greater flexibility in how recording and transcription information is communicated to users while maintaining notification experiences during calls.</p>
+<p><strong>Why:</strong> Organizations may need notification wording that better aligns with internal policies, compliance requirements, or user guidance. Customizable messages help present recording and transcription information in a way that fits organizational needs.</p>
+<p><strong>Try this:</strong></p>
+<ul>
+<li>Open the Teams administration settings for recording and transcription notifications.</li>
+<li>Configure the available custom notification message text.</li>
+<li>Validate the notification experience during a test Teams call.</li>
+</ul>
+<p><strong>Why this matters:</strong> Organizations can provide clearer information to users about recording and transcription activities during calls.</p>
+<p><strong>Business impact:</strong> Customized notifications can help align user communications with organizational compliance and communication standards.</p>
+<p><strong>Personal impact:</strong> Users receive call notifications that better reflect their organization's terminology and guidance.</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- trimmed -->
+</div>
+</main>
+</body></html>

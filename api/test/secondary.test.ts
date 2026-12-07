@@ -7,13 +7,23 @@ import {
   parseFabricProducts,
   type FabricRow,
 } from '../src/adapters/fabric.js';
-import { githubAdapter, githubStage, insiderTitle, windowsInsiderAdapter } from '../src/adapters/feeds.js';
+import {
+  githubAdapter,
+  githubStage,
+  graphAdapter,
+  graphHeadline,
+  graphStage,
+  insiderTitle,
+  windowsInsiderAdapter,
+} from '../src/adapters/feeds.js';
 import {
   bulletTitle,
   edgeAdapter,
   headingDate,
   learnAdapter,
   learnStage,
+  lifecycleAdapter,
+  lifecycleFamily,
   splitLabel,
 } from '../src/adapters/learn.js';
 import { mapMessage, messageStage } from '../src/adapters/messageCenter.js';
@@ -79,6 +89,9 @@ describe('Learn adapter on the saved pages', () => {
         'intune-in-development',
         'purview',
         'sentinel',
+        'm365-copilot',
+        'windows-deprecated',
+        'azure-devops',
       ].sort(),
     );
   });
@@ -127,6 +140,119 @@ describe('Learn adapter on the saved pages', () => {
       expect(i.id).toMatch(/^[0-9a-f]{16}$/);
     }
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
+  });
+});
+
+describe('Learn release notes, deprecations and timelines', () => {
+  const items = learnAdapter.map(SAMPLE_RAW.learn!() as never, ctx);
+  const of = (key: string) => items.filter((i) => i.sourceId.startsWith(`${key}:`));
+
+  it('reads Copilot release notes: bold title, platforms, product per heading, and skips roadmap repeats', () => {
+    const notes = of('m365-copilot');
+    expect(notes.length).toBeGreaterThan(5);
+    const planner = notes.find((i) => i.title === 'Planner: Planner Agent chat in Basic Plans')!;
+    expect(planner).toMatchObject({
+      stage: 'ga',
+      productFamily: 'Microsoft 365',
+      products: ['Microsoft 365 Copilot'],
+      platforms: ['Windows', 'Web'],
+    });
+    expect(planner.dates.gaDate?.label).toBe('1 Dec 2026');
+    // The title isn't repeated in the description.
+    expect(planner.summary.startsWith('Planner: Planner Agent')).toBe(false);
+    expect(notes.every((i) => !/Roadmap IDs?:/i.test(i.descriptionHtml))).toBe(true);
+    // One note repeated under two dates is one item.
+    expect(new Set(notes.map((i) => i.title)).size).toBe(notes.length);
+  });
+
+  it('reads Windows deprecations with their date, and leaves out the old ones dated by version', () => {
+    const deprecated = of('windows-deprecated');
+    expect(deprecated).toHaveLength(6);
+    expect(deprecated.every((i) => i.stage === 'retiring' && i.dates.announced)).toBe(true);
+    expect(deprecated[0]).toMatchObject({
+      title: 'IEEE 1394 (FireWire) driver stack',
+      productFamily: 'Windows',
+    });
+    expect(deprecated[0]!.summary).toMatch(/deprecated/);
+  });
+
+  it('reads the Azure DevOps timeline: a quarter shared by its rows, previews, areas and own pages', () => {
+    const devops = of('azure-devops');
+    expect(devops.length).toBeGreaterThan(30);
+    // Rows under "Future" have no date.
+    expect(devops.filter((i) => i.dates.gaDate || i.dates.previewStart).length).toBeGreaterThan(10);
+    expect(devops.find((i) => i.title === 'Allow Copilot to approve pull requests')?.dates).toEqual({});
+    expect(devops.find((i) => i.title.startsWith('Retire Node 6'))?.stage).toBe('retiring');
+    const autofix = devops.find((i) => i.title === 'Copilot Autofix for dependency scanning alerts')!;
+    // "(public preview)" in Q4 2026, which has begun on 5 Dec 2026.
+    expect(autofix.stage).toBe('public-preview');
+    expect(autofix.dates.previewStart?.label).toBe('Q4 2026');
+    expect(autofix.tags).toEqual(['GitHub Advanced Security for Azure DevOps']);
+    expect(autofix.sourceUrl).toBe(
+      'https://learn.microsoft.com/en-us/azure/devops/release-notes/roadmap/2026/ghazdo/autofix-dependency-scanning',
+    );
+    expect(devops.find((i) => i.title.startsWith('MCP Server, elicitation'))?.stage).toBe('planned');
+  });
+});
+
+describe('Microsoft Lifecycle', () => {
+  const items = lifecycleAdapter.map(SAMPLE_RAW.lifecycle!() as never, ctx);
+
+  it('makes one item per product, with its retirement date and own lifecycle page', () => {
+    expect(items.length).toBeGreaterThan(50);
+    expect(items.every((i) => i.stage === 'retiring' && i.dates.retirementDate)).toBe(true);
+    const fhir = items.find((i) => i.title === 'Azure API for FHIR')!;
+    expect(fhir).toMatchObject({ productFamily: 'Azure', products: ['Azure API for FHIR'] });
+    expect(fhir.dates.retirementDate?.label).toBe('30 Sep 2026');
+    expect(fhir.sourceUrl).toBe('https://learn.microsoft.com/en-us/lifecycle/products/azure-api-for-fhir');
+    expect(fhir.summary).toBe('Retirement: September 30, 2026');
+    // Ids don't depend on which year's page an item is on.
+    expect(fhir.sourceId.startsWith('lifecycle:')).toBe(true);
+  });
+
+  it('skips the moves to Extended Support and the Azure changes Azure Updates already has', () => {
+    expect(items.some((i) => i.title === 'Windows Server 2022')).toBe(false);
+    expect(items.some((i) => i.title.startsWith('Speech to Text API'))).toBe(false);
+  });
+
+  it('guesses a family from the product name', () => {
+    expect(lifecycleFamily('SharePoint Server 2019', 'Microsoft 365')).toBe('Microsoft 365');
+    expect(lifecycleFamily('System Center 2016 Orchestrator', 'Microsoft 365')).toBe('Windows');
+    expect(lifecycleFamily('SQL Server 2016', 'Microsoft 365')).toBe('Azure');
+    expect(lifecycleFamily('Dynamics NAV 2017', 'Microsoft 365')).toBe('Dynamics 365');
+    expect(lifecycleFamily('Visual Studio 2017', 'Microsoft 365')).toBe('Developer');
+    expect(lifecycleFamily('Advanced Threat Analytics 1.X', 'Microsoft 365')).toBe('Security');
+  });
+});
+
+describe('Microsoft Graph changelog', () => {
+  const items = graphAdapter.map(SAMPLE_RAW.graph!() as string, ctx);
+
+  it('keeps the last 12 months of live changes: beta is preview, v1.0 is GA', () => {
+    expect(items).toHaveLength(9); // not the 2019 entry, not the "Review" one
+    expect(items.every((i) => i.productFamily === 'Developer' && i.products[0] === 'Microsoft Graph')).toBe(
+      true,
+    );
+    const mail = items.find((i) => i.title.startsWith('Mail API (v1.0)'))!;
+    expect(mail).toMatchObject({ stage: 'ga', sourceStatus: 'v1.0', tags: ['Mail', 'Graph v1.0'] });
+    expect(mail.dates.gaDate?.precision).toBe('day');
+    expect(mail.sourceUrl).toMatch(/^https:\/\/learn\.microsoft\.com\/en-us\/graph\/api\//);
+    expect(items.filter((i) => i.stage === 'public-preview').length).toBeGreaterThan(4);
+  });
+
+  it('names an entry after its most telling change, and marks pure removals as retiring', () => {
+    expect(
+      graphHeadline([
+        'Added the type property to the alert resource.',
+        'Added the contentManagementRoot resource.',
+      ]),
+    ).toBe('Added the contentManagementRoot resource');
+    expect(graphStage('beta', ['Deprecated the viewer parameter.', 'Removed the x property.'])).toBe(
+      'retiring',
+    );
+    expect(graphStage('beta', ['Deprecated the viewer parameter.', 'Added the y resource.'])).toBe(
+      'public-preview',
+    );
   });
 });
 

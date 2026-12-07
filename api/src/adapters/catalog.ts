@@ -2,9 +2,9 @@
 import type { SourceId } from '@radar/shared';
 import { AZURE_API_URL } from './azure.js';
 import { FABRIC_HOME, fabricItemsUrl } from './fabric.js';
-import { GITHUB_FEED, WINDOWS_INSIDER_FEED } from './feeds.js';
+import { GITHUB_FEED, GRAPH_FEED, WINDOWS_INSIDER_FEED } from './feeds.js';
 import { ADAPTERS } from './index.js';
-import { EDGE_PAGES, LEARN_PAGES, type LearnPage } from './learn.js';
+import { EDGE_PAGES, LEARN_PAGES, LIFECYCLE_PAGES, type LearnPage } from './learn.js';
 import { M365_API_URL } from './m365.js';
 import { GRAPH_MESSAGES } from './messageCenter.js';
 
@@ -13,10 +13,15 @@ export interface Endpoint {
   url: string;
 }
 
+const LEARN_LABELS: Record<string, string> = {
+  'intune-in-development': 'Microsoft Intune (in development)',
+  'm365-copilot': 'Microsoft 365 Copilot release notes',
+  'windows-deprecated': 'Windows deprecated features',
+  'azure-devops': 'Azure DevOps features timeline',
+};
+
 const learnEndpoint = (p: LearnPage): Endpoint => ({
-  label: p.key.endsWith('in-development')
-    ? `${p.products.join(', ')} (in development)`
-    : p.products.join(', '),
+  label: LEARN_LABELS[p.key] ?? p.products.join(', '),
   url: p.url,
 });
 
@@ -32,6 +37,8 @@ export const SOURCE_ENDPOINTS: Record<SourceId, Endpoint[]> = {
   edge: EDGE_PAGES.map((p) => ({ label: 'Edge Beta channel release notes', url: p.url })),
   'windows-insider': [{ label: 'Blog RSS feed', url: WINDOWS_INSIDER_FEED }],
   github: [{ label: 'Changelog RSS feed', url: GITHUB_FEED }],
+  lifecycle: LIFECYCLE_PAGES.map((p) => ({ label: `Ending support in ${p.key.slice(4)}`, url: p.url })),
+  graph: [{ label: 'Changelog RSS feed', url: GRAPH_FEED }],
   'message-center': [{ label: 'Graph: service announcement messages', url: GRAPH_MESSAGES }],
 };
 

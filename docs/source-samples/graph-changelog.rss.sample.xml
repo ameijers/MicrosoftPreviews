@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss
+  version="2.0">
+  <channel xmlns:atom="http://www.w3.org/2005/Atom">
+    <title>Microsoft Graph Changelog</title>
+    <link>https://graph.office.net/en-us/graph/changelog/rss</link>
+    <description>Microsoft Graph Changelog Rss Feed</description>
+    <lastBuildDate>Mon, 07 Dec 2026 20:28:49 Z</lastBuildDate>
+    <atom:link
+      href="https://graph.office.net/en-us/graph/changelog/rss"
+      rel="self"
+      type="application/rss+xml" />
+    <item>
+      <guid
+        isPermaLink="false">c6197f99-8ff1-4470-8b36-7a81d1bd07e2beta</guid>
+      <category>Prod</category>
+      <category>beta</category>
+      <title>Identity and access</title>
+      <description>&lt;div&gt;Added the &lt;b&gt;resourceQuotaType&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;resourceQuota&lt;/b&gt; resource type for the &lt;b&gt;resourceQuotas&lt;/b&gt; property on the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/organization?view=graph-rest-beta"&gt;organization&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;resourceQuotas&lt;/b&gt; property to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/organization?view=graph-rest-beta"&gt;organization&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Tue, 10 Nov 2026 18:00:25 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">66a9c6d9-9282-4e44-b0bb-ce93fe1c7adabeta</guid>
+      <category>Prod</category>
+      <category>beta</category>
+      <title>Security</title>
+      <description>&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/contentmanagementroot?view=graph-rest-beta"&gt;contentManagementRoot&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;contentManagement&lt;/b&gt; relationship to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security?view=graph-rest-beta"&gt;security&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;repositories&lt;/b&gt; relationship to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/contentmanagementroot?view=graph-rest-beta"&gt;contentManagementRoot&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;deploymentScopeType&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;repositoryContentType&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;repositoryDeploymentFetchStatus&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;repositoryDeploymentResult&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;repositoryDeploymentState&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;repositoryPullRequestState&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;repositoryType&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-deploymentidentity?view=graph-rest-beta"&gt;deploymentIdentity&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-deploymentscope?view=graph-rest-beta"&gt;deploymentScope&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-discoveredrepository?view=graph-rest-beta"&gt;discoveredRepository&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-managedidentitydeploymentidentity?view=graph-rest-beta"&gt;managedIdentityDeploymentIdentity&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositoryaccesscredential?view=graph-rest-beta"&gt;repositoryAccessCredential&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositorydeployment?view=graph-rest-beta"&gt;repositoryDeployment&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositorydeploymentinfo?view=graph-rest-beta"&gt;repositoryDeploymentInfo&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositorydisconnectresult?view=graph-rest-beta"&gt;repositoryDisconnectResult&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositoryoauthcredential?view=graph-rest-beta"&gt;repositoryOAuthCredential&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositorypatcredential?view=graph-rest-beta"&gt;repositoryPatCredential&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositorypullrequest?view=graph-rest-beta"&gt;repositoryPullRequest&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositoryserviceprincipal?view=graph-rest-beta"&gt;repositoryServicePrincipal&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositorysettings?view=graph-rest-beta"&gt;repositorySettings&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-repositoryworkloadidentityfederation?view=graph-rest-beta"&gt;repositoryWorkloadIdentityFederation&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-serviceprincipaldeploymentidentity?view=graph-rest-beta"&gt;servicePrincipalDeploymentIdentity&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-systemdata?view=graph-rest-beta"&gt;systemData&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentmanagementrepository?view=graph-rest-beta"&gt;contentManagementRepository&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/contentmanagementroot-list-repositories?view=graph-rest-beta"&gt;List repositories&lt;/a&gt; method to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/contentmanagementroot?view=graph-rest-beta"&gt;contentManagementRoot&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/security-contentmanagement-contentmanagementrepository-get?view=graph-rest-beta"&gt;Get contentManagementRepository&lt;/a&gt; method to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentmanagementrepository?view=graph-rest-beta"&gt;contentManagementRepository&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/security-contentmanagement-contentmanagementrepository-connect?view=graph-rest-beta"&gt;connect&lt;/a&gt; method to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentmanagementrepository?view=graph-rest-beta"&gt;contentManagementRepository&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/security-contentmanagement-contentmanagementrepository-disconnect?view=graph-rest-beta"&gt;disconnect&lt;/a&gt; method to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentmanagementrepository?view=graph-rest-beta"&gt;contentManagementRepository&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/security-contentmanagement-contentmanagementrepository-discoveravailablerepositories?view=graph-rest-beta"&gt;discoverAvailableRepositories&lt;/a&gt; method to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentmanagementrepository?view=graph-rest-beta"&gt;contentManagementRepository&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/security-contentmanagement-contentmanagementrepository-modify?view=graph-rest-beta"&gt;modify&lt;/a&gt; method to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-contentmanagement-contentmanagementrepository?view=graph-rest-beta"&gt;contentManagementRepository&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Mon, 09 Nov 2026 21:42:50 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">b34c1b18-d201-4c79-85d9-0216d14edb42v1.0</guid>
+      <category>Prod</category>
+      <category>v1.0</category>
+      <title>Security</title>
+      <description>&lt;div&gt;Added the &lt;b&gt;copyToClipboard&lt;/b&gt; member to the &lt;b&gt;userActivityType&lt;/b&gt; enumeration used by the &lt;b&gt;activity&lt;/b&gt; property of &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/activitymetadata?view=graph-rest-v1.0"&gt;activityMetadata&lt;/a&gt;.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;pasteFromClipboard&lt;/b&gt; member to the &lt;b&gt;userActivityType&lt;/b&gt; enumeration used by the &lt;b&gt;activity&lt;/b&gt; property of &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/activitymetadata?view=graph-rest-v1.0"&gt;activityMetadata&lt;/a&gt;.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;print&lt;/b&gt; member to the &lt;b&gt;userActivityType&lt;/b&gt; enumeration used by the &lt;b&gt;activity&lt;/b&gt; property of &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/activitymetadata?view=graph-rest-v1.0"&gt;activityMetadata&lt;/a&gt;.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;accessDebugTools&lt;/b&gt; member to the &lt;b&gt;userActivityType&lt;/b&gt; enumeration used by the &lt;b&gt;activity&lt;/b&gt; property of &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/activitymetadata?view=graph-rest-v1.0"&gt;activityMetadata&lt;/a&gt;.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;copyToClipboard&lt;/b&gt; member to the &lt;b&gt;userActivityTypes&lt;/b&gt; enumeration used by the &lt;b&gt;activities&lt;/b&gt; property of &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/policyscopebase?view=graph-rest-v1.0"&gt;policyScopeBase&lt;/a&gt;.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;pasteFromClipboard&lt;/b&gt; member to the &lt;b&gt;userActivityTypes&lt;/b&gt; enumeration used by the &lt;b&gt;activities&lt;/b&gt; property of &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/policyscopebase?view=graph-rest-v1.0"&gt;policyScopeBase&lt;/a&gt;.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;print&lt;/b&gt; member to the &lt;b&gt;userActivityTypes&lt;/b&gt; enumeration used by the &lt;b&gt;activities&lt;/b&gt; property of &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/policyscopebase?view=graph-rest-v1.0"&gt;policyScopeBase&lt;/a&gt;.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;accessDebugTools&lt;/b&gt; member to the &lt;b&gt;userActivityTypes&lt;/b&gt; enumeration used by the &lt;b&gt;activities&lt;/b&gt; property of &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/policyscopebase?view=graph-rest-v1.0"&gt;policyScopeBase&lt;/a&gt;.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Fri, 06 Nov 2026 16:27:44 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">7de11fcc-a1c4-40a6-ad4e-705c5a3c4591beta</guid>
+      <category>Prod</category>
+      <category>beta</category>
+      <title>Mail</title>
+      <description>&lt;div&gt;Changed the &lt;b&gt;IsMessageMoveRequested&lt;/b&gt; parameter from required to optional in the &lt;a href="https://learn.microsoft.com/en-us/graph/api/message-reportmessage?view=graph-rest-beta"&gt;reportMessage&lt;/a&gt; method.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Thu, 05 Nov 2026 19:30:26 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">cf5caede-e8d4-4301-96dd-7407dad1910abeta</guid>
+      <category>Prod</category>
+      <category>beta</category>
+      <title>Security</title>
+      <description>&lt;div&gt;Added the &lt;b&gt;classificationGradingJobResponse&lt;/b&gt; resource type for classification grading results.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;classificationGradingContentLocation&lt;/b&gt; complex type with the optional &lt;b&gt;contextText&lt;/b&gt; property for matched text and surrounding document context.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Wed, 04 Nov 2026 22:20:31 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">ea7e5144-6f0f-4b76-bef3-bfe738195dbebeta</guid>
+      <category>Prod</category>
+      <category>beta</category>
+      <title>Identity and access</title>
+      <description>&lt;div&gt;Added the &lt;b&gt;httpRequestMethod&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;sessionType&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringaction?view=graph-rest-beta"&gt;webFilteringAction&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringactionallow?view=graph-rest-beta"&gt;webFilteringActionAllow&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringactionblock?view=graph-rest-beta"&gt;webFilteringActionBlock&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringdestinationmatching?view=graph-rest-beta"&gt;webFilteringDestinationMatching&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringdestinationtarget?view=graph-rest-beta"&gt;webFilteringDestinationTarget&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringmatchingconditions?view=graph-rest-beta"&gt;webFilteringMatchingConditions&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringpolicysettings?view=graph-rest-beta"&gt;webFilteringPolicySettings&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringrulesettings?view=graph-rest-beta"&gt;webFilteringRuleSettings&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringsourcematching?view=graph-rest-beta"&gt;webFilteringSourceMatching&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringurldestination?view=graph-rest-beta"&gt;webFilteringUrlDestination&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringwebcategorydestination?view=graph-rest-beta"&gt;webFilteringWebCategoryDestination&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;webFilteringPolicies&lt;/b&gt; relationship to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-networkaccessroot?view=graph-rest-beta"&gt;networkAccessRoot&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringpolicy?view=graph-rest-beta"&gt;webFilteringPolicy&lt;/a&gt; resource and its associated methods.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringpolicylink?view=graph-rest-beta"&gt;webFilteringPolicyLink&lt;/a&gt; resource and its associated methods.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-webfilteringrule?view=graph-rest-beta"&gt;webFilteringRule&lt;/a&gt; resource and its associated methods.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Wed, 04 Nov 2026 00:57:20 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">23dd3cbd-480c-45fe-960a-6fcb6f7201e0beta</guid>
+      <category>Prod</category>
+      <category>beta</category>
+      <title>Security</title>
+      <description>&lt;div&gt;Added the &lt;b&gt;eventGroupingKind&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;eventGroupingKind&lt;/b&gt; property to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-alerttemplate?view=graph-rest-beta"&gt;alertTemplate&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;lookback&lt;/b&gt; property to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/security-ruleschedule?view=graph-rest-beta"&gt;ruleSchedule&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">c5505436-7a8f-47c6-92a5-5486c9f53ed6v1.0</guid>
+      <category>Prod</category>
+      <category>v1.0</category>
+      <title>Mail</title>
+      <description>&lt;div&gt;Added the &lt;b&gt;reportAction&lt;/b&gt; enumeration type.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/message-reportmessage?view=graph-rest-1.0"&gt;reportMessage&lt;/a&gt; method to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/message?view=graph-rest-1.0"&gt;message&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Mon, 02 Nov 2026 17:11:32 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">717e1a64-213c-442e-9cf7-008f21c0d47cbeta</guid>
+      <category>Prod</category>
+      <category>beta</category>
+      <title>Files</title>
+      <description>&lt;div&gt;Deprecated the &lt;b&gt;viewer&lt;/b&gt; parameter on the &lt;a href="https://learn.microsoft.com/en-us/graph/api/driveitem-preview?view=graph-rest-beta"&gt;preview&lt;/a&gt; method. The parameter will be removed on September 28, 2026. Call &lt;b&gt;preview&lt;/b&gt; without this parameter.&lt;/div&gt;&#xD;
+&lt;div&gt;Deprecated the &lt;b&gt;chromeless&lt;/b&gt; parameter on the &lt;a href="https://learn.microsoft.com/en-us/graph/api/driveitem-preview?view=graph-rest-beta"&gt;preview&lt;/a&gt; method. The parameter will be removed on September 28, 2026. Call &lt;b&gt;preview&lt;/b&gt; without this parameter.&lt;/div&gt;&#xD;
+&lt;div&gt;Deprecated the &lt;b&gt;allowEdit&lt;/b&gt; parameter on the &lt;a href="https://learn.microsoft.com/en-us/graph/api/driveitem-preview?view=graph-rest-beta"&gt;preview&lt;/a&gt; method. The parameter will be removed on September 28, 2026. Call &lt;b&gt;preview&lt;/b&gt; without this parameter.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Tue, 15 Sep 2026 02:02:54 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">721aca61-943c-4876-ad1f-063720d75265beta</guid>
+      <category>Review</category>
+      <category>beta</category>
+      <title>Cloud communications</title>
+      <description>&lt;div&gt;Added the &lt;b&gt;capacity&lt;/b&gt; property to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/virtualEventtownhall?view=graph-rest-beta"&gt;town hall&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+&lt;div&gt;Added the &lt;b&gt;capacity&lt;/b&gt; property to the &lt;a href="https://learn.microsoft.com/en-us/graph/api/resources/virtualEventSession?view=graph-rest-beta"&gt;virtualEventSession&lt;/a&gt; resource.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Fri, 22 May 2026 00:27:39 Z</pubDate>
+    </item>
+    <item>
+      <guid
+        isPermaLink="false">7f1afeea-1c73-4e84-af08-8c9cd0fe27d5v1.0</guid>
+      <category>prd</category>
+      <category>v1.0</category>
+      <title>Notes</title>
+      <description>&lt;div&gt;Added the &lt;a href="https://learn.microsoft.com/en-us/graph/api/notebook-getnotebookfromweburl?view=graph-rest-1.0"&gt;getNotebookFromWebUrl&lt;/a&gt; method.&lt;/div&gt;&#xD;
+</description>
+      <pubDate>Fri, 01 Feb 2019 00:00:00 Z</pubDate>
+    </item>
+  </channel>
+</rss>

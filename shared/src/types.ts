@@ -12,6 +12,8 @@ export type SourceId =
   | 'windows-insider'
   | 'github'
   | 'edge'
+  | 'lifecycle' // Microsoft Lifecycle "Ending support in <year>" pages
+  | 'graph' // Microsoft Graph changelog (RSS)
   | 'message-center'; // optional, tenant-specific (Graph), off by default
 
 export type Stage =

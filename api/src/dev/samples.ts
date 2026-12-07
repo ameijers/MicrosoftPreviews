@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { SourceId } from '@radar/shared';
 import { parseFabricJson } from '../adapters/fabric.js';
-import { EDGE_PAGES, LEARN_PAGES } from '../adapters/learn.js';
+import { EDGE_PAGES, LEARN_PAGES, LIFECYCLE_PAGES } from '../adapters/learn.js';
 import type { SourceAdapter } from '../adapters/types.js';
 
 const SAMPLES = new URL('../../../docs/source-samples/', import.meta.url);
@@ -29,6 +29,15 @@ export const SAMPLE_RAW: Partial<Record<SourceId, () => unknown>> = {
   }),
   'windows-insider': () => readSample('windows-insider.rss.sample.xml'),
   github: () => [readSample('github-changelog.rss.sample.xml')],
+  // The samples are the 2026 and 2027 pages, whatever this year's page keys are.
+  lifecycle: () => ({
+    pages: LIFECYCLE_PAGES.map((p, i) => ({
+      key: p.key,
+      url: p.url,
+      html: readSample(`lifecycle-end-of-support-${2026 + i}.sample.html`),
+    })),
+  }),
+  graph: () => readSample('graph-changelog.rss.sample.xml'),
 };
 
 export const LEARN_SAMPLE_FILES: Record<string, string> = {
@@ -41,6 +50,9 @@ export const LEARN_SAMPLE_FILES: Record<string, string> = {
   'copilot-studio': 'learn-copilot-studio-whats-new.sample.html',
   fabric: 'learn-fabric-whats-new.sample.html',
   'edge-beta': 'learn-edge-beta-relnotes.sample.html',
+  'm365-copilot': 'learn-m365-copilot-release-notes.sample.html',
+  'windows-deprecated': 'learn-windows-deprecated.sample.html',
+  'azure-devops': 'learn-azure-devops-timeline.sample.html',
 };
 
 /** Wraps adapters so fetch() returns the saved sample instead of calling the source. */

@@ -500,16 +500,18 @@ endpoints.
 
 ## Sources
 
-| Source                     | Id                | What becomes an item                                                                      |
-| -------------------------- | ----------------- | ----------------------------------------------------------------------------------------- |
-| Microsoft Copilot Roadmap  | `m365`            | Every roadmap item (M365, Dynamics 365, Power Platform, Security…)                        |
-| Azure Updates              | `azure`           | Every update                                                                              |
-| Fabric roadmap             | `fabric`          | Every feature (preview and GA rows merged)                                                |
-| Microsoft Learn What's new | `learn`           | Entra, Intune (+ in development), Defender XDR, Purview, Sentinel, Copilot Studio, Fabric |
-| Edge Beta release notes    | `edge`            | Feature updates and announcements                                                         |
-| Windows Insider blog       | `windows-insider` | Feature posts (not the weekly build posts)                                                |
-| GitHub changelog           | `github`          | Every post                                                                                |
-| Message Center (optional)  | `message-center`  | Your tenant's posts, via Microsoft Graph; off by default                                  |
+| Source                     | Id                | What becomes an item                                                                                                                                                                                                     |
+| -------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Microsoft Copilot Roadmap  | `m365`            | Every roadmap item (M365, Dynamics 365, Power Platform, Security…)                                                                                                                                                       |
+| Azure Updates              | `azure`           | Every update                                                                                                                                                                                                             |
+| Fabric roadmap             | `fabric`          | Every feature (preview and GA rows merged)                                                                                                                                                                               |
+| Microsoft Learn What's new | `learn`           | Entra, Intune (+ in development), Defender XDR, Purview, Sentinel, Copilot Studio, Fabric; Microsoft 365 Copilot release notes (those without a roadmap ID); Windows deprecated features; Azure DevOps features timeline |
+| Edge Beta release notes    | `edge`            | Feature updates and announcements                                                                                                                                                                                        |
+| Windows Insider blog       | `windows-insider` | Feature posts (not the weekly build posts)                                                                                                                                                                               |
+| GitHub changelog           | `github`          | Every post                                                                                                                                                                                                               |
+| Microsoft Lifecycle        | `lifecycle`       | Each product on this year's and next year's "Ending support" pages, with its date                                                                                                                                        |
+| Microsoft Graph changelog  | `graph`           | Each API change entry of the last 12 months (beta = preview, v1.0 = GA)                                                                                                                                                  |
+| Message Center (optional)  | `message-center`  | Your tenant's posts, via Microsoft Graph; off by default                                                                                                                                                                 |
 
 [`docs/sources.md`](docs/sources.md) covers each source in detail: URLs, formats, quirks, stage and date
 mapping, and where the implementation differs from the spec.

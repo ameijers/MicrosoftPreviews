@@ -262,14 +262,15 @@ test('relations 3D: fly to, travel, path, neighbourhood and camera controls', as
   // Layout: how many features are drawn, spacing, and auto-rotate; all kept in this browser.
   const legend = page.locator('.rel-legend');
   await page.getByRole('group', { name: 'Features drawn' }).getByRole('button', { name: '150' }).click();
-  await expect(legend).toContainText('150 of');
+  // 150, plus the selected feature and its closest neighbours when they aren't among them.
+  await expect(legend).toContainText(/· 1[56]\d of /);
   await page.getByRole('slider', { name: /Spacing/ }).fill('2.5');
   const rotate = page.getByRole('checkbox', { name: 'Auto-rotate the map' });
   await rotate.uncheck();
   await expect(page.getByRole('button', { name: 'Auto-orbit' })).toHaveAttribute('aria-pressed', 'false');
   await page.reload();
   await expect(rotate).not.toBeChecked();
-  await expect(legend).toContainText('150 of');
+  await expect(legend).toContainText(/· 1[56]\d of /);
   await expect(page.getByRole('slider', { name: /Spacing/ })).toHaveValue('2.5');
   await page.getByRole('button', { name: 'Auto-orbit' }).click();
   await expect(rotate).toBeChecked();

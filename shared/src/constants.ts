@@ -77,7 +77,7 @@ export const SOURCES: Record<
     label: "Microsoft Learn — What's new",
     homepage: 'https://learn.microsoft.com/',
     description:
-      'The "What\'s new" pages on Microsoft Learn for security, management and data products. They cover previews that the roadmaps don\'t list.',
+      'Pages on Microsoft Learn: "What\'s new" for security, management and data products, the Microsoft 365 Copilot release notes, the Windows deprecated features and the Azure DevOps features timeline. They cover previews, releases and deprecations that the roadmaps don\'t list.',
     method: 'html',
   },
   'windows-insider': {
@@ -99,6 +99,20 @@ export const SOURCES: Record<
     description:
       'Release notes for the Microsoft Edge Beta channel: features coming to the next Edge version.',
     method: 'html',
+  },
+  lifecycle: {
+    label: 'Microsoft Lifecycle',
+    homepage: 'https://learn.microsoft.com/lifecycle/',
+    description:
+      'The Microsoft Lifecycle "Ending support" pages for this year and next: products and versions that retire or reach the end of support, with the date.',
+    method: 'html',
+  },
+  graph: {
+    label: 'Microsoft Graph changelog',
+    homepage: 'https://developer.microsoft.com/graph/changelog',
+    description:
+      'Changes to the Microsoft Graph API in the last 12 months: new resources and methods in beta (preview) and v1.0 (GA), and deprecations.',
+    method: 'rss',
   },
   'message-center': {
     label: 'Message Center (your tenant)',

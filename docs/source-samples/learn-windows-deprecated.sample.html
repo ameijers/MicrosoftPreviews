@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="ms.date" content="2026-12-01T00:00:00Z" >
+<meta name="updated_at" content="2026-12-02T21:37:00Z" >
+<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/windows-docs-pr/blob/live/windows/whats-new/deprecated-features.md" >
+</head><body>
+<main id="main" role="main" lang="en-us">
+<div class="content"><p>Each version of Windows client adds new features and functionality. Occasionally, new versions also remove features and functionality, often because they added a newer option. This article provides details about the features and functionalities that are no longer being developed in Windows client. For more information about features that were removed, see <a href="removed-features" data-linktype="relative-path">Windows features removed</a>.</p>
+<ul>
+<li>To understand the distinction between <em>deprecation</em> and <em>removal</em>, see <a href="feature-lifecycle" data-linktype="relative-path">Windows client features lifecycle</a>.</li>
+<li>For more information about how deprecation fits into the Windows lifecycle, see <a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/deprecation-what-it-means-in-the-windows-lifecycle/4372457" data-linktype="external">Deprecation: What it means in the Windows lifecycle</a>.</li>
+<li>For more information about features removed on upgrade to Windows 11 from Windows 10, see <a href="https://www.microsoft.com/windows/windows-11-specifications#table3" data-linktype="external">Feature deprecations and removals</a>.</li>
+</ul>
+<p>The features in this article are no longer being actively developed, and might be removed in a future update. Some features were replaced with other features or functionality and some are now available from other sources.</p>
+<div class="TIP">
+<p>Tip</p>
+<p>You can use RSS to be notified when this page is updated. For example, the following RSS link includes this article:</p>
+<pre><code class="lang-url">https://learn.microsoft.com/api/search/rss?search=%22details+about+the+features+and+functionalities+that+are+no+longer+being+developed+in+Windows%22&amp;locale=en-us&amp;%24filter=%28category+eq+%27Documentation%27%29
+</code></pre>
+<p>This example includes the <code>&amp;locale=en-us</code> variable. The <code>locale</code> variable is required, but you can change it to another supported locale. For example, <code>&amp;locale=ja-jp</code>.</p>
+<p>For more information on using RSS for notifications, see <a href="/en-us/mem/use-docs#notifications" data-linktype="absolute-path">How to use the docs</a> in the Intune documentation.</p>
+</div>
+<h2 id="deprecated-features">Deprecated features</h2>
+<p><strong>The following list is subject to change and might not include every affected feature or functionality.</strong></p>
+<div class="NOTE">
+<p>Note</p>
+<p>If you have feedback about the proposed replacement of any of these features, you can use the <a href="https://support.microsoft.com/windows/send-feedback-to-microsoft-with-the-feedback-hub-app-f59187f8-8739-22d6-ba93-f66612949332" data-linktype="external">Feedback Hub app</a>.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Details and mitigation</th>
+<th>Deprecation announced</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEEE 1394 (FireWire) driver stack</td>
+<td>The Windows IEEE 1394 driver stack is deprecated and is no longer being actively developed. For new hardware designs, use a supported alternative interface that meets your device requirements. This announcement does not remove the driver or disable existing IEEE 1394 devices.</td>
+<td>December 1, 2026</td>
+</tr>
+<tr>
+<td>USB Type-C Port Controller Interface class extension (UcmTcpciCx)</td>
+<td>The USB Type-C Port Controller Interface class extension, <code>UcmTcpciCx.sys</code>, is deprecated and is no longer being actively developed. For new system designs, use the <a href="/en-us/windows-hardware/drivers/usbcon/ucsi" data-linktype="absolute-path">USB Type-C Connector System Software Interface (UCSI)</a>. ACPI-based UCSI designs use the Windows-provided <code>UcmUcsiCx.sys</code> and <code>UcmUcsiAcpiClient.sys</code> drivers. Moving to UCSI requires a compatible hardware and firmware implementation; it is not a driver-only replacement. This deprecation does not apply to USB Type-C or USB Power Delivery as a whole.</td>
+<td>December 1, 2026</td>
+</tr>
+<tr>
+<td>ChipIdea USB function controller driver (UfxChipidea)</td>
+<td>The Windows-provided ChipIdea USB function controller driver, <code>UfxChipidea.sys</code>, is deprecated and is no longer being actively developed. Do not use this driver for new hardware designs. This deprecation applies only to the ChipIdea controller driver.</td>
+<td>December 1, 2026</td>
+</tr>
+<tr>
+<td>Legacy USB host controller drivers (EHCI, OHCI, and UHCI)</td>
+<td>This announcement does not remove USB support or deprecate USB ports or USB peripheral devices, including USB 1.x and USB 2.0 devices. Only the Windows drivers for EHCI, OHCI, and UHCI host controllers are deprecated and are no longer being actively developed. This announcement does not remove these drivers or Windows support for existing EHCI, OHCI, or UHCI controllers. On modern PCs that use xHCI controllers, USB 1.x and USB 2.0 devices connect through xHCI and use the <a href="/en-us/windows-hardware/drivers/usbcon/usb-3-0-driver-stack-architecture" data-linktype="absolute-path">Windows xHCI driver stack</a>, not these legacy controllers or their drivers. New system designs should use xHCI-compatible controllers and the Windows xHCI driver stack.</td>
+<td>December 1, 2026</td>
+</tr>
+<tr>
+<td>Serial framework extension version 1 (SerCx)</td>
+<td>Version 1 of the serial framework extension (SerCx) is deprecated and is no longer being actively developed. New serial controller drivers should use <a href="/en-us/windows-hardware/drivers/serports/using-version-2-of-the-serial-framework-extension" data-linktype="absolute-path">version 2 of the serial framework extension (SerCx2)</a>.</td>
+<td>December 1, 2026</td>
+</tr>
+<tr>
+<td>MTP over Bluetooth</td>
+<td>MTP over Bluetooth is deprecated and might be removed in a future release of Windows. This deprecation applies to applications that use Media Transfer Protocol (MTP) over a Bluetooth connection to manage files on a compatible device. You can continue using MTP over USB to manage files on your media devices.</td>
+<td>November 2026</td>
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<tr>
+<td>IPsec Task Offload</td>
+<td><a href="/en-us/windows-hardware/drivers/network/task-offload" data-linktype="absolute-path">IPsec Task Offload</a> versions 1 and 2 are no longer being developed and shouldn't be used.</td>
+<td>1703</td>
+</tr>
+<tr>
+<td><code>wusa.exe /uninstall /kb:####### /quiet</code></td>
+<td>The <code>wusa</code> tool usage to quietly uninstall an update is deprecated. The uninstall command with <code>/quiet</code> switch fails with event ID 8 in the Setup event log. Uninstalling updates quietly could be a security risk because malicious software could quietly uninstall an update in the background without user intervention.</td>
+<td>1507 <br> Applies to Windows Server 2016 and Windows Server 2019.</td>
+</tr>
+</tbody>
+</table>
+
+<!-- trimmed -->
+</div>
+</main>
+</body></html>

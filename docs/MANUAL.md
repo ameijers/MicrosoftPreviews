@@ -27,15 +27,17 @@ This manual is for people using the site. To install or run it yourself, see the
 
 Everything comes from public Microsoft sources. Nothing needs a sign-in, and nothing is added by hand.
 
-| Source                     | What it contributes                                                               |
-| -------------------------- | --------------------------------------------------------------------------------- |
-| Microsoft Copilot Roadmap  | The Microsoft 365 roadmap: Microsoft 365, Dynamics 365, Power Platform, Security… |
-| Azure Updates              | Azure previews, general availability and retirements                              |
-| Fabric roadmap             | Microsoft Fabric features, planned and released                                   |
-| Microsoft Learn What's new | Entra, Intune, Defender XDR, Purview, Sentinel, Copilot Studio and Fabric         |
-| Edge Beta release notes    | Microsoft Edge features and announcements                                         |
-| Windows Insider blog       | Windows features being tested with Insiders                                       |
-| GitHub changelog           | GitHub features and changes                                                       |
+| Source                    | What it contributes                                                                                                                                                                                |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Microsoft Copilot Roadmap | The Microsoft 365 roadmap: Microsoft 365, Dynamics 365, Power Platform, Security…                                                                                                                  |
+| Azure Updates             | Azure previews, general availability and retirements                                                                                                                                               |
+| Fabric roadmap            | Microsoft Fabric features, planned and released                                                                                                                                                    |
+| Microsoft Learn           | What's new for Entra, Intune, Defender XDR, Purview, Sentinel, Copilot Studio and Fabric; the Microsoft 365 Copilot release notes; Windows deprecated features; the Azure DevOps features timeline |
+| Edge Beta release notes   | Microsoft Edge features and announcements                                                                                                                                                          |
+| Windows Insider blog      | Windows features being tested with Insiders                                                                                                                                                        |
+| GitHub changelog          | GitHub features and changes                                                                                                                                                                        |
+| Microsoft Lifecycle       | Products and versions that retire or reach the end of support this year and next                                                                                                                   |
+| Microsoft Graph changelog | Changes to the Microsoft Graph API in the last 12 months                                                                                                                                           |
 
 Each feature also gets **related content**: Microsoft Learn documentation and training, Microsoft code
 samples, Microsoft DevBlogs posts, GitHub repositories and answered Stack Overflow questions. Each link

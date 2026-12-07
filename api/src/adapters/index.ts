@@ -4,8 +4,8 @@ import type { SourceId } from '@radar/shared';
 import type { Config } from '../config.js';
 import { azureAdapter } from './azure.js';
 import { fabricAdapter } from './fabric.js';
-import { githubAdapter, windowsInsiderAdapter } from './feeds.js';
-import { edgeAdapter, learnAdapter } from './learn.js';
+import { githubAdapter, graphAdapter, windowsInsiderAdapter } from './feeds.js';
+import { edgeAdapter, learnAdapter, lifecycleAdapter } from './learn.js';
 import { m365Adapter } from './m365.js';
 import { createMessageCenterAdapter } from './messageCenter.js';
 import type { SourceAdapter } from './types.js';
@@ -19,6 +19,8 @@ export const ADAPTERS: Partial<Record<SourceId, SourceAdapter>> = {
   edge: edgeAdapter as SourceAdapter,
   'windows-insider': windowsInsiderAdapter as SourceAdapter,
   github: githubAdapter as SourceAdapter,
+  lifecycle: lifecycleAdapter as SourceAdapter,
+  graph: graphAdapter as SourceAdapter,
 };
 
 /** The adapters to run for this configuration; feature-flagged sources are added when enabled. */
@@ -41,7 +43,9 @@ export {
   edgeAdapter,
   fabricAdapter,
   githubAdapter,
+  graphAdapter,
   learnAdapter,
+  lifecycleAdapter,
   m365Adapter,
   windowsInsiderAdapter,
 };
