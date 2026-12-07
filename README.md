@@ -3,14 +3,16 @@
 Preview Radar collects what Microsoft is previewing, rolling out, releasing and retiring (private and
 public previews, rollouts, general availability and retirement dates) from public Microsoft sources. It
 shows them quarter by quarter, side by side, on a timeline, grouped into topics and as a map of features
-that read alike, with
-"how to get access" guidance and related documentation, samples and articles for each feature.
+that read alike, with "how to get access" guidance and related documentation, samples and articles for
+each feature. A small language model that runs inside the Functions app reads every feature, so the
+radar can tell which features are about the same thing; no text is sent to an AI service.
 
 - **Using the site:** see the [user manual](docs/MANUAL.md): the views (with screenshots), filters,
   when data is refreshed, and questions.
 - **Running it yourself:** read on. This README is for developers and operators.
 
-Live: <https://purple-sky-0240b2b0f.3.azurestaticapps.net>
+Live: <https://microsoftpreviewradar.promethean.academy> (also at
+<https://purple-sky-0240b2b0f.3.azurestaticapps.net>)
 
 ![Preview Radar, Relations view: the features that read most like the selected one, with why each is linked](docs/images/relations.png)
 
@@ -19,12 +21,14 @@ Live: <https://purple-sky-0240b2b0f.3.azurestaticapps.net>
 - [Quick start (local)](#quick-start-local)
 - [Components](#components)
 - [Architecture](#architecture)
+- [The language model in the Functions app](#the-language-model-in-the-functions-app)
 - [Refresh schedule](#refresh-schedule)
 - [Other local setups](#other-local-setups)
 - [Deploy to Azure](#deploy-to-azure)
 - [Configuration](#configuration)
 - [Commands](#commands)
 - [Repository layout](#repository-layout)
+- [HTTP API](#http-api)
 - [Sources](#sources)
 - [How the features work](#how-the-features-work)
 - [Data model](#data-model)
@@ -40,7 +44,8 @@ git clone https://github.com/ameijers/MicrosoftPreviews.git
 cd MicrosoftPreviews
 npm install
 
-# 1. Download the embedding model for the 3D map (~23 MB, into api/models/, gitignored)
+# 1. Download the language model (~23 MB, into api/models/, gitignored). It finds similar features,
+#    topics and related content; see "The language model in the Functions app".
 npm run fetch:model
 
 # 2. Fill a local store with real data (.data/store.json). The first run takes several minutes:
@@ -92,7 +97,8 @@ An npm workspaces monorepo in TypeScript (~6.0):
 | Tooling                | esbuild (bundles the Functions app), ESLint 10, Prettier 3, Vitest 5 (unit), Playwright 1.65 with axe-core (end-to-end and accessibility), tsx                         |
 | Infrastructure         | Bicep, Azure Developer CLI (`azure.yaml`), GitHub Actions (`.github/workflows/`)                                                                                       |
 
-No third-party AI service is called: the embedding model runs inside the Functions app. The optional
+No third-party AI service is called: the language model runs inside the Functions app (see
+[The language model in the Functions app](#the-language-model-in-the-functions-app)). The optional
 Azure OpenAI enrichment is off by default.
 
 ## Architecture
@@ -127,6 +133,146 @@ linked to the Static Web App as its backend. Linked backends need the SWA **Stan
 - Optional secrets live in Key Vault and are referenced from app settings, never stored in the repo.
 - HTML from sources is sanitised twice: with sanitize-html when it's ingested, and with DOMPurify before
   it's shown.
+
+## The language model in the Functions app
+
+The radar needs to know which features are about the same thing: for **similar features**, the
+**Relations** view, **topics**, the **3D map**, and to decide whether a documentation page or blog post
+found by search is really about a feature. It does this with a small language model that runs inside
+the Functions app, in the same process as the rest of the code.
+
+### What kind of model it is
+
+It is [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), a
+_sentence-embedding_ model from the sentence-transformers project, in the ONNX export published as
+[`Xenova/all-MiniLM-L6-v2`](https://huggingface.co/Xenova/all-MiniLM-L6-v2):
+
+| Property     | Value                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| Architecture | A 6-layer transformer (a distilled BERT, MiniLM), about 22 million parameters                  |
+| Output       | 384 numbers per text (an _embedding_)                                                          |
+| Input        | English text, up to 256 word pieces; longer text is cut                                        |
+| File         | `onnx/model_quantized.onnx` (8-bit weights), plus `tokenizer.json` and `tokenizer_config.json` |
+| Size         | About 23 MB in the deployment package                                                          |
+| Licence      | Apache 2.0                                                                                     |
+
+It is **not a generative model** like GPT. It doesn't write text, answer questions or summarise. It
+reads a text and returns a list of 384 numbers that stands for its meaning: texts about the same thing
+get similar numbers, even when they share few words. "Restore deleted Teams chats" and "Recover
+messages removed from a Microsoft Teams conversation" score 75% alike; "Restore deleted Teams chats"
+and "Immutable vaults for Azure Backup" score 11%. Comparing those numbers is all the radar does with
+it.
+
+Why this model and not a cloud service:
+
+- **No cost per call, no keys, no quotas.** The work runs on the Functions app's own CPU.
+- **No data leaves the app.** Feature text is never sent to an outside service.
+- **Same input, same output.** The model is fixed, so a feature that doesn't change keeps its
+  vector, and runs can be compared.
+- **Small and fast enough:** embedding all ~15,000 features takes about 15 minutes on one CPU core;
+  a normal 6-hourly run embeds only the few dozen that changed, in seconds.
+
+### How it runs inside Azure Functions
+
+[`api/src/relations/embedder.ts`](api/src/relations/embedder.ts) loads and runs the model:
+
+- **Runtime:** [ONNX Runtime Web](https://onnxruntime.ai/) (`onnxruntime-web`), the WebAssembly build,
+  with SIMD and one thread. The WebAssembly build has no native binaries, so the same package runs on
+  Windows, macOS and the Linux workers of Flex Consumption, and nothing has to be compiled for Azure.
+- **Tokenizer:** `@huggingface/tokenizers` (JavaScript), with the model's own WordPiece vocabulary.
+- **Packaging:** `npm run fetch:model` downloads the three model files from Hugging Face into
+  `api/models/` (gitignored). `npm run build` ([`api/scripts/bundle.mjs`](api/scripts/bundle.mjs))
+  copies them, and the ONNX Runtime `.wasm` and `.mjs` files, next to the bundled code in
+  `api/deploy/`, which is what `azd deploy` uploads. Nothing is downloaded at run time. `MODEL_DIR`
+  points at another folder of model files.
+- **When it's loaded:** only when a run has something to embed; a run where nothing changed doesn't
+  load it at all. Loading takes well under a second and about 200 MB of memory (the Functions
+  instances have 2,048 MB). A batch of 64 long texts takes about 1.5 seconds on one core.
+
+**From a feature to a vector**, step by step:
+
+1. **The text.** [`itemText`](api/src/relations/build.ts) joins the feature's title, its products and
+   its summary (or its description with the HTML removed), and keeps the first 1,200 characters:
+   "Passkeys in Microsoft Entra ID. Microsoft Entra ID. Users can sign in with …".
+2. **Tokens.** The tokenizer lowercases it and splits it into word pieces from the model's 30,522-entry
+   vocabulary ("passkeys" → `pass`, `##key`, `##s`), between a `[CLS]` and a `[SEP]` marker. More
+   than 256 pieces are cut, keeping the final `[SEP]`.
+3. **The model.** Texts go through in batches of 32. For each word piece, the transformer returns 384
+   numbers that describe it in the context of the whole text.
+4. **One vector per text.** The word-piece vectors are averaged (_mean pooling_, ignoring padding) and
+   scaled to length 1. This is how the model was trained to be used.
+5. **Similarity.** Two features' similarity is the _cosine similarity_ of their vectors: because both
+   have length 1, it's their dot product. 1 means the same meaning; unrelated texts score below about
+   0.3, some even below 0. The percentages in the app ("84% alike") are this number × 100. They're a measure of
+   closeness, not a probability.
+
+### What happens in each run
+
+After each ingestion, [`runRelations`](api/src/relations/build.ts) brings everything up to date:
+
+1. **Embed what changed.** Every feature's vector is stored with the `lastModified` it was made from.
+   Features that are new, changed or made with another model are embedded again; features that are no
+   longer listed are dropped. Work stops after `RELATIONS_TIME_BUDGET_MINUTES` (20) and carries on in
+   the next run; progress is saved every ~2,000 features, so a timeout loses little.
+2. **Store the vectors.** Each vector is stored as 384 signed bytes (each number × 127, rounded): 4 times
+   smaller than floats, with no visible effect on similarity. `vectors.bin.gz` holds the bytes and
+   `vectors.json.gz` the ids, versions and model name, in the `relations` blob container (locally
+   `.data/relations/`). About 6 MB for 15,000 features.
+3. **Find neighbours.** When anything changed, every feature is compared with every other one (exact,
+   not approximate: about a minute for 15,000), and its 10 closest with at least 30% similarity are
+   kept, as `graph.json.gz`. While features are still waiting to be embedded, the old graph stays up.
+4. **Lay out the 3D map.** UMAP (`umap-js`) turns the 15 nearest neighbours of each feature into a 3D
+   position. It's seeded, so the same data gives the same map.
+5. **Build topics** from the graph (see [Relationships, topics and the 3D map](#relationships-topics-and-the-3d-map)).
+
+The hourly related-content job uses the same model: it embeds each search hit's title and excerpt and
+compares it with the feature's stored vector (see
+[Related content](#related-content-documentation-samples-and-articles-per-feature)).
+
+### What it's used for, and the cut-offs
+
+| Where                                      | Similarity needed                                                    |
+| ------------------------------------------ | -------------------------------------------------------------------- |
+| Stored in the graph                        | ≥ 30%, the 10 closest per feature                                    |
+| **Similar features** in the details panel  | ≥ 50%                                                                |
+| **Relations**, inner ring and outer ring   | ≥ 60% (a line between two inner features at ≥ 70%)                   |
+| **Topics**                                 | Links of ≥ 60%; a topic's members ≥ 62% like its centre on average   |
+| **3D map** "similar" lines                 | ≥ 70%, up to 4 per feature (≥ 65% and up to 8 for the selected one)  |
+| **Related content** kept                   | Docs, training and samples ≥ 60%; articles and Q&A ≥ 55%; code ≥ 45% |
+| "Similar, earlier work" in related content | Neighbours ≥ 60% that have links, when a feature has fewer than 3    |
+
+### Limits
+
+- **English only.** The model was trained on English; the sources are English.
+- **Short texts.** It reads the title, products and summary, up to 256 word pieces. Features that say
+  little ("Feature update for X") are placed by the little they say, often by product name.
+- **Meaning, not facts.** Two features about the same product area score high even when one replaces
+  the other. The app says "alike", never "depends on" or "replaces".
+- **Changing the model** means changing `MODEL_ID` and `DIMS` in
+  [`embedder.ts`](api/src/relations/embedder.ts) and the files in
+  [`fetch-model.mjs`](api/scripts/fetch-model.mjs). The stored vectors carry the model name, so the
+  next run re-embeds everything by itself (about 15 minutes, spread over runs if needed). The cut-offs
+  above were calibrated for this model and would need checking.
+
+### The optional generative model (Azure OpenAI)
+
+The only generative model the radar can use is Azure OpenAI, for "how to get access" suggestions, and
+it's **off by default** (`FEATURE_AI_ENRICHMENT=false`). When it's on
+([`api/src/enrichment/ai.ts`](api/src/enrichment/ai.ts)):
+
+- **Which features:** only private and public previews whose access the
+  [`programs.json`](api/src/enrichment/programs.json) rules couldn't place, only when they're new or
+  changed, and at most `AI_MAX_ITEMS_PER_RUN` (25) per run.
+- **What is sent:** the feature's title, products and description as plain text, to your own Azure
+  OpenAI deployment (`AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`), through the chat completions
+  API (version 2024-10-21) with temperature 0, at most 400 tokens back, and JSON output.
+- **The instruction:** use only the text given, answer "unknown" when it doesn't say, and never invent
+  links, menu paths, flag names or programs. The answer is a method, up to 4 steps and up to 3
+  requirements.
+- **What is kept:** the JSON is checked; anything unexpected, or an "unknown" answer, is dropped. What's
+  kept shows as "AI suggestion; verify".
+- **Access:** the Functions app's managed identity, with the **Cognitive Services OpenAI User** role on
+  the Azure OpenAI resource. No key.
 
 ## Refresh schedule
 
@@ -311,6 +457,46 @@ npm run fetch:sample -- <source> [--since YYYY-MM-DD] [--show N] [--out file.jso
 | `infra/`                       | Bicep (`main.bicep`, modules, `env/dev.bicepparam`, `env/prod.bicepparam`)                    |
 | `docs/`                        | [`sources.md`](docs/sources.md) and real responses in `source-samples/`                       |
 
+## HTTP API
+
+The Functions app serves a read-only JSON API under `/api` (through the Static Web App, so
+`https://<site>/api/...`). Responses over 1 KB are gzip-compressed when the browser accepts it, and
+cached as listed. Errors return `{ "error": "…" }` with status 400 (bad parameter) or 404.
+
+| Endpoint                        | Returns                                                                                           | Cache  |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- | ------ |
+| `GET /api/items`                | `{ total, truncated, items }`: feature summaries that match, sorted by next milestone             | 5 min  |
+| `GET /api/items/{id}`           | One feature in full: description (sanitised HTML), history, how to get access                     | 5 min  |
+| `GET /api/items/{id}/related`   | Its similar features (≥ 50%), best first, with the score                                          | 5 min  |
+| `GET /api/items/{id}/resources` | Its related content, and "similar, earlier work" when it has little                               | 5 min  |
+| `GET /api/resources`            | A compact index of every feature's related links (kind, site, Microsoft or not)                   | 5 min  |
+| `GET /api/graph`                | The similarity graph: ids, 3D positions, the 10 nearest neighbours with scores (404 if none)      | 10 min |
+| `GET /api/topics`               | `{ available, generatedAt, topics }`, without features no longer listed                           | 10 min |
+| `GET /api/products`             | Product names per family                                                                          | 5 min  |
+| `GET /api/changes`              | Change events (stage, dates, new products…)                                                       | 5 min  |
+| `GET /api/sources`              | Every source with its status and counts                                                           | 5 min  |
+| `GET /api/health`               | `{ ok, storage, version }`                                                                        | none   |
+| `POST /api/admin/ingest`        | Runs an ingestion now; needs the function key (`code=`). Not reachable through the Static Web App | none   |
+
+**`/api/items` parameters** (all optional; lists are comma-separated):
+
+- `families`, `products` (`Family::Product`), `stages`, `sources`, `kinds` (`roadmap`,
+  `announcement`), `clouds`: filters; an unknown value gives 400.
+- `q`: words that must all appear in the title, family, products or tags (up to 200 characters).
+- `from`, `to` (`YYYY-MM-DD`): only features with a date in that range; `undated=false` leaves out
+  features without dates.
+- `limit`: default 5,000, at most 20,000.
+
+**`/api/changes` parameters:** `days` (1–90, default 7) or `since` (an ISO date), `types`
+(for example `new-product`), `limit` (default 100, at most 500).
+
+**`/api/admin/ingest` parameters:** `force=true` ignores the 6-hour minimum gap for this run;
+`full=true` reads every source in full (which also finds removed features).
+
+The HTTP layer ([`api/src/http-api/service.ts`](api/src/http-api/service.ts)) doesn't depend on Azure
+Functions; the local dev server ([`api/src/dev/server.ts`](api/src/dev/server.ts)) serves the same
+endpoints.
+
 ## Sources
 
 | Source                     | Id                | What becomes an item                                                                      |
@@ -427,19 +613,9 @@ place. When more features pass the filters than **Features drawn** allows (400 b
 related content come first, then those with a milestone closest to today; the selected feature and its neighbours are always drawn. The side
 panel lists every connection, so the map is usable by keyboard and screen reader too.
 
-How it is computed (`api/src/relations/`), after every ingestion:
-
-1. Each new or changed item's title, products and summary are turned into a 384-number _embedding_
-   with [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), run
-   **locally** on the WebAssembly build of ONNX Runtime. No text leaves the Functions app, and there
-   are no native binaries to package. The first run embeds everything (about 15 minutes for 15,000
-   items); later runs only embed what changed.
-2. Exact nearest neighbours (cosine similarity) for every item, then a 3D layout with UMAP.
-3. Vectors (int8, ~6 MB) and `graph.json` are stored in the `relations` blob container (locally
-   `.data/relations/`), served by `GET /api/graph` and `GET /api/items/{id}/related`.
-
-The model files (~23 MB) are downloaded by `npm run fetch:model` into `api/models/` (gitignored);
-`npm run build` copies them and the WebAssembly runtime into the Functions package.
+The vectors, the neighbours and the 3D positions are computed in the Functions app after every
+ingestion: see [The language model in the Functions app](#the-language-model-in-the-functions-app).
+The graph is served by `GET /api/graph` and a feature's neighbours by `GET /api/items/{id}/related`.
 
 ### Watchlist and alerts
 
@@ -478,7 +654,7 @@ is marked **Microsoft** or **Community**.
     The Sources page lists them too. Microsoft Tech Community is left out because its robots.txt disallows
     automated reading.
 - **What's kept:**
-  - Every hit is embedded with the same local model as the 3D map and compared with the feature's own
+  - Every hit is embedded with the [same local model](#the-language-model-in-the-functions-app) and compared with the feature's own
     description. Only close matches are kept, a few per kind; the cutoffs are in
     [`api/src/resources/select.ts`](api/src/resources/select.ts).
   - Landing pages and the item's own page are skipped.
