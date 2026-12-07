@@ -25,6 +25,16 @@ const famLabel = (v: string) => {
 /** Every applied filter as a removable chip (design/DESIGN.md §2.4). */
 export function chipsOf(s: ViewState): Chip[] {
   const chips: Chip[] = [];
+  // The search narrows everything, the rail included, so it shows (and clears) like a filter.
+  if (s.q)
+    chips.push({
+      key: 'q',
+      group: 'Search',
+      text: `“${s.q}”`,
+      inc: true,
+      remove: { q: '' },
+      aria: `Clear search ${s.q}`,
+    });
   const groups: [keyof Pick<ViewState, 'st' | 'fam' | 'rel'>, string, (v: string) => string][] = [
     ['st', 'Status', (v) => LIFECYCLE_LABEL[v as keyof typeof LIFECYCLE_LABEL] ?? v],
     ['fam', 'Family', famLabel],
@@ -74,7 +84,7 @@ export function chipsOf(s: ViewState): Chip[] {
   return chips;
 }
 
-export const CLEARED: Partial<ViewState> = { st: {}, fam: {}, rel: {}, ms: false, hide: [], src: [] };
+export const CLEARED: Partial<ViewState> = { st: {}, fam: {}, rel: {}, ms: false, hide: [], src: [], q: '' };
 
 export function ActiveFilters({
   state,

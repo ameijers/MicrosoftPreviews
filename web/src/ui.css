@@ -635,6 +635,16 @@ h3 {
   min-height: 36px;
   font-size: 13px;
 }
+/* A product the other filters leave nothing of: still listed, still clickable, but quiet. */
+.row.row-zero:not(:hover) .label,
+.row.row-zero:not(:hover) .num {
+  color: var(--faint);
+}
+.rail-reset {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 8px 8px;
+}
 .facet-filter {
   width: calc(100% - 8px);
   margin: 4px 0 6px 4px;

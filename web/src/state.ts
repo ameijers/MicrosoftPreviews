@@ -175,7 +175,13 @@ export function serializeState(s: ViewState, now = new Date()): string {
 
 /** True when no filter is applied (search, quarter and selection don't count). */
 export const noFilters = (s: ViewState) =>
-  isEmpty(s.st) && isEmpty(s.fam) && isEmpty(s.rel) && !s.ms && s.hide.length === 0 && s.src.length === 0;
+  isEmpty(s.st) &&
+  isEmpty(s.fam) &&
+  isEmpty(s.rel) &&
+  !s.ms &&
+  s.hide.length === 0 &&
+  s.src.length === 0 &&
+  !s.q;
 
 /**
  * Item-level filtering for views that show items rather than milestones. `skip` leaves one group out,

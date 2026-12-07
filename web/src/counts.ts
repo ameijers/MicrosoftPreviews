@@ -4,16 +4,25 @@ import type { FacetCounts } from './components/FilterRail';
 import { familyValues, passes, relTypeOf } from './facets';
 import type { ViewState } from './state';
 
-/** Facet counts: each group counted with every other group's filters applied, not its own. */
+/**
+ * Facet counts: each group counted with every other group's filters applied, not its own. Every
+ * product in `allItems` is listed, with 0 when the filters leave none, so the rail never loses one.
+ */
 export function countFacets(
   rows: { item: ItemSummary; stage: string; passes: (skip?: 'st' | 'fam') => boolean }[],
   visibleItems: ItemSummary[],
   index: ResourceIndex | undefined,
   state: ViewState,
+  allItems: ItemSummary[],
 ): FacetCounts {
   const st: Record<string, number> = {};
   const fam: Record<string, number> = {};
   const prod: Record<string, Map<string, number>> = {};
+  for (const item of allItems) {
+    const [family, ...products] = familyValues(item);
+    const m = (prod[family!] ??= new Map());
+    for (const p of products) if (!m.has(p)) m.set(p, 0);
+  }
   for (const r of rows) {
     if (r.passes('st')) st[r.stage] = (st[r.stage] ?? 0) + 1;
     if (r.passes('fam')) {

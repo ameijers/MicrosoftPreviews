@@ -234,13 +234,15 @@ describe('facet counts', () => {
       stage: i.stage,
       passes: (skip?: 'st' | 'fam') => itemPasses(i, s, skip),
     }));
-    const c = countFacets(rows, [a], index, s);
+    const c = countFacets(rows, [a], index, s, [a, b]);
     // Status counts ignore the status filter but keep "not Azure".
     expect(c.st).toEqual({ ga: 1 });
     // Family counts ignore the family filter but keep "GA only".
     expect(c.fam).toEqual({ 'Microsoft 365': 1 });
     expect(c.products['Microsoft 365']).toEqual([['Microsoft 365::Microsoft Teams', 1]]);
+    // A product the filters leave nothing of stays listed, at 0.
+    expect(c.products['Azure']).toEqual([['Azure::Azure Monitor', 0]]);
     expect(c.rel).toEqual({ docs: 1, community: 1 });
-    expect(countFacets(rows, [a], index, { ...s, ms: true }).rel).toEqual({ docs: 1 });
+    expect(countFacets(rows, [a], index, { ...s, ms: true }, [a, b]).rel).toEqual({ docs: 1 });
   });
 });

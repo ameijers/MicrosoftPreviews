@@ -134,12 +134,14 @@ export function App() {
             visibleItems,
             index,
             state,
+            all,
           )
         : countFacets(
             all.map((i) => ({ item: i, stage: i.stage, passes: (skip) => itemPasses(i, state, skip) })),
             visibleItems,
             index,
             state,
+            all,
           ),
     [view, milestones, msA, msB, all, visibleItems, index, state],
   );

@@ -5,6 +5,7 @@ import { cycle, FAMILY_ORDER, isEmpty, LIFECYCLE, REL_TYPES, type FacetGroup, ty
 import { filtersOf, sameFilters, type Filters, type SavedView } from '../savedViews';
 import type { ViewState } from '../state';
 import { BookmarkIcon, CheckIcon, ChevronRight, MinusIcon, XIcon } from './icons';
+import { CLEARED } from './ActiveFilters';
 import { PanelResizer } from './PanelResizer';
 
 export interface FacetCounts {
@@ -52,7 +53,7 @@ function FacetRow({
 }) {
   return (
     <button
-      className="row"
+      className={`row${count === 0 && value === undefined ? ' row-zero' : ''}`}
       type="button"
       onClick={onToggle}
       aria-label={`${label}${stateWord(value)}, ${count}. Activate to ${actionWord(value)}`}
@@ -224,7 +225,8 @@ export function FilterRail({
     Object.keys(state.rel).length +
     (state.ms ? 1 : 0) +
     state.hide.length +
-    state.src.length;
+    state.src.length +
+    (state.q ? 1 : 0);
   // On narrow screens the rail folds behind a button so the board isn't pushed far down.
   const [open, setOpen] = useState(false);
   return (
@@ -241,6 +243,13 @@ export function FilterRail({
       </button>
       <div className="rail-body" id="rail-body">
         {top}
+        {applied > 0 && (
+          <div className="rail-reset">
+            <button type="button" className="link-btn" onClick={() => onChange(CLEARED)}>
+              Reset all filters{state.q ? ' and search' : ''}
+            </button>
+          </div>
+        )}
         <section aria-labelledby="saved-views-h">
           <h2 className="eyebrow" id="saved-views-h" style={{ padding: '0 8px 6px' }}>
             Saved views
