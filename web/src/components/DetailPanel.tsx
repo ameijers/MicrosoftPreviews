@@ -31,6 +31,19 @@ const formatDate = (iso: string) =>
 const TAG = Object.fromEntries(REL_TYPES.map((t) => [t.id, t.tag])) as Record<RelType, string>;
 const safeHref = (url: string) => (/^https:\/\//i.test(url) ? url : undefined);
 
+/** "learn.microsoft.com/azure/…/overview": where a link goes, short enough for one line. */
+function shortUrl(url: string): string {
+  try {
+    const u = new URL(url);
+    // The language segment ("en-us") says little and takes room.
+    const parts = u.pathname.split('/').filter((p) => p && !/^[a-z]{2}-[a-z]{2}$/i.test(p));
+    const path = parts.length > 3 ? `${parts.slice(0, 2).join('/')}/…/${parts.at(-1)}` : parts.join('/');
+    return `${u.hostname.replace(/^www\./, '')}${path ? `/${path}` : ''}`;
+  } catch {
+    return url;
+  }
+}
+
 type Tab = 'all' | RelType;
 
 /** Related content after the content-type, Microsoft-only and hidden-source filters. */
@@ -116,20 +129,21 @@ function RelatedContent({
               ))}
             </div>
           )}
-          <ul className="rel">
+          <ul className="rel rel-links">
             {list.map((l) => {
               const domain = domainOf(l.url);
               return (
                 <li key={l.url}>
                   <span className="rel-tag">{TAG[relTypeOf(l.kind)]}</span>
                   <span className="rel-body">
-                    <a href={safeHref(l.url)} target="_blank" rel="noopener noreferrer">
-                      {l.title}
+                    {/* The whole card opens the link (the anchor stretches over it in CSS). */}
+                    <a href={safeHref(l.url)} target="_blank" rel="noopener noreferrer" title={l.url}>
+                      {l.title} <ExternalIcon />
                       <span className="visually-hidden"> (opens in a new tab)</span>
                     </a>
+                    <span className="rel-url">{shortUrl(l.url)}</span>
                     <span className="rel-meta">
-                      {domain}
-                      {l.date ? ` · ${formatDate(l.date)}` : ''} ·{' '}
+                      {l.date ? `${formatDate(l.date)} · ` : ''}
                       {l.origin === 'microsoft' ? 'Microsoft' : 'Community'}
                     </span>
                     {l.excerpt && <p className="rel-excerpt">{l.excerpt}</p>}
