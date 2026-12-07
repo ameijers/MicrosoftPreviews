@@ -95,8 +95,14 @@ app.timer('ingestTimer', {
   // Every 6 hours, at minute 7 so we don't hit sources exactly on the hour with everyone else.
   schedule: '0 7 */6 * * *',
   runOnStartup: false,
-  handler: async (_timer, ctx) => {
-    const results = await ingest(ctx, {});
+  handler: async (timer, ctx) => {
+    // A scheduled run carries the schedule's status; a run started by hand (the portal's Test/Run, or
+    // POST /admin/functions/ingestTimer with the master key) doesn't, and is forced: it reads every
+    // source now instead of only those not read in the last 6 hours. On Azure this is the way to run
+    // ingestion by hand: the Static Web App's sign-in check sits in front of the HTTP routes.
+    const manual = !timer?.scheduleStatus;
+    if (manual) contextLogger(ctx).info('ingest started by hand: forced', {});
+    const results = await ingest(ctx, manual ? { force: true } : {});
     if (results.some((r) => r.status === 'failed')) {
       ctx.warn('one or more sources failed', JSON.stringify(results.filter((r) => r.status === 'failed')));
     }

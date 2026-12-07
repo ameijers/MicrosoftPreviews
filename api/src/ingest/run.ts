@@ -44,6 +44,12 @@ export interface SourceRunResult {
 const HOUR = 3_600_000;
 /** Incremental fetches overlap the previous run a little, so nothing slips between them. */
 const OVERLAP_MS = HOUR;
+/**
+ * Slack on the minimum gap. Each source is checked against its own last start, which shifts by a few
+ * seconds from run to run (the sources before it take more or less time). Without slack, a source that
+ * starts a little earlier than last time is skipped by the next 6-hourly run and waits 12 hours.
+ */
+export const GAP_SLACK_MS = 10 * 60_000;
 /** A full fetch that returns less than this share of the known items is treated as a glitch, not removals. */
 const MIN_FULL_RATIO = 0.5;
 
@@ -80,7 +86,11 @@ export async function ingestSource(
   const state: SourceState = (await store.getSourceState(adapter.id)) ?? { id: adapter.id };
   const minInterval = (opts.minIntervalHours ?? 6) * HOUR;
 
-  if (!opts.force && state.lastAttempt && started.getTime() - Date.parse(state.lastAttempt) < minInterval) {
+  if (
+    !opts.force &&
+    state.lastAttempt &&
+    started.getTime() - Date.parse(state.lastAttempt) < minInterval - GAP_SLACK_MS
+  ) {
     const reason = `last attempt ${state.lastAttempt} is within ${opts.minIntervalHours ?? 6} h`;
     logger.info('ingest skipped', { source: adapter.id, reason });
     return { source: adapter.id, status: 'skipped', reason };

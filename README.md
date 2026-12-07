@@ -287,8 +287,9 @@ it's **off by default** (`FEATURE_AI_ENRICHMENT=false`). When it's on
 | API responses                          | Cached 5 minutes (the graph and topics 10)                        | `Cache-Control` headers                         |
 | The browser                            | Loads data once per page load                                     | Reload to see new data                          |
 
-A source is never read more often than every 6 hours (`MIN_INTERVAL_HOURS`), even when ingestion is
-started by hand, unless you pass `force=true`.
+A source is never read more often than every 6 hours (`MIN_INTERVAL_HOURS`), less 10 minutes of slack so
+that a source starting a few seconds earlier than last time still runs at the next 6-hourly run. A run
+started by hand is forced: it reads every source, however recently it was read (see below).
 
 ## Other local setups
 
@@ -337,12 +338,18 @@ West Europe; if provisioning fails with a capacity or "not available" error, del
 try another region. East US 2 works.
 
 **Fill it the first time.** The timer fills the database within 6 hours. To fill it now, run the
-`ingestNow` function: in the portal, open the Functions app → Functions → **ingestNow** → **Test/Run**,
-method POST, query `force=true`. Or, with the function key from the same page:
+`ingestTimer` function by hand: in the portal, open the Functions app → Functions → **ingestTimer** →
+**Test/Run** → **Run**. A run started by hand is forced (every source is read now). Or call the Functions
+admin API with the app's master key (Functions app → **App keys** → `_master`):
 
 ```bash
-curl -X POST "https://<functions-app>.azurewebsites.net/api/admin/ingest?force=true&code=<function key>"
+curl -X POST "https://<functions-app>.azurewebsites.net/admin/functions/ingestTimer"   -H "x-functions-key: <master key>" -H "Content-Type: application/json" -d '{"input":""}'
 ```
+
+It answers `202 Accepted` and runs in the background; the Sources page shows the new counts when it's done.
+The HTTP route `/api/admin/ingest` can't be reached on Azure: linking the Functions app to the Static Web
+App puts the Static Web App's sign-in check in front of the Functions app's own URL, and the Static Web
+App doesn't pass function keys on. Use that route with the local dev server.
 
 The first run reads every source in full and embeds every feature, so the graph and topics may take a second run
 (6 hours later, or run `ingestNow` again) to be complete. Related content fills itself over about a day.
@@ -491,8 +498,9 @@ cached as listed. Errors return `{ "error": "…" }` with status 400 (bad parame
 **`/api/changes` parameters:** `days` (1–90, default 7) or `since` (an ISO date), `types`
 (for example `new-product`), `limit` (default 100, at most 500).
 
-**`/api/admin/ingest` parameters:** `force=true` ignores the 6-hour minimum gap for this run;
-`full=true` reads every source in full (which also finds removed features).
+**`/api/admin/ingest` parameters** (local dev server and Functions host; on Azure, run `ingestTimer` by
+hand instead): `force=true` ignores the 6-hour minimum gap for this run; `full=true` reads every source
+in full (which also finds removed features).
 
 The HTTP layer ([`api/src/http-api/service.ts`](api/src/http-api/service.ts)) doesn't depend on Azure
 Functions; the local dev server ([`api/src/dev/server.ts`](api/src/dev/server.ts)) serves the same

@@ -88,6 +88,16 @@ describe('runIngestion', () => {
     return { store, opts };
   }
 
+  it('runs a source at the next 6-hourly run even when it starts a little earlier than last time', async () => {
+    const clock = { now: new Date('2026-12-01T00:07:29Z') };
+    const adapter = fakeAdapter('learn', { items: [mappedItem('1')] });
+    const { opts } = setup([adapter as SourceAdapter], clock);
+    await runIngestion(opts);
+    clock.now = new Date('2026-12-01T06:07:05Z'); // 24 seconds short of 6 hours
+    expect((await runIngestion(opts))[0]).toMatchObject({ status: 'ok' });
+    expect(adapter.calls).toHaveLength(2);
+  });
+
   it('loads, then updates incrementally, recording changes and skipping within 6 hours', async () => {
     const clock = { now: new Date(T0) };
     const holder = { items: [mappedItem('1'), mappedItem('2')] };
@@ -102,6 +112,9 @@ describe('runIngestion', () => {
     clock.now = new Date('2026-12-01T05:00:00Z');
     expect((await runIngestion(opts))[0]).toMatchObject({ status: 'skipped' });
     expect(adapter.calls).toHaveLength(1);
+    // Still too soon 5 h 45 min later; the 10 minutes of slack start at 5 h 50 min.
+    clock.now = new Date('2026-12-01T05:45:00Z');
+    expect((await runIngestion(opts))[0]).toMatchObject({ status: 'skipped' });
 
     // Later: incremental fetch since the last success (minus 1 h overlap).
     clock.now = new Date('2026-12-01T07:00:00Z');
