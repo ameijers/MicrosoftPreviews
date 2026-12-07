@@ -37,7 +37,7 @@ import {
   type View,
   type ViewState,
 } from './state';
-import { panelStyle, usePanelWidths } from './panels';
+import { panelStyle, panelsShown, setPanelOpen, usePanelWidths } from './panels';
 import { useWatch } from './watch';
 import { useWatchData } from './watchData';
 
@@ -154,7 +154,14 @@ export function App() {
   const selected = (state.item && byId.get(state.item)) || visibleMs[0]?.item;
   // Timeline, Topics and Relations have no first milestone to fall back on: only what was picked.
   const timelineItem = state.item ? byId.get(state.item) : undefined;
-  const select = useCallback((id: string) => update({ item: id }, { replace: true }), [update]);
+  const select = useCallback(
+    (id: string) => {
+      update({ item: id }, { replace: true });
+      // On narrow screens the details are a drawer: open it on the feature just picked.
+      if (panelsShown().narrow) setPanelOpen('detail', true);
+    },
+    [update],
+  );
   const pickView = useCallback((f: Filters) => update({ ...f }), [update]);
 
   const rail = (top?: ReactNode) => (
@@ -279,7 +286,7 @@ export function App() {
                   all={byId}
                   state={state}
                   today={today}
-                  onSelect={select}
+                  onSelect={(id) => update({ item: id }, { replace: true })}
                   onChange={(patch) => update(patch)}
                   filters={<ActiveFilters state={state} onChange={(patch) => update(patch)} />}
                 />

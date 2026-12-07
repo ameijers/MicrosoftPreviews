@@ -27,7 +27,7 @@ import { monthDate } from '../timeline';
 import { Link } from './common';
 import { visibleLinks } from './DetailPanel';
 import { ChevronLeft, ChevronRight, ExternalIcon, SearchIcon } from './icons';
-import { PanelResizer } from './PanelResizer';
+import { SidePanel } from './SidePanel';
 import { WatchButton } from './WatchButton';
 import { createRelationsScene, DRAG, type RelationsScene } from './relationsScene';
 
@@ -545,8 +545,13 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
     : undefined;
 
   const panel = (
-    <aside className="detail rel-panel" aria-labelledby="rel-focus-h">
-      <PanelResizer panel="detail" />
+    <SidePanel
+      panel="detail"
+      label="Details"
+      className="rel-panel"
+      marker={Boolean(focusNode)}
+      name={{ labelledBy: 'rel-focus-h' }}
+    >
       {!focusNode && (
         <div className="rel-card">
           <span className="eyebrow">Overview</span>
@@ -682,7 +687,7 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
           )}
         </>
       )}
-    </aside>
+    </SidePanel>
   );
 
   return (

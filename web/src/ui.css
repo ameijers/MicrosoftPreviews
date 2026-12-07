@@ -520,16 +520,18 @@ h3 {
   background: var(--exclude);
 }
 
+/* Filters, view and details always side by side: the panels fold to the edges, they never wrap below. */
 .shell {
   flex: 1;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: stretch;
+  min-width: 0;
 }
 
 .rail {
-  flex: 1 1 var(--rail-width);
-  max-width: 100%;
+  flex: 0 0 var(--rail-width);
+  max-width: var(--rail-width);
   min-width: 0;
   padding: 20px 14px 28px;
   border-right: 1px solid var(--border);
@@ -537,34 +539,10 @@ h3 {
   flex-direction: column;
   gap: 22px;
 }
-@media (min-width: 1100px) {
-  .rail {
-    flex: 0 0 var(--rail-width);
-  }
-}
 .rail-body {
   display: flex;
   flex-direction: column;
   gap: 22px;
-}
-.rail-toggle {
-  display: none;
-}
-/* Narrow screens: the rail folds behind a button above the content. */
-@media (max-width: 760px) {
-  .rail {
-    padding: 12px;
-    gap: 12px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .rail-toggle {
-    display: inline-flex;
-    align-self: flex-start;
-  }
-  .rail:not(.open) .rail-body {
-    display: none;
-  }
 }
 .rail section {
   display: flex;
@@ -685,7 +663,7 @@ h3 {
 }
 
 .content {
-  flex: 999 1 560px;
+  flex: 1 1 0;
   min-width: 0;
   padding: 20px 24px 28px;
   display: flex;
@@ -709,7 +687,8 @@ h3 {
 }
 
 .detail {
-  flex: 1 1 var(--detail-width);
+  flex: 0 0 var(--detail-width);
+  max-width: var(--detail-width);
   min-width: 0;
   border-left: 1px solid var(--border);
   background: var(--surface);
@@ -717,12 +696,6 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-@media (min-width: 1100px) {
-  .detail {
-    flex: 0 0 var(--detail-width);
-    max-width: var(--detail-width);
-  }
 }
 
 .placeholder {
@@ -3434,4 +3407,132 @@ h3 {
 }
 .similar-list .conn-sub {
   white-space: normal;
+}
+
+/* Side panels fold away: the filters to the left edge, the details to the right (SidePanel.tsx). */
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -8px -4px -10px;
+}
+.panel-head-rail {
+  padding-left: 8px;
+}
+.panel-head-detail {
+  flex-direction: row-reverse;
+}
+.panel-hide {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.panel-hide:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
+}
+.rail.collapsed,
+.detail.collapsed {
+  flex: 0 0 40px;
+  max-width: 40px;
+  padding: 0;
+  gap: 0;
+}
+.panel-strip {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 160px;
+  padding: 14px 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.panel-strip:hover {
+  color: var(--text);
+  background: var(--surface-raised);
+}
+.panel-strip-label {
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+}
+.rail .panel-strip-label {
+  transform: rotate(180deg);
+}
+.panel-strip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+/* Narrow screens: an open panel is a drawer over the view, under the top bar's height. */
+.panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(5 7 10 / 0.55);
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 41;
+  width: min(var(--rail-width), calc(100vw - 48px));
+  max-width: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  box-shadow: 0 0 32px rgb(0 0 0 / 0.5);
+}
+.drawer.drawer-rail {
+  left: 0;
+  border-right: 1px solid var(--border-strong);
+}
+.drawer.drawer-detail {
+  right: 0;
+  width: min(var(--detail-width), calc(100vw - 48px));
+  background: var(--surface);
+  border-left: 1px solid var(--border-strong);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-rail {
+    animation: drawer-left 0.18s ease-out;
+  }
+  .drawer-detail {
+    animation: drawer-right 0.18s ease-out;
+  }
+}
+@keyframes drawer-left {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+@keyframes drawer-right {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@media (forced-colors: active) {
+  .panel-strip-dot {
+    background: Highlight;
+  }
 }

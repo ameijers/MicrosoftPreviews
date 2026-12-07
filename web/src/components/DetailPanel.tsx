@@ -16,7 +16,7 @@ import { clean } from '../sanitize';
 import type { ViewState } from '../state';
 import { Link } from './common';
 import { ExternalIcon, HideIcon, RelationsIcon, TimelineIcon } from './icons';
-import { PanelResizer } from './PanelResizer';
+import { SidePanel } from './SidePanel';
 import { SimilarFeatures } from './SimilarFeatures';
 import { WatchButton } from './WatchButton';
 
@@ -244,10 +244,9 @@ export function DetailPanel({
 
   if (!item)
     return (
-      <aside className="detail" aria-label="Selected feature">
-        <PanelResizer panel="detail" />
+      <SidePanel panel="detail" label="Details" name={{ label: 'Selected feature' }}>
         <p className="muted">Select {pickWhat} to see its lifecycle and related content.</p>
-      </aside>
+      </SidePanel>
     );
 
   const steps = lifecycleOf(item, today);
@@ -260,8 +259,7 @@ export function DetailPanel({
   };
 
   return (
-    <aside className="detail" aria-labelledby="detail-title">
-      <PanelResizer panel="detail" />
+    <SidePanel panel="detail" label="Details" marker name={{ labelledBy: 'detail-title' }}>
       <div className="detail-head">
         <span className="eyebrow">
           {item.productFamily}
@@ -366,6 +364,6 @@ export function DetailPanel({
           </section>
         </>
       )}
-    </aside>
+    </SidePanel>
   );
 }

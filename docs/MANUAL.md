@@ -91,10 +91,23 @@ from the source's own status label for a few days around a milestone.
 
 - **Top bar:** the views (Quarter, Compare, Timeline, Topics, Relations, Watchlist), the search box,
   when the sources were last read, **Save view** and **Export**.
-- **Filters**, on the left. On a narrow screen they fold behind a **Filters** button.
+- **Filters**, on the left.
 - **The view** in the middle.
 - **Details**, on the right, for the selected feature: its lifecycle with dates, how to get access,
   similar features, related content, its description and a link to the source.
+
+The three always sit side by side: the side panels never move below the view.
+
+**Fold a side panel away** to give the view more room: the **‹** button at the top of the filters folds
+them to the left edge, the **›** button at the top of the details folds them to the right edge. A folded
+panel is a thin strip with its name ("Filters (2)" shows that 2 filters are applied; a dot on "Details"
+shows that a feature is selected). Click the strip to bring the panel back. The site remembers which
+panels you folded.
+
+**On smaller screens** (under 1,100 pixels wide, such as a laptop window side by side with another or a
+tablet), both panels start folded. Opening one slides it over the view instead of squeezing the page;
+close it with its **›** or **‹** button, by clicking beside it, or with Escape. Selecting a milestone or
+a feature opens the details by themselves (except in Relations, where clicking moves the map).
 
 **Resize the side panels** by dragging the inner edge of the filters or the details panel. A teal line
 shows when you're on it. Double-click the edge to reset it. With the keyboard, tab to the edge and use
@@ -372,7 +385,7 @@ These are stored in your browser's local storage, not on the server, and only on
 browser:
 
 - your saved views and the last view you used;
-- the widths of the side panels;
+- the widths of the side panels, and which ones you folded away;
 - how topics are sorted;
 - the 3D map's layout: features drawn, spacing, auto-rotate and whether the legend is open;
 - your watchlist, what you've read, and your alert settings.

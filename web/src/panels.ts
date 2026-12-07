@@ -53,3 +53,68 @@ export const usePanelWidths = () => useSyncExternalStore(subscribe, () => curren
 /** The CSS variables for the shell. */
 export const panelStyle = (w: Widths) =>
   ({ '--rail-width': `${w.rail}px`, '--detail-width': `${w.detail}px` }) as CSSProperties;
+
+/**
+ * Whether each side panel is shown. On wide screens the panels sit beside the view and the reader's
+ * choice is kept in this browser. Below NARROW they fold to a strip at the screen edge and open as a
+ * drawer over the view, closed by default (nothing is pushed below the content).
+ */
+export const NARROW = '(max-width: 1099px)';
+const OPEN_KEY = 'radar.panels.open';
+type Open = Record<Panel, boolean>;
+const isOpen = (v: unknown): v is Open =>
+  !!v &&
+  typeof v === 'object' &&
+  typeof (v as Open).rail === 'boolean' &&
+  typeof (v as Open).detail === 'boolean';
+
+export interface PanelsShown {
+  /** Narrow screen: panels are drawers. */
+  narrow: boolean;
+  open: Open;
+}
+
+const media =
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia(NARROW)
+    : undefined;
+let wide: Open = readStored(OPEN_KEY, isOpen) ?? { rail: true, detail: true };
+let drawers: Open = { rail: false, detail: false };
+const shownNow = (): PanelsShown => {
+  const narrow = media?.matches ?? false;
+  return { narrow, open: narrow ? drawers : wide };
+};
+let shown = shownNow();
+const showListeners = new Set<() => void>();
+const emitShown = () => {
+  shown = shownNow();
+  showListeners.forEach((l) => l());
+};
+media?.addEventListener('change', () => {
+  drawers = { rail: false, detail: false };
+  emitShown();
+});
+
+/** Show or hide a side panel (a drawer on narrow screens; only one drawer is open at a time). */
+export function setPanelOpen(panel: Panel, open: boolean) {
+  if (shown.narrow) {
+    drawers = { rail: false, detail: false, [panel]: open };
+  } else {
+    wide = { ...wide, [panel]: open };
+    writeStored(OPEN_KEY, wide);
+  }
+  emitShown();
+}
+
+export const usePanelsShown = () =>
+  useSyncExternalStore(
+    (l) => {
+      showListeners.add(l);
+      return () => showListeners.delete(l);
+    },
+    () => shown,
+    () => shown,
+  );
+
+/** The current state, outside React. */
+export const panelsShown = () => shown;

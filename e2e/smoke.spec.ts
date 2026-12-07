@@ -83,6 +83,39 @@ test('the side panels resize by drag or keyboard, and keep their width', async (
   await expect(detail).toHaveAttribute('aria-valuenow', '356');
 });
 
+test('the side panels fold to the edges, and are drawers on narrow screens', async ({ page }) => {
+  // Wide: beside the view; folded, the view gets the room; remembered.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`/?${Q}`);
+  const main = page.locator('#main');
+  const before = (await main.boundingBox())!.width;
+  await page.getByRole('button', { name: 'Hide filters' }).click();
+  await page.getByRole('button', { name: 'Hide details' }).click();
+  await expect.poll(async () => (await main.boundingBox())!.width).toBeGreaterThan(before + 500);
+  await page.reload();
+  const showFilters = page.getByRole('button', { name: /^Filters/ });
+  await expect(showFilters).toHaveAttribute('aria-expanded', 'false');
+  await showFilters.click();
+  await page.getByRole('button', { name: /^Details/ }).click();
+  await expect(page.getByRole('button', { name: 'Hide filters' })).toBeVisible();
+
+  // Narrow: nothing below the view; the panels open over it and close with Escape.
+  await page.setViewportSize({ width: 900, height: 900 });
+  await page.goto(`/?${Q}`);
+  const box = (await main.boundingBox())!;
+  const strip = (await page.locator('.detail.collapsed').boundingBox())!;
+  expect(Math.abs(strip.y - box.y)).toBeLessThan(40); // beside the view, not under it
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  const drawer = page.getByRole('complementary', { name: 'Filters' });
+  await expect(drawer).toHaveClass(/drawer/);
+  await expect(page.getByRole('button', { name: 'Hide filters' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.drawer')).toHaveCount(0);
+  // Picking a milestone opens the details drawer.
+  await page.locator('.pill').first().click();
+  await expect(page.locator('.drawer.drawer-detail')).toBeVisible();
+});
+
 test('filters survive switching views, and saved views are kept in this browser', async ({ page }) => {
   await page.goto(`/?${Q}&st=public-preview&fam=-Azure`);
   await page.getByRole('navigation', { name: 'Views' }).getByRole('link', { name: 'Timeline' }).click();

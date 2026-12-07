@@ -531,8 +531,10 @@ a colour.
 ### Layout, filters and views
 
 **Layout:** a top bar (views, search with the `/` shortcut, source sync status, Save view, Export CSV),
-a filter rail on the left (it folds into a "Filters" button on narrow screens), the view, and a detail
-panel for the selected feature.
+a filter rail on the left, the view, and a detail panel for the selected feature. The three never wrap:
+each side panel folds to a strip at its edge (`SidePanel.tsx`; the choice is kept in this browser as
+`radar.panels.open`). Below 1,100 px both start folded and open as a drawer over the view (Escape or a
+click beside it closes it), and selecting a feature opens the details drawer.
 
 **Filters** are three-state: click once to include, again to exclude, a third time to clear. Values in a
 group combine with OR (excludes always win), groups combine with AND, and each count ignores its own

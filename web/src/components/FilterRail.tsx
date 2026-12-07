@@ -15,7 +15,8 @@ import { filtersOf, sameFilters, type Filters, type SavedView } from '../savedVi
 import type { ViewState } from '../state';
 import { BookmarkIcon, CheckIcon, ChevronRight, MinusIcon, XIcon } from './icons';
 import { CLEARED } from './ActiveFilters';
-import { PanelResizer } from './PanelResizer';
+import { setPanelOpen } from '../panels';
+import { SidePanel } from './SidePanel';
 
 export interface FacetCounts {
   st: Record<string, number>;
@@ -238,21 +239,18 @@ export function FilterRail({
     state.hide.length +
     state.src.length +
     (state.q ? 1 : 0);
-  // On narrow screens the rail folds behind a button so the board isn't pushed far down.
-  const [open, setOpen] = useState(false);
+  // Saving a view needs the rail: open it (as a drawer on narrow screens).
+  useEffect(() => {
+    if (saving) setPanelOpen('rail', true);
+  }, [saving]);
   return (
-    <aside className={`rail${open || saving ? ' open' : ''}`} aria-label="Filters">
-      <PanelResizer panel="rail" />
-      <button
-        type="button"
-        className="btn rail-toggle"
-        aria-expanded={open || saving}
-        aria-controls="rail-body"
-        onClick={() => setOpen((o) => !o)}
-      >
-        Filters{applied ? ` (${applied} applied)` : ''}
-      </button>
-      <div className="rail-body" id="rail-body">
+    <SidePanel
+      panel="rail"
+      label="Filters"
+      {...(applied ? { badge: `(${applied})` } : {})}
+      name={{ label: 'Filters' }}
+    >
+      <div className="rail-body">
         {top}
         {applied > 0 && (
           <div className="rail-reset">
@@ -359,6 +357,6 @@ export function FilterRail({
           <strong className="exc">exclude</strong> it, a third time to clear.{note ? ` ${note}` : ''}
         </p>
       </div>
-    </aside>
+    </SidePanel>
   );
 }
