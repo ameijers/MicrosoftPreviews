@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // Cosmos DB for NoSQL, serverless, Entra ID auth only (keys disabled).
 param location string
 param tags object

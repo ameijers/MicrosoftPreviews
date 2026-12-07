@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // Microsoft Preview Radar: everything for one environment (dev or prod) in its own resource group.
 // Deployed by `azd up` (main.parameters.json) or `az deployment sub create` with env/<name>.bicepparam.
 targetScope = 'subscription'

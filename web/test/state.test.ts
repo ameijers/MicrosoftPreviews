@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import type { FuzzyDate, ItemSummary, ResourceIndex } from '@radar/shared';
 import { countFacets } from '../src/counts';

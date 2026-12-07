@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE. */
 /* The Sources page: the one page not in the design hand-off (design/). It renders inside .legacy,
    which scopes these rules so nothing here reaches the views built to the design (ui.css). */
 

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { ChangeEvent, PreviewItem, SourceId, SourceState } from '@radar/shared';
 import type { Logger, SourceAdapter } from '../adapters/types.js';
 import type { Enricher } from '../enrichment/index.js';

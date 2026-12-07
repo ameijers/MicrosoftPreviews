@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // Static Web App for the React front end, with the Functions app linked as its /api backend.
 // Linked backends need the Standard plan.
 param location string

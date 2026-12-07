@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { FuzzyDate, ItemSummary, Stage } from '@radar/shared';
 import { FAMILY_ORDER } from './facets';
 import { milestonesOf, shortDate, STAGE_SHORT, type QuarterMilestone } from './quarter';

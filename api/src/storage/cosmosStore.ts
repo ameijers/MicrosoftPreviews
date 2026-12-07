@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { CosmosClient, type Container, type JSONObject, type OperationInput } from '@azure/cosmos';
 import type { TokenCredential } from '@azure/identity';
 import type { ChangeEvent, ItemSummary, PreviewItem, SourceId, SourceState } from '@radar/shared';

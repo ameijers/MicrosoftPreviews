@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useEffect, useState } from 'react';
 import type { RelationsGraph, TopicsResponse } from '@radar/shared';
 import { fetchGraph, fetchTopics } from './api';

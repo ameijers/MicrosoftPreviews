@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { SourceId } from '@radar/shared';
 import { AZURE_API_URL } from './azure.js';
 import { FABRIC_HOME, fabricItemsUrl } from './fabric.js';

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { quarterStart, trimProductPrefix, type ItemSummary } from '@radar/shared';
 import { LIFECYCLE_LABEL } from '../facets';

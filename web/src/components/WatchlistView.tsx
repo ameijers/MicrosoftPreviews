@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useMemo, useState } from 'react';
 import type { ItemSummary } from '@radar/shared';
 import type { ViewState } from '../state';

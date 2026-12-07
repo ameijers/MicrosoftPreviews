@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useEffect, useRef, useState } from 'react';
 import type { SourcesResponse } from '@radar/shared';
 import { fetchSources } from '../api';

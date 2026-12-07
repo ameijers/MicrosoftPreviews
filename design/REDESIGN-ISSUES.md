@@ -42,3 +42,7 @@ Acceptance criteria:
 
 ## Issue 5: Watchlist and alerts
 @claude Build the Watchlist view to match `design/screens/Watchlist.dc.html` and DESIGN.md §3. That means the watched products with next milestones and date-moved warnings, the change feed with tabs and unread state, and the alert rules and delivery settings. If the backend can't store these yet, list what's needed in the PR.
+
+---
+
+© 2026 Alexander Meijers. All rights reserved. See [LICENSE](../LICENSE).

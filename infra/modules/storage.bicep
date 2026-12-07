@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // Storage for the Functions runtime, the Flex Consumption deployment package and raw source snapshots.
 param location string
 param tags object

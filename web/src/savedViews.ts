@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { FacetGroup } from './facets';
 import { readStored, writeStored } from './persist';
 import type { ViewState } from './state';

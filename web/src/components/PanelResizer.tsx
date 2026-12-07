@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useRef } from 'react';
 import { PANEL_LIMITS, setPanelWidth, usePanelWidths, type Panel } from '../panels';
 

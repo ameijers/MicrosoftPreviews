@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /** Icons from the design's mockups. All are decorative: the control around them carries the name. */
 const svg = (size: number) => ({
   width: size,

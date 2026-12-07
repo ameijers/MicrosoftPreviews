@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * A small, polite HTTP client for fetching public Microsoft sources:
  * custom User-Agent, timeouts, retries with exponential backoff + jitter, and Retry-After support.

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { XMLParser } from 'fast-xml-parser';
 import { decode } from 'html-entities';
 

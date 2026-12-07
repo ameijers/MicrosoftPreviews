@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { itemSpan, spanOverlaps } from './span.js';
 import type { AccessMethod, ItemSummary, PreviewItem, ProductFamily, SourceId, Stage } from './types.js';
 

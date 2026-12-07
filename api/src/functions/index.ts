@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * Azure Functions (Node v4 programming model) entry point.
  * HTTP: /api/items, /api/items/{id}, /api/products, /api/changes, /api/sources, /api/health

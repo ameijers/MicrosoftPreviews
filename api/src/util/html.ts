@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { decode } from 'html-entities';
 import sanitize from 'sanitize-html';
 import type { Link } from '@radar/shared';

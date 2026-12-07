@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import js from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { NO_PRODUCT, type ProductFamily, type Stage } from '@radar/shared';
 import { cycle, FAMILY_ORDER, isEmpty, LIFECYCLE, REL_TYPES, type FacetGroup, type Tri } from '../facets';

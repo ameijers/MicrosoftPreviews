@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // Azure Functions on the Flex Consumption plan (Linux, Node.js 22), system-assigned managed identity.
 // Timer triggers are not supported by Static Web Apps' managed functions, so the API is a separate app
 // linked to the Static Web App as its backend.

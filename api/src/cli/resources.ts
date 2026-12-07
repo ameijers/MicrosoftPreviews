@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * Collects "learn more" links for active items in the current store (the Functions app does this
  * hourly). Searches are paced per site, so a full first fill takes several hours.

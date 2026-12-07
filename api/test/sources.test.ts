@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import { SOURCES, toSummary, type SourceId } from '@radar/shared';
 import { SOURCE_ENDPOINTS } from '../src/adapters/catalog.js';

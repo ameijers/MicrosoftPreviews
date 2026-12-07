@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { ItemSummary, ResourceIndex } from '@radar/shared';
 import type { FacetCounts } from './components/FilterRail';
 import { familyValues, passes, relTypeOf } from './facets';

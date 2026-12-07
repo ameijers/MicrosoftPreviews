@@ -9,3 +9,7 @@ The UI must match the design in `design/`:
 - The `.dc.html` files are mockups, not code. Rebuild them as components in this project's existing framework. Their `<script>` blocks hold sample data and show intended behaviour.
 - Keep the existing data sources, API calls and business logic. Only the UI layer follows the design. If the data is missing something the design needs, say so in the PR. Don't invent data.
 - When the design doesn't cover a case, follow the closest existing pattern and mention it in the PR description.
+
+---
+
+© 2026 Alexander Meijers. All rights reserved. See [LICENSE](../LICENSE).

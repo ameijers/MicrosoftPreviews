@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import { dayDate, monthDate, quarterDate, type PreviewItem } from '@radar/shared';
 import { createApiService } from '../src/http-api/service.js';

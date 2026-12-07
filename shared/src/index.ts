@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 export * from './types.js';
 export * from './constants.js';
 export * from './fuzzyDate.js';

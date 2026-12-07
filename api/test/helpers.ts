@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { monthDate, type MappedItem, type SourceId } from '@radar/shared';
 import type { Logger, SourceAdapter } from '../src/adapters/types.js';
 import { createHttpClient } from '../src/http/httpClient.js';

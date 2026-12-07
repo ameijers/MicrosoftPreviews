@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { fuzzyDateEnd } from './fuzzyDate.js';
 import type { FuzzyDate, ItemDates, PreviewItem } from './types.js';
 

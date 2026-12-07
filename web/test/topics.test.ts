@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import type { ItemSummary, RelationsGraph, Topic } from '@radar/shared';
 import { BOX, LINK_MIN, neighbourhoodOf, shortName, wrapLabel } from '../src/neighbourhood';

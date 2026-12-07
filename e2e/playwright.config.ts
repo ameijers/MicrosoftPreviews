@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { defineConfig, devices } from '@playwright/test';
 
 // The smoke test runs offline: the API is seeded from docs/source-samples (memory mode).

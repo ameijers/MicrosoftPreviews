@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useEffect, useMemo, useState } from 'react';
 import type { ItemSummary, PreviewItem, ResourceLink } from '@radar/shared';
 import { fetchItem, fetchResources } from './api';

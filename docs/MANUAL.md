@@ -425,3 +425,7 @@ a refresh may have failed: the [Sources](#sources) page shows which source and w
 
 **My watchlist is gone.** It's kept in the browser you made it in. Clearing site data, a private window
 or another browser starts with an empty watchlist.
+
+---
+
+© 2026 Alexander Meijers. All rights reserved. See [LICENSE](../LICENSE).

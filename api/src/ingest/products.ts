@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { createHash } from 'node:crypto';
 import type { ChangeEvent, MappedItem, SourceId } from '@radar/shared';
 import { familyForProduct } from '../adapters/productFamily.js';

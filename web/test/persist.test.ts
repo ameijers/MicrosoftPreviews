@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
 import { readStored, restoreView, saveView, storedView, writeStored } from '../src/persist';

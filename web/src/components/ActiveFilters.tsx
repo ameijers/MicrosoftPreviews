@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { NO_PRODUCT } from '@radar/shared';
 import { LIFECYCLE_LABEL, REL_TYPES, setValue, type FacetGroup, type Tri } from '../facets';
 import { noFilters, type ViewState } from '../state';

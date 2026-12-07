@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { parseFuzzyDate, type ItemDates, type MappedItem, type Stage } from '@radar/shared';
 import { itemId } from '../util/id.js';
 import { htmlToText, sanitizeHtml, summarize } from '../util/html.js';

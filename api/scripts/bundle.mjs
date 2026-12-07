@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // Bundles the Functions app into api/deploy/: main.cjs + host.json + a dependency-free package.json.
 // The workspace package @radar/shared is not on npm, so bundling is what makes the app deployable.
 // Also copies the embedding model (models/) and the ONNX Runtime WebAssembly files (ort/), which the

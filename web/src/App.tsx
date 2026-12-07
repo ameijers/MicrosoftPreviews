@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { ItemSummary, ResourceIndex } from '@radar/shared';
 import { fetchItems, fetchResourceIndex } from './api';

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * Fetches one source live, maps it, and prints a summary plus a few items.
  *

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * Normalises source timestamps to ISO-8601 UTC with millisecond precision.
  * Handles "2026-12-04T23:55:00" (M365: no zone, treated as UTC) and

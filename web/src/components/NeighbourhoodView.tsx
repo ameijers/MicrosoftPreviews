@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { ItemSummary } from '@radar/shared';
 import { LIFECYCLE_LABEL } from '../facets';

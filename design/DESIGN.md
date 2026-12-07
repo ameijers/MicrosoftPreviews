@@ -143,3 +143,7 @@ A product's current status is its latest stage dated on or before today. A miles
 ## 5. Out of scope for this design
 
 The design does not cover data collection and source crawling, authentication, or how saved views are stored. It also does not show light theme or mobile-specific layouts beyond the stacking behaviour above.
+
+---
+
+© 2026 Alexander Meijers. All rights reserved. See [LICENSE](../LICENSE).

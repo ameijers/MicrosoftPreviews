@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { ChangeEvent, ItemSummary, PreviewItem, SourceId, SourceState } from '@radar/shared';
 
 export interface ChangeQuery {

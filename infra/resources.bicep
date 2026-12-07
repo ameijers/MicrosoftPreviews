@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // All resources of one environment. No connection strings or keys: every service-to-service call uses the
 // Functions app's system-assigned managed identity with RBAC, and local auth is disabled where possible.
 

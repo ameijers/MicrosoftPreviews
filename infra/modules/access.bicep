@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // Role assignments: the Functions app's managed identity (and optionally the deploying user) get exactly
 // the data-plane roles they need. No keys or connection strings anywhere.
 param functionPrincipalId string

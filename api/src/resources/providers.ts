@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { ResourceKind, ResourceOrigin, ResourceProviderId } from '@radar/shared';
 import type { Logger } from '../adapters/types.js';
 import { HttpError, type HttpClient } from '../http/httpClient.js';

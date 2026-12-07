@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useMemo, useState, type ReactNode } from 'react';
 import { trimProductPrefix, type ItemSummary, type Stage, type Topic } from '@radar/shared';
 import { LIFECYCLE_LABEL } from '../facets';

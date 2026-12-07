@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import DOMPurify from 'dompurify';
 
 // Second line of defence: the server already sanitised this HTML.

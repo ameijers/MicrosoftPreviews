@@ -1,5 +1,7 @@
 {
   "name": "microsoft-preview-radar",
+  "author": "Alexander Meijers",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "description": "Collects Microsoft product previews and roadmap items and shows them on an interactive timeline.",
   "type": "module",

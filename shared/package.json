@@ -1,5 +1,7 @@
 {
   "name": "@radar/shared",
+  "author": "Alexander Meijers",
+  "license": "SEE LICENSE IN LICENSE",
   "version": "0.1.0",
   "private": true,
   "description": "Types and helpers shared by the API and the web app.",

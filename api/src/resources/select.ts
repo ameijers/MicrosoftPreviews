@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { ResourceKind, ResourceLink } from '@radar/shared';
 
 /** Which links are good enough to show, and how they read. Shared by the collecting job and the API. */

@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 name: microsoft-preview-radar
 metadata:
   template: microsoft-preview-radar@0.1.0

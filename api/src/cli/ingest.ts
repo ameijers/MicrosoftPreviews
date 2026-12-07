@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * Runs an ingestion from the command line, into the store selected by STORAGE_MODE
  * (memory mode writes .data/store.json by default, which `npm run dev:api` then serves).

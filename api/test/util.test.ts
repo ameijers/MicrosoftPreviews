@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import { familyForProduct, pickFamily } from '../src/adapters/productFamily.js';
 import { normalizeTimestamp, odataDateTime } from '../src/util/dates.js';

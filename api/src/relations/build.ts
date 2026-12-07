@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { UMAP } from 'umap-js';
 import type { ItemSummary, PreviewItem, RelationsGraph } from '@radar/shared';
 import type { Logger } from '../adapters/types.js';

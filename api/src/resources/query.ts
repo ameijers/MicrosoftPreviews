@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { NO_PRODUCT, trimProductPrefix, type ItemSummary } from '@radar/shared';
 
 /** What a feature is searched for: a cleaned-up title, its main words, and its product. */

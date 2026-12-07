@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { ItemSummary, Stage, Topic } from '@radar/shared';
 import { milestonesOf } from './quarter';
 import { QUARTER_COUNT, YEARS } from './timeline';

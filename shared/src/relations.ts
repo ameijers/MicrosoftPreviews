@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { trimProductPrefix } from './milestone.js';
 import type { ItemSummary, RelationKind } from './types.js';
 

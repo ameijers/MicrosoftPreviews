@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { ItemSummary, ResourceKind, ResourceProviderId, Stage } from './types.js';
 
 /**

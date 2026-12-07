@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import type { MappedItem } from '@radar/shared';
 import { m365Adapter, mapM365Item, type M365RawItem } from '../src/adapters/m365.js';

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import * as THREE from 'three';
 import { STATUS_COLOR, type RGraph } from '../relations';
 

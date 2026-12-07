@@ -33,6 +33,7 @@ Live: <https://microsoftpreviewradar.promethean.academy> (also at
 - [How the features work](#how-the-features-work)
 - [Data model](#data-model)
 - [Adding a source](#adding-a-source)
+- [Licence](#licence)
 
 ## Quick start (local)
 
@@ -711,3 +712,12 @@ See [`shared/src/types.ts`](shared/src/types.ts).
    [`api/src/dev/samples.ts`](api/src/dev/samples.ts) so the offline seed and e2e tests include it.
 4. Add tests that map the saved samples and cover every status and date shape.
 5. If the source needs access guidance, add rules to [`programs.json`](api/src/enrichment/programs.json).
+
+## Licence
+
+Copyright (c) 2026 Alexander Meijers. All rights reserved.
+
+This repository is public so that it can be read, **not** so that it can be reused. No licence is
+granted: you may not copy, use, run, deploy, modify, distribute or build on this code, in whole or in
+part, without written permission. See [LICENSE](LICENSE) for the full terms and for the third-party
+material (Microsoft sample data, the embedding model and npm packages) that keeps its own licence.

@@ -196,3 +196,7 @@ Secondary items are **announcements**, not roadmap entries. Most have one date (
 - Use each source's `Cache-Control` max-age as a lower bound between fetches; never fetch more often than every 6 hours.
 - Retry 3 times with exponential backoff and jitter on 429/5xx/network errors, and honour `Retry-After`.
 - Run sources sequentially, pausing 1 s between paged or multi-call requests.
+
+---
+
+© 2026 Alexander Meijers. All rights reserved. See [LICENSE](../LICENSE).

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import { createHttpClient, DEFAULT_USER_AGENT, HttpError, parseRetryAfter } from '../src/http/httpClient.js';
 

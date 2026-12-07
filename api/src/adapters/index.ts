@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { TokenCredential } from '@azure/identity';
 import type { SourceId } from '@radar/shared';
 import type { Config } from '../config.js';

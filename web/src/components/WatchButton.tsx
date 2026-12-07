@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { MAX_WATCHED, useWatch, watchActions } from '../watch';
 import { BellIcon, BellOffIcon } from './icons';
 

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * Local API server: the same handlers as the Azure Functions app, on plain Node http.
  * No Functions Core Tools, Azure account or Cosmos emulator needed (STORAGE_MODE=memory by default).

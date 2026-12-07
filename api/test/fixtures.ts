@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

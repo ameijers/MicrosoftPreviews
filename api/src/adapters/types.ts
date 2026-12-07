@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { AccessInfo, MappedItem, SourceId } from '@radar/shared';
 import type { HttpClient } from '../http/httpClient.js';
 

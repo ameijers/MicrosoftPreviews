@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import type { ItemSummary, Stage } from '@radar/shared';
 import { FAMILY_ORDER, LIFECYCLE } from './facets';
 import type { QuarterMilestone } from './quarter';

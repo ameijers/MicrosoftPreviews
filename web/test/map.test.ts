@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import { monthDate, type ItemSummary, type RelationsGraph } from '@radar/shared';
 import { buildMapModel, buildTerrain, heightAt, neighborsOf, principalAxes, STAGE_LIFT } from '../src/map';

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import { SAME_FEATURE_SCORE, toSummary, type PreviewItem } from '@radar/shared';
 import { mergeItem } from '../src/ingest/merge.js';

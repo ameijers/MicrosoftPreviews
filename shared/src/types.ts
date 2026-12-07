@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * Normalised data model shared by the API and the web app.
  * See docs/sources.md for how each source maps onto it.

@@ -1,5 +1,7 @@
 {
   "name": "@radar/web",
+  "author": "Alexander Meijers",
+  "license": "SEE LICENSE IN LICENSE",
   "version": "0.1.0",
   "private": true,
   "type": "module",

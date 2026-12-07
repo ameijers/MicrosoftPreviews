@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import { dayDate, monthDate, quarterDate } from '../src/fuzzyDate.js';
 import { itemSpan, primaryDate, spanOverlaps } from '../src/span.js';

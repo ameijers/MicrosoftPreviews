@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * Updates embeddings, related items and the 3D map for the current store (ingestion does this too).
  *

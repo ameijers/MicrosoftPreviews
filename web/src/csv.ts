@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { SOURCES, STAGES, type ItemSummary } from '@radar/shared';
 
 /**

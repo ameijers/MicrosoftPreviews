@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 

@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 /**
  * Words for explaining similarity and naming topics: lower case, without the words every roadmap item
  * uses ("preview", "support", "new"…) and without plain numbers.

@@ -1,5 +1,7 @@
 {
   "name": "@radar/api",
+  "author": "Alexander Meijers",
+  "license": "SEE LICENSE IN LICENSE",
   "version": "0.1.0",
   "private": true,
   "description": "Ingestion, storage and HTTP API (Azure Functions).",

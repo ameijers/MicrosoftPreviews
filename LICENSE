@@ -1,0 +1,48 @@
+Microsoft Preview Radar
+Copyright (c) 2026 Alexander Meijers. All rights reserved.
+
+This repository and everything in it (source code, infrastructure templates, tests, documentation,
+designs, images and other files), except the third-party material listed below, are the property of
+Alexander Meijers and are protected by copyright.
+
+NO LICENCE IS GRANTED. The code is published so that it can be read. Without prior written permission
+from Alexander Meijers, you may not:
+
+  - copy, reproduce or download the code for any purpose other than viewing it;
+  - use, run or deploy it, in whole or in part, for any purpose, commercial or not;
+  - modify it, translate it or create derivative works based on it;
+  - distribute, publish, sublicense, sell, rent or lend it, or make it available to others;
+  - include it, or any part of it, in another product, service, repository or data set, including
+    data sets used to train machine-learning or AI models.
+
+Viewing this repository on GitHub, and forking it within GitHub to the extent GitHub's Terms of Service
+require for public repositories, does not grant any of the rights above. A fork may not be used,
+changed or distributed in any way this notice prohibits.
+
+To ask for permission, contact Alexander Meijers through GitHub (https://github.com/ameijers).
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+-------------------------------------------------------------------------------------------------------
+Third-party material (not covered by the notice above)
+-------------------------------------------------------------------------------------------------------
+
+These remain the property of their owners and are used under their own terms:
+
+  - docs/source-samples/: responses saved from public Microsoft websites and feeds (Microsoft 365
+    roadmap, Azure Updates, Microsoft Fabric, Microsoft Learn, Microsoft Edge, Windows Insider blog,
+    GitHub changelog). Copyright Microsoft Corporation and GitHub, Inc. Kept only as test fixtures.
+  - Data shown by the app, and feature names and text in the screenshots in docs/images/, come from
+    those same public sources and belong to their owners.
+  - The embedding model all-MiniLM-L6-v2 (downloaded by api/scripts/fetch-model.mjs, not stored in this
+    repository): Apache License 2.0, by the sentence-transformers project and Xenova.
+  - npm packages installed by package.json and package-lock.json (including onnxruntime-web,
+    @huggingface/tokenizers, React, three.js and the Inter and Space Grotesk fonts): each under its own
+    licence, as stated in the package.
+
+Microsoft, Azure, Microsoft 365, Dynamics 365, Power Platform, Fabric, Windows, Edge and GitHub are
+trademarks of the Microsoft group of companies. This project is not affiliated with or endorsed by
+Microsoft.

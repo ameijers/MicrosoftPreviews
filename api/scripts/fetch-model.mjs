@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 // Downloads the sentence-embedding model used for the 3D map and related items into api/models/.
 // The model is small (about 23 MB, quantised) and runs locally; nothing is sent to a cloud service.
 import { mkdir, stat, writeFile } from 'node:fs/promises';

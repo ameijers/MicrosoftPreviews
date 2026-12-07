@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useSyncExternalStore, type CSSProperties } from 'react';
 import { readStored, writeStored } from './persist';
 

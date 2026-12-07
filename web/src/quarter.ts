@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { addQuarters, fuzzyDateEnd, type FuzzyDate, type ItemSummary, type Stage } from '@radar/shared';
 import { FAMILY_ORDER, familyValues, LIFECYCLE, passes } from './facets';
 import type { Lanes, ViewState } from './state';

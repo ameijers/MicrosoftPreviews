@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { describe, expect, it } from 'vitest';
 import type { AccessToken } from '@azure/identity';
 import { m365Adapter } from '../src/adapters/m365.js';

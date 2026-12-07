@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useEffect, useState } from 'react';
 import {
   ACCESS_CONFIDENCE,

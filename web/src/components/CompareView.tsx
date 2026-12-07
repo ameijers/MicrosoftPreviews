@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useState, type ReactNode } from 'react';
 import { addQuarters, trimProductPrefix } from '@radar/shared';
 import { byStage, compareQuarters, signed, TILE_LABEL } from '../compare';
