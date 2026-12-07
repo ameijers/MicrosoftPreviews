@@ -1,4 +1,11 @@
-import type { ItemSummary, RelationsGraph, ResourceIndex, ResourceLink, Stage } from '@radar/shared';
+import {
+  wordSet,
+  type ItemSummary,
+  type RelationsGraph,
+  type ResourceIndex,
+  type ResourceLink,
+  type Stage,
+} from '@radar/shared';
 import { FAMILY_ORDER } from './facets';
 
 /**
@@ -294,25 +301,6 @@ export function hopsFrom(
   return out;
 }
 
-// Words that say nothing about what a feature is about.
-const STOP = new Set(
-  (
-    'a an and are as at be by for from in into is it its of on or the to with without new now support ' +
-    'supports supported available availability general generally preview public private release released ' +
-    'update updates updated feature features ga using use via your you can will more microsoft based ' +
-    'enhanced improved improvements capability capabilities option options ability allow allows end ends ending ' +
-    'starting begins coming soon'
-  ).split(' '),
-);
-const wordsOf = (text: string) =>
-  new Set(
-    text
-      .toLowerCase()
-      .split(/[^a-z0-9+#.]+/)
-      .map((w) => w.replace(/^[.]+|[.]+$/g, ''))
-      .filter((w) => w.length > 2 && !STOP.has(w) && !/^d+$/.test(w)),
-  );
-
 export interface LinkReason {
   /** Products both features list. */
   products: string[];
@@ -320,17 +308,19 @@ export interface LinkReason {
   words: string[];
 }
 
+type Linkable = Pick<ItemSummary, 'title' | 'products'> & { tags?: string[] };
+
 /**
  * Why two similar features are linked, in terms a reader can check: the products they share, and the
  * words both use. The link itself comes from the meaning of the whole text (see the README), so it can
  * exist with neither: then it reads alike without sharing words.
  */
-export function whyLinked(a: ItemSummary, b: ItemSummary, max = 3): LinkReason {
+export function whyLinked(a: Linkable, b: Linkable, max = 3): LinkReason {
   const bp = new Set(b.products.map((p) => p.toLowerCase()));
   const products = a.products.filter((p) => bp.has(p.toLowerCase())).slice(0, max);
-  const taken = wordsOf(products.join(' '));
-  const wa = wordsOf(`${a.title} ${a.tags.join(' ')}`);
-  const wb = wordsOf(`${b.title} ${b.tags.join(' ')}`);
+  const taken = wordSet(products.join(' '));
+  const wa = wordSet(`${a.title} ${(a.tags ?? []).join(' ')}`);
+  const wb = wordSet(`${b.title} ${(b.tags ?? []).join(' ')}`);
   const words = [...wa]
     .filter((w) => wb.has(w) && !taken.has(w))
     .sort((x, y) => y.length - x.length || x.localeCompare(y))

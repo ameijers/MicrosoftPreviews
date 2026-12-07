@@ -6,7 +6,8 @@ import {
   type ResourceIndex,
   type ResourcesResponse,
 } from '@radar/shared';
-import { fetchGraph, fetchResources } from '../api';
+import { fetchResources } from '../api';
+import { loadMeaning } from '../meaning';
 import { domainOf, LIFECYCLE_LABEL, relTypeOf, type RelType } from '../facets';
 import { lifecycleOf } from '../quarter';
 import { usePersistentState } from '../persist';
@@ -49,9 +50,6 @@ const HOPS = [
 const TRAIL_MAX = 6;
 const LABEL_MAX = 36;
 const LIST_CAP = 20;
-
-let graphCache: Promise<RelationsGraph | null> | undefined;
-const loadGraph = () => (graphCache ??= fetchGraph().catch(() => null));
 
 const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
 const short = (s: string, n = 38) => (s.length > n ? `${s.slice(0, n - 2)}…` : s);
@@ -108,7 +106,7 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
   const [meaning, setMeaning] = useState<RelationsGraph | null>();
   useEffect(() => {
     let live = true;
-    void loadGraph().then((g) => live && setMeaning(g));
+    void loadMeaning().then((g) => live && setMeaning(g));
     return () => {
       live = false;
     };
@@ -691,8 +689,15 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
       {renderRail(top)}
       <main className="content rel-main" id="main" tabIndex={-1} aria-labelledby="rel-h">
         <h1 className="visually-hidden" id="rel-h">
-          Relations 3D
+          Relations: 3D map (experimental)
         </h1>
+        <div className="rel-mode">
+          <span className="badge-experimental">Experimental</span>
+          <span className="muted">The 3D map of every feature.</span>
+          <button type="button" className="link-btn" onClick={() => onChange({ map: undefined })}>
+            Back to the neighbourhood
+          </button>
+        </div>
         <div className="rel-goto" role="group" aria-label="Go to">
           <span className="eyebrow" aria-hidden="true">
             Go to

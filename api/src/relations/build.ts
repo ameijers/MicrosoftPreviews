@@ -4,6 +4,7 @@ import type { Logger } from '../adapters/types.js';
 import type { ItemStore } from '../storage/types.js';
 import { MODEL_ID, type Embedder } from './embedder.js';
 import type { RelationsStore, VectorSet } from './store.js';
+import { buildTopics, TOPICS_VERSION } from './topics.js';
 
 /** Neighbours kept per item in the graph (the UI filters further by score). */
 export const GRAPH_NEIGHBORS = 10;
@@ -150,6 +151,7 @@ export interface RelationsResult {
   removed: number;
   pending: number;
   graph: 'rebuilt' | 'unchanged' | 'deferred';
+  topics: 'rebuilt' | 'unchanged' | 'skipped';
   durationMs: number;
 }
 
@@ -219,13 +221,48 @@ export async function runRelations(opts: RelationsOptions): Promise<RelationsRes
 
   let graph: RelationsResult['graph'] = 'unchanged';
   const existing = await opts.relations.loadGraph();
+  let current = existing && existing.model === MODEL_ID ? existing : undefined;
   if (changed || opts.force || !existing || existing.model !== MODEL_ID) {
     if (pending > 0 && existing) {
       graph = 'deferred'; // finish embedding first; the old map stays up meanwhile
     } else {
-      await opts.relations.saveGraph(buildGraph(toSet(), now()));
+      current = buildGraph(toSet(), now());
+      await opts.relations.saveGraph(current);
       graph = 'rebuilt';
     }
+  }
+
+  // Topics follow the graph: rebuilt with it, or when missing or made by an older method.
+  let topics: RelationsResult['topics'] = 'skipped';
+  if (current) {
+    const previous = await opts.relations.loadTopics();
+    const stale = !previous || previous.version !== TOPICS_VERSION || previous.model !== current.model;
+    if (graph === 'rebuilt' || stale || opts.force) {
+      const unit = (data: Int8Array) => {
+        const v = new Float32Array(data.length);
+        let norm = 0;
+        for (let d = 0; d < data.length; d++) {
+          v[d] = data[d]! / 127;
+          norm += v[d]! * v[d]!;
+        }
+        norm = Math.sqrt(norm) || 1;
+        for (let d = 0; d < data.length; d++) v[d] = v[d]! / norm;
+        return v;
+      };
+      const file = buildTopics({
+        graph: current,
+        vector: (id) => {
+          const v = vectors.get(id);
+          return v ? unit(v.data) : undefined;
+        },
+        summaries,
+        ...(previous && previous.version === TOPICS_VERSION ? { previous } : {}),
+        now: now(),
+      });
+      await opts.relations.saveTopics(file);
+      topics = 'rebuilt';
+      opts.logger.info('topics rebuilt', { topics: file.topics.length });
+    } else topics = 'unchanged';
   }
   const result = {
     items: vectors.size,
@@ -233,6 +270,7 @@ export async function runRelations(opts: RelationsOptions): Promise<RelationsRes
     removed,
     pending,
     graph,
+    topics,
     durationMs: Date.now() - started,
   };
   opts.logger.info('relations finished', { ...result });

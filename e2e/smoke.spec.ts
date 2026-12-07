@@ -102,7 +102,7 @@ test('links from before the redesign still work', async ({ page }) => {
   await page.goto('/item/0000000000000000');
   await expect(page).toHaveURL(/\/\?item=0000000000000000/);
   // An unknown feature falls back to the overview.
-  await page.goto('/relations?item=0000000000000000');
+  await page.goto('/relations?map=3d&item=0000000000000000');
   await expect(page.getByRole('complementary', { name: 'The whole map' })).toBeVisible();
 });
 
@@ -206,7 +206,7 @@ test('sources page lists every source and links to its items', async ({ page }) 
 });
 
 test('relations 3D: fly to, travel, path, neighbourhood and camera controls', async ({ page, request }) => {
-  await page.goto('/relations');
+  await page.goto('/relations?map=3d');
   await expect(page.locator('.rmap canvas')).toBeVisible();
   await expect(page.getByRole('complementary', { name: 'The whole map' })).toBeVisible();
 
@@ -299,7 +299,7 @@ test('relations 3D: framed in the middle, while turning and after travelling, an
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript(() => localStorage.setItem('radar.relations.autoRotate', 'false'));
-  await page.goto('/relations');
+  await page.goto('/relations?map=3d');
   const map = page.locator('.rmap');
   await expect(map.locator('canvas')).toBeVisible();
   type Frame = { x0: number; y0: number; x1: number; y1: number };
@@ -450,13 +450,83 @@ test('watchlist: watch from another view, cards, change feed and alert settings'
   ).toEqual([]);
 });
 
+test('topics: the list, a topic page, and similar features in the details panel', async ({ page }) => {
+  await page.goto('/topics');
+  const list = page.getByRole('list', { name: 'Topics' });
+  const first = list.getByRole('link').first();
+  await expect(first).toBeVisible();
+  const name = await first.locator('.topic-name').innerText();
+
+  // A topic: its members on one timeline.
+  await first.click();
+  await expect(page).toHaveURL(/\/topics\?.*topic=t[0-9a-f]{11}/);
+  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What they share' })).toBeVisible();
+  const timeline = page.getByRole('region', { name: `Timeline of ${name}` });
+  const row = timeline.locator('.namebtn').first();
+  const title = (await row.getAttribute('title'))!;
+  await row.click();
+  await expect(page).toHaveURL(/item=[0-9a-f]{16}/);
+
+  // The details panel: the topic, and similar features with what they share.
+  const detail = page.getByRole('complementary', { name: title });
+  await expect(detail.getByRole('heading', { name: 'Similar features' })).toBeVisible();
+  await expect(detail.locator('.similar-topic', { hasText: name })).toBeVisible();
+  const similar = detail.locator('.similar-list .conn').first();
+  await expect(similar.locator('.conn-why')).toHaveText(/same product|both mention|reads alike/);
+  const other = await similar.locator('.conn-name').innerText();
+  await similar.click();
+  await expect(page.getByRole('complementary', { name: other })).toBeVisible();
+
+  // Back to the list: find, sort and narrow.
+  await page.getByRole('link', { name: '‹ All topics' }).click();
+  await expect(list).toBeVisible();
+  const word = name.split(/[ ·,]+/)[0]!;
+  await page.getByRole('searchbox', { name: 'Find a topic' }).fill(word);
+  await expect(list.getByRole('link').first()).toContainText(word);
+  const sort = page.getByRole('group', { name: 'Sort topics' }).getByRole('button', { name: 'A–Z' });
+  await sort.click();
+  await expect(sort).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('checkbox', { name: 'Only topics across families' }).check();
+});
+
+test('relations: the neighbourhood of a feature, and the experimental 3D map', async ({ page }) => {
+  await page.goto('/relations');
+  await expect(page.getByRole('heading', { name: 'Pick a feature to start' })).toBeVisible();
+  await page.getByRole('searchbox', { name: 'Find a feature' }).fill('Copilot Studio');
+  await page.getByRole('list', { name: 'Matching features' }).getByRole('button').first().click();
+  await expect(page).toHaveURL(/\/relations\?.*item=[0-9a-f]{16}/);
+
+  // Similar features around it, each saying why; one moves to the middle.
+  const map = page.getByRole('group', { name: /^Features like / });
+  await expect(map).toBeVisible();
+  const node = map.getByRole('button').first();
+  await expect(node).toHaveAttribute('aria-label', /% alike/);
+  await node.focus();
+  await expect(page.locator('.hood-caption')).toContainText('% alike');
+  const before = await map.getAttribute('aria-label');
+  await node.press('Enter');
+  await expect(map).not.toHaveAttribute('aria-label', before!);
+  await expect(page.getByRole('navigation', { name: 'Path' })).toBeVisible();
+
+  // The 3D map, marked experimental, and back.
+  await page.getByRole('button', { name: /3D map/ }).click();
+  await expect(page).toHaveURL(/map=3d/);
+  await expect(page.locator('.rmap canvas')).toBeVisible();
+  await expect(page.getByText('Experimental').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Back to the neighbourhood' }).click();
+  await expect(page.getByRole('group', { name: /^Features like / })).toBeVisible();
+});
+
 const A11Y_PAGES = [
   { name: 'quarter', url: `/?${Q}`, ready: 'region' },
   { name: 'quarter, filtered', url: `/?${Q}&st=ga&fam=-Azure&lanes=status`, ready: 'region' },
   { name: 'timeline', url: '/timeline?st=public-preview&zoom=2y', ready: 'region' },
   { name: 'compare', url: '/compare?qa=2026-Q3&qb=2026-Q4', ready: 'region' },
   { name: 'sources', url: '/sources', ready: 'article' },
-  { name: 'relations 3D', url: '/relations', ready: 'complementary' },
+  { name: 'topics', url: '/topics', ready: 'list' },
+  { name: 'relations', url: '/relations', ready: 'complementary' },
+  { name: 'relations 3D', url: '/relations?map=3d', ready: 'complementary' },
   { name: 'watchlist', url: '/watchlist', ready: 'complementary' },
 ] as const;
 

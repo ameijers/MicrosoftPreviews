@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { BlobServiceClient, type ContainerClient } from '@azure/storage-blob';
 import type { TokenCredential } from '@azure/identity';
-import type { RelationsGraph } from '@radar/shared';
+import type { RelationsGraph, TopicsFile } from '@radar/shared';
 
 /**
  * Item vectors, quantised to int8 (×127 of a unit vector), with the item version each was made from
@@ -23,6 +23,8 @@ export interface RelationsStore {
   saveVectors(v: VectorSet): Promise<void>;
   loadGraph(): Promise<RelationsGraph | undefined>;
   saveGraph(g: RelationsGraph): Promise<void>;
+  loadTopics(): Promise<TopicsFile | undefined>;
+  saveTopics(t: TopicsFile): Promise<void>;
 }
 
 interface VectorIndex {
@@ -46,6 +48,7 @@ const join2 = (index: VectorIndex, bin: Buffer): VectorSet => ({
 export class FileRelationsStore implements RelationsStore {
   private vectors?: VectorSet;
   private graph?: RelationsGraph;
+  private topics?: TopicsFile;
 
   constructor(private readonly dir?: string) {}
 
@@ -84,6 +87,18 @@ export class FileRelationsStore implements RelationsStore {
   async saveGraph(g: RelationsGraph) {
     this.graph = g;
     await this.write('graph.json', JSON.stringify(g));
+  }
+
+  async loadTopics() {
+    if (this.topics) return this.topics;
+    const body = await this.read('topics.json');
+    if (body) this.topics = JSON.parse(body.toString('utf8')) as TopicsFile;
+    return this.topics;
+  }
+
+  async saveTopics(t: TopicsFile) {
+    this.topics = t;
+    await this.write('topics.json', JSON.stringify(t));
   }
 }
 
@@ -128,5 +143,14 @@ export class BlobRelationsStore implements RelationsStore {
 
   async saveGraph(g: RelationsGraph) {
     await this.write('graph.json.gz', JSON.stringify(g), 'application/json');
+  }
+
+  async loadTopics() {
+    const body = await this.read('topics.json.gz');
+    return body ? (JSON.parse(body.toString('utf8')) as TopicsFile) : undefined;
+  }
+
+  async saveTopics(t: TopicsFile) {
+    await this.write('topics.json.gz', JSON.stringify(t), 'application/json');
   }
 }

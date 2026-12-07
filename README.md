@@ -2,7 +2,8 @@
 
 Preview Radar collects what Microsoft is previewing, rolling out, releasing and retiring (private and
 public previews, rollouts, general availability and retirement dates) from public Microsoft sources. It
-shows them quarter by quarter, side by side, on a timeline and on a 3D map of related features, with
+shows them quarter by quarter, side by side, on a timeline, grouped into topics and as a map of features
+that read alike, with
 "how to get access" guidance and related documentation, samples and articles for each feature.
 
 - **Using the site:** see the [user manual](docs/MANUAL.md): the views, filters, when data is refreshed,
@@ -64,14 +65,14 @@ More local setups (Functions Core Tools, the SWA CLI, the Cosmos DB emulator) ar
 
 ### Azure services
 
-| Service                              | Plan                      | Used for                                                                  |
-| ------------------------------------ | ------------------------- | ------------------------------------------------------------------------- |
-| Azure Static Web Apps                | Standard                  | Hosts the web app; forwards `/api` to the Functions app (linked backend)  |
-| Azure Functions                      | Flex Consumption, Node 22 | The HTTP API and the timers that read sources and collect related content |
-| Azure Cosmos DB for NoSQL            | Serverless                | Features, change events and per-source sync state                         |
-| Azure Blob Storage                   | Standard LRS              | Raw source snapshots, embeddings and the 3D map, related content          |
-| Azure Key Vault                      | Standard, RBAC            | Optional secrets only (GitHub token, Message Center client secret)        |
-| Application Insights + Log Analytics | Pay as you go             | Logs, traces and failures                                                 |
+| Service                              | Plan                      | Used for                                                                           |
+| ------------------------------------ | ------------------------- | ---------------------------------------------------------------------------------- |
+| Azure Static Web Apps                | Standard                  | Hosts the web app; forwards `/api` to the Functions app (linked backend)           |
+| Azure Functions                      | Flex Consumption, Node 22 | The HTTP API and the timers that read sources and collect related content          |
+| Azure Cosmos DB for NoSQL            | Serverless                | Features, change events and per-source sync state                                  |
+| Azure Blob Storage                   | Standard LRS              | Raw source snapshots, embeddings, the similarity graph and topics, related content |
+| Azure Key Vault                      | Standard, RBAC            | Optional secrets only (GitHub token, Message Center client secret)                 |
+| Application Insights + Log Analytics | Pay as you go             | Logs, traces and failures                                                          |
 
 Everything is created by the Bicep templates in [`infra/`](infra/) through the Azure Developer CLI.
 
@@ -79,15 +80,15 @@ Everything is created by the Bicep templates in [`infra/`](infra/) through the A
 
 An npm workspaces monorepo in TypeScript (~6.0):
 
-| Part                   | Main packages                                                                                                                                  |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `web/` (front end)     | React 19, Vite 8, three.js 0.187 (Relations 3D), DOMPurify 3 (sanitises source HTML), Inter and Space Grotesk fonts                            |
-| `api/` (Functions app) | @azure/functions 4, @azure/cosmos 4, @azure/storage-blob 12, @azure/identity 4 (managed identity)                                              |
-| `api/` (reading)       | fast-xml-parser (RSS), node-html-parser, marked (Markdown), sanitize-html, html-entities                                                       |
-| `api/` (meaning)       | onnxruntime-web and @huggingface/tokenizers (runs the all-MiniLM-L6-v2 embedding model locally), umap-js (3D layout)                           |
-| `shared/`              | The `PreviewItem` model, stages, families, fuzzy dates and filter helpers, used by both                                                        |
-| Tooling                | esbuild (bundles the Functions app), ESLint 10, Prettier 3, Vitest 5 (unit), Playwright 1.65 with axe-core (end-to-end and accessibility), tsx |
-| Infrastructure         | Bicep, Azure Developer CLI (`azure.yaml`), GitHub Actions (`.github/workflows/`)                                                               |
+| Part                   | Main packages                                                                                                                                                          |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web/` (front end)     | React 19, Vite 8, three.js 0.187 (the experimental 3D map), DOMPurify 3 (sanitises source HTML), Inter and Space Grotesk fonts                                         |
+| `api/` (Functions app) | @azure/functions 4, @azure/cosmos 4, @azure/storage-blob 12, @azure/identity 4 (managed identity)                                                                      |
+| `api/` (reading)       | fast-xml-parser (RSS), node-html-parser, marked (Markdown), sanitize-html, html-entities                                                                               |
+| `api/` (meaning)       | onnxruntime-web and @huggingface/tokenizers (runs the all-MiniLM-L6-v2 embedding model locally), umap-js (3D layout), Louvain community detection (topics, no library) |
+| `shared/`              | The `PreviewItem` model, stages, families, fuzzy dates and filter helpers, used by both                                                                                |
+| Tooling                | esbuild (bundles the Functions app), ESLint 10, Prettier 3, Vitest 5 (unit), Playwright 1.65 with axe-core (end-to-end and accessibility), tsx                         |
+| Infrastructure         | Bicep, Azure Developer CLI (`azure.yaml`), GitHub Actions (`.github/workflows/`)                                                                                       |
 
 No third-party AI service is called: the embedding model runs inside the Functions app. The optional
 Azure OpenAI enrichment is off by default.
@@ -97,16 +98,17 @@ Azure OpenAI enrichment is off by default.
 ```
  Microsoft sources ─────► Azure Functions (Flex Consumption, Node 22)
  (REST, RSS, Learn)        • ingestTimer     every 6 h: read sources, merge, record changes,
-                                             then update embeddings and the 3D map
+                                             then update embeddings, the graph and topics
  Learn, DevBlogs, ────►    • resourcesTimer  hourly: related content for features that are due
  GitHub, Stack Overflow    • ingestNow       HTTP, run an ingestion by hand (function key)
                            • GET /api/items, /items/{id}, /products, /changes, /sources,
-                             /graph, /items/{id}/related, /items/{id}/resources, /resources, /health
+                             /graph, /topics, /items/{id}/related, /items/{id}/resources,
+                             /resources, /health
                               │                                   │
                               ▼                                   ▼
                   Cosmos DB (serverless)                 Blob Storage
                   • items   (pk /productFamily)          • raw/        source snapshots (lifecycle-managed)
-                  • changes (pk /productFamily, TTL 400 d)• relations/  vectors + graph.json
+                  • changes (pk /productFamily, TTL 400 d)• relations/  vectors, graph, topics
                   • state   (pk /id)                     • resources/  resources.json.gz
                               ▲
                               │ linked backend (/api)
@@ -130,10 +132,10 @@ linked to the Static Web App as its backend. Linked backends need the SWA **Stan
 | -------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------- |
 | Read every source                      | Every 6 hours at minute 7 (00:07, 06:07, 12:07, 18:07 UTC)        | `ingestTimer`, CRON `0 7 */6 * * *`             |
 | Full read (finds removed features)     | Each source once every 7 days (`FULL_SYNC_DAYS`)                  | Part of the 6-hourly run                        |
-| Embeddings, similar features, 3D map   | Right after each ingestion, for new and changed features          | Same run (20-minute budget, continues next run) |
+| Embeddings, similar features, topics   | Right after each ingestion, for new and changed features          | Same run (20-minute budget, continues next run) |
 | Related content                        | Hourly at minute 37, up to 15 minutes per run                     | `resourcesTimer`, CRON `0 37 * * * *`           |
 | A feature's related content is renewed | When it's new or changed, or its links are 7 days old (3 if none) | First fill of all features takes about a day    |
-| API responses                          | Cached 5 minutes (the 3D map 10)                                  | `Cache-Control` headers                         |
+| API responses                          | Cached 5 minutes (the graph and topics 10)                        | `Cache-Control` headers                         |
 | The browser                            | Loads data once per page load                                     | Reload to see new data                          |
 
 A source is never read more often than every 6 hours (`MIN_INTERVAL_HOURS`), even when ingestion is
@@ -193,7 +195,7 @@ method POST, query `force=true`. Or, with the function key from the same page:
 curl -X POST "https://<functions-app>.azurewebsites.net/api/admin/ingest?force=true&code=<function key>"
 ```
 
-The first run reads every source in full and embeds every feature, so the 3D map may take a second run
+The first run reads every source in full and embeds every feature, so the graph and topics may take a second run
 (6 hours later, or run `ingestNow` again) to be complete. Related content fills itself over about a day.
 
 **Prod** uses the same template with `azd env set RADAR_ENVIRONMENT_TYPE prod`: longer log retention,
@@ -246,7 +248,7 @@ App settings (Azure), `local.settings.json` (Core Tools) or environment variable
 | `FULL_SYNC_DAYS`                                   | `7`         | Incremental sources get a full fetch (which detects removals) this often |
 | `FEATURE_MESSAGE_CENTER`                           | `false`     | Ingest your tenant's Message Center (see below)                          |
 | `FEATURE_AI_ENRICHMENT`                            | `false`     | Azure OpenAI "how to access" suggestions                                 |
-| `FEATURE_RELATIONS`                                | `true`      | Embeddings, related items and the 3D map after each ingestion            |
+| `FEATURE_RELATIONS`                                | `true`      | Embeddings, related items, the graph and topics after each ingestion     |
 | `RELATIONS_CONTAINER`                              | `relations` | Blob container for vectors and the graph (Azure)                         |
 | `RELATIONS_TIME_BUDGET_MINUTES`                    | `20`        | Embedding stops after this and continues next run                        |
 | `FEATURE_RESOURCES`                                | `true`      | Hourly "Learn more" link collection                                      |
@@ -280,8 +282,8 @@ npm run lint
 npm run build            # typecheck shared+api, bundle the Functions app (api/deploy), build web (web/dist)
 npm test                 # Vitest: shared, api (adapters run against docs/source-samples), web
 npm run test:e2e         # Playwright: smoke flow + axe accessibility (light and dark), offline
-npm run ingest -- [--force] [--full] [source…]   # also updates embeddings and the 3D map
-npm run relations -- [--force]  # embeddings + 3D map only, for the current store
+npm run ingest -- [--force] [--full] [source…]   # also updates embeddings, the graph and topics
+npm run relations -- [--force]  # embeddings, graph and topics only, for the current store
 npm run resources -- [--limit N] [--minutes M] [--id <itemId>]  # "Learn more" links for what is due
 npm run fetch:model             # download the embedding model into api/models (build does this too)
 npm run fetch:sample -- <source> [--since YYYY-MM-DD] [--show N] [--out file.json]
@@ -296,7 +298,7 @@ npm run fetch:sample -- <source> [--since YYYY-MM-DD] [--show N] [--out file.jso
 | `api/src/ingest/`              | Ingestion run, merge, history and change detection                                            |
 | `api/src/storage/`             | `ItemStore`: `MemoryStore` (local, optional JSON file) and `CosmosStore`; Blob snapshot store |
 | `api/src/enrichment/`          | `programs.json` "how to access" rules; optional Azure OpenAI pass                             |
-| `api/src/relations/`           | Local embeddings, nearest neighbours and the 3D layout                                        |
+| `api/src/relations/`           | Local embeddings, nearest neighbours, the 3D layout and topics                                |
 | `api/src/resources/`           | "Learn more" link search, scoring and storage                                                 |
 | `api/src/http-api/`            | The HTTP API, independent of Azure Functions                                                  |
 | `api/src/functions/`           | Azure Functions entry point (HTTP and timer triggers)                                         |
@@ -356,28 +358,56 @@ group's filter. Every filter shows as a removable chip.
 
 **Views** (the view is the path; everything else is in the query string, so any view can be shared):
 
-| Path         | View                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`          | **Quarter:** every milestone (preview, rollout, GA, retirement) in one quarter, in lanes by family or by status, on a month grid with a line for today. A milestone known only to the month spans that month. Future milestones are dashed (planned).                                                                                                                                                                                                                                                                                                                                                                     |
-| `/timeline`  | **Timeline:** 2024 to 2028, one row per feature grouped by family (groups fold), a bar segment per stage, a tick for retirement and a line for today. It opens on today. A zoom slider shows 5 years down to 6 months (`zoom=` months; Ctrl + wheel zooms around the pointer); an overview of milestones per quarter scrolls the track. Each family first shows 10 features, those with several stages and closest to today.                                                                                                                                                                                              |
-| `/relations` | **Relations 3D:** families orbit the centre, features cluster around their family by meaning, and the selected feature's related content sits beside it. Drag to orbit, scroll to zoom, click to fly, or pick a family and a feature from the Go to dropdowns; a path of where you have been, a neighbourhood depth (1 hop, 2 hops, everything), Fly to search, camera buttons. Layout settings, kept in this browser: features drawn (150, 400, 1,000 or all), spacing (1–3×: loosens each family's cluster, and moves families apart less) and auto-rotate. Labels that would overlap are hidden; hover names any node. |
-| `/compare`   | **Compare quarters:** two quarters side by side (`qa=`, `qb=`; by default the same quarter last year against this one). Tiles per milestone type with the change, the features that moved forward in both, both quarters' milestones by type (each links to the Quarter view) and a chart per family.                                                                                                                                                                                                                                                                                                                     |
-| `/watchlist` | **Watchlist and alerts:** watched features with their next milestone and a warning when an announced date moved; what changed (status, dates, new content) with unread state; alert rules and delivery choices. Kept in this browser: alerts are not sent yet (see below).                                                                                                                                                                                                                                                                                                                                                |
-| `/sources`   | Every source, its status, and a link to its items                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Path                | View                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                 | **Quarter:** every milestone (preview, rollout, GA, retirement) in one quarter, in lanes by family or by status, on a month grid with a line for today. A milestone known only to the month spans that month. Future milestones are dashed (planned).                                                                                                                                                                                                                             |
+| `/timeline`         | **Timeline:** 2024 to 2028, one row per feature grouped by family (groups fold), a bar segment per stage, a tick for retirement and a line for today. It opens on today. A zoom slider shows 5 years down to 6 months (`zoom=` months; Ctrl + wheel zooms around the pointer); an overview of milestones per quarter scrolls the track. Each family first shows 10 features, those with several stages and closest to today.                                                      |
+| `/topics`           | **Topics:** features grouped by subject across products and families, named after the products and words they share. Cards show size, families, a status bar, milestones in the 90 days either side of today and a sparkline per quarter; sort by most active, largest or A–Z (kept in this browser), search, and "only topics across families". A topic's page (`topic=`) shows what its features share, counts and their timeline.                                              |
+| `/relations`        | **Relations:** the neighbourhood of the selected feature in 2D. Up to 8 features at least 60% alike sit around it (closer and thicker when more alike), and up to 12 of their own matches on an outer ring; hover says what two features share, clicking moves a feature to the middle, and a path records where you have been. Find a feature, or start from one with a milestone coming up.                                                                                     |
+| `/relations?map=3d` | **3D map (experimental):** families orbit the centre, features cluster around their family by meaning, and the selected feature's related content sits beside it. Drag to orbit, scroll to zoom, click to fly, or pick a family and a feature from the Go to dropdowns; a path, a neighbourhood depth (1 hop, 2 hops, everything), Fly to search, camera buttons. Layout settings, kept in this browser: features drawn (150, 400, 1,000 or all), spacing (1–3×) and auto-rotate. |
+| `/compare`          | **Compare quarters:** two quarters side by side (`qa=`, `qb=`; by default the same quarter last year against this one). Tiles per milestone type with the change, the features that moved forward in both, both quarters' milestones by type (each links to the Quarter view) and a chart per family.                                                                                                                                                                             |
+| `/watchlist`        | **Watchlist and alerts:** watched features with their next milestone and a warning when an announced date moved; what changed (status, dates, new content) with unread state; alert rules and delivery choices. Kept in this browser: alerts are not sent yet (see below).                                                                                                                                                                                                        |
+| `/sources`          | Every source, its status, and a link to its items                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+
+The details panel, in the Quarter, Timeline, Topics and Relations views, lists **similar features** (with how alike they are and what they share) and links to the feature's topic.
 
 The filter rail and the details panel can be resized by dragging their inner edge (or with the arrow keys on it; Home resets); the widths are kept in this browser.
 
 **URL parameters:** `st`, `fam` and `rel` (repeated, one per value; a leading `-` means excluded, e.g.
 `fam=-Azure`), `ms=1`, `hide` (a hidden site), `src` (a source id), `q`, `quarter=2026-Q4`,
-`lanes=status`, `zoom=12` (timeline months on screen), `qa` and `qb` (the compared quarters) and `item` (the selected feature). Links from before the redesign (`?sel=…&stages=…&view=…`,
+`lanes=status`, `zoom=12` (timeline months on screen), `qa` and `qb` (the compared quarters), `item` (the selected feature), `topic` (an open topic) and `map=3d` (the 3D map). Links from before the redesign (`?sel=…&stages=…&view=…`,
 `/item/{id}`) are converted. The home page reopens the last view you used.
 
 The milestone rules are in [`web/src/quarter.ts`](web/src/quarter.ts), the filters in
 [`web/src/facets.ts`](web/src/facets.ts) and [`web/src/state.ts`](web/src/state.ts).
 
-### Relationships and the 3D map
+### Relationships, topics and the 3D map
 
-**Relations 3D** ([`web/src/relations.ts`](web/src/relations.ts)) draws families on an orbit, each
+**Similar features** come from the nearest-neighbour graph described below: the details panel lists a
+feature's neighbours, and says why each is linked (the same product, or title words both use, from
+[`shared/src/words.ts`](shared/src/words.ts)). **Relations**
+([`web/src/neighbourhood.ts`](web/src/neighbourhood.ts)) lays one feature's neighbourhood out in 2D:
+neighbours at ≥ 60% on an inner ring (distance by similarity), two of each one's own neighbours on an
+outer ring, and a line between inner neighbours that are ≥ 70% alike.
+
+**Topics** ([`api/src/relations/topics.ts`](api/src/relations/topics.ts)) are built from the same graph
+after it changes:
+
+1. Features dated 2024–2028 become nodes; each nearest-neighbour link of ≥ 60% becomes an edge, weighted
+   so that close links count much more than borderline ones.
+2. Louvain community detection finds tightly linked groups. Groups of more than 60 are split again at a
+   higher resolution; groups of fewer than 4, or whose members are on average less than 62% like their
+   centre, are dropped. Features that fit no group stay out of topics.
+3. Each topic is named after its dominant product and the title terms (words and word pairs) that are
+   most frequent in it and rare elsewhere (tf-idf).
+4. A topic keeps its id across runs while its members overlap the previous topic's by at least 40%, so
+   links to it survive small changes.
+
+The result (`topics.json.gz`, in the `relations` container) is served by `GET /api/topics`, without
+features that are no longer listed. On the live data: about 540 topics covering about 6,700 of 7,700
+features, 79 of them spanning more than one family, built in under a second.
+
+The **3D map (experimental)** ([`web/src/relations.ts`](web/src/relations.ts)) draws families on an orbit, each
 feature beside its family (placed within it by meaning, from the embedding map), and the selected
 feature's related content beside the feature. Lines mean:
 

@@ -304,3 +304,36 @@ export interface ResourceIndex {
   updatedAt?: string;
   items: Record<string, [ResourceKind, string, 0 | 1][]>;
 }
+
+/**
+ * A topic: features that read alike, grouped from the similarity network (see api/src/relations/topics.ts).
+ * Computed after each ingestion; ids stay the same while most of a topic's members do.
+ */
+export interface Topic {
+  id: string;
+  /** A short name made from what the members share, e.g. "Azure Backup · vaults, immutable". */
+  label: string;
+  /** The words and word pairs that set the topic apart, most telling first. */
+  terms: string[];
+  /** Products at least a third of the members list, most common first. */
+  products: string[];
+  /** Member item ids, the most typical first. */
+  members: string[];
+  /** How alike the members are: mean similarity to the topic's centre, 0–1. */
+  cohesion: number;
+}
+
+export interface TopicsFile {
+  model: string;
+  /** The algorithm version: topics are rebuilt when it changes. */
+  version: number;
+  generatedAt: string;
+  topics: Topic[];
+}
+
+/** GET /api/topics: topics with their members still listed; `available` is false before the first run. */
+export interface TopicsResponse {
+  available: boolean;
+  generatedAt?: string;
+  topics: Topic[];
+}

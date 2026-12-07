@@ -13,13 +13,15 @@ import {
   RelationsIcon,
   SearchIcon,
   TimelineIcon,
+  TopicsIcon,
 } from './icons';
 
 const NAV: Record<View, { label: string; icon: () => React.JSX.Element }> = {
   quarter: { label: 'Quarter', icon: QuarterIcon },
   compare: { label: 'Compare', icon: CompareIcon },
   timeline: { label: 'Timeline', icon: () => <TimelineIcon /> },
-  relations: { label: 'Relations 3D', icon: () => <RelationsIcon /> },
+  topics: { label: 'Topics', icon: () => <TopicsIcon /> },
+  relations: { label: 'Relations', icon: () => <RelationsIcon /> },
   watchlist: { label: 'Watchlist', icon: BellIcon },
 };
 

@@ -5,6 +5,8 @@ import { ActiveFilters } from './components/ActiveFilters';
 import { AppBar } from './components/AppBar';
 import { CompareView } from './components/CompareView';
 import { DetailPanel } from './components/DetailPanel';
+import { NeighbourhoodView } from './components/NeighbourhoodView';
+import { TopicsView } from './components/TopicsView';
 import { FilterRail } from './components/FilterRail';
 import { QuarterView } from './components/QuarterView';
 import { RelationsView } from './components/RelationsView';
@@ -147,7 +149,7 @@ export function App() {
   const watchData = useWatchData(watch.ids, watch.read, byId, state, today);
 
   const selected = (state.item && byId.get(state.item)) || visibleMs[0]?.item;
-  // The timeline has no first milestone to fall back on: only what was picked.
+  // Timeline, Topics and Relations have no first milestone to fall back on: only what was picked.
   const timelineItem = state.item ? byId.get(state.item) : undefined;
   const select = useCallback((id: string) => update({ item: id }, { replace: true }), [update]);
   const pickView = useCallback((f: Filters) => update({ ...f }), [update]);
@@ -210,7 +212,7 @@ export function App() {
             today={today}
             onChange={update}
           />
-        ) : view === 'relations' && load.status === 'ok' ? (
+        ) : view === 'relations' && state.map === '3d' && load.status === 'ok' ? (
           <RelationsView
             items={filtered}
             state={state}
@@ -259,6 +261,26 @@ export function App() {
                   filters={<ActiveFilters state={state} onChange={(patch) => update(patch)} />}
                 />
               )}
+              {load.status === 'ok' && view === 'topics' && (
+                <TopicsView
+                  items={filtered}
+                  state={state}
+                  today={today}
+                  onSelect={select}
+                  filters={<ActiveFilters state={state} onChange={(patch) => update(patch)} />}
+                />
+              )}
+              {load.status === 'ok' && view === 'relations' && (
+                <NeighbourhoodView
+                  items={filtered}
+                  all={byId}
+                  state={state}
+                  today={today}
+                  onSelect={select}
+                  onChange={(patch) => update(patch)}
+                  filters={<ActiveFilters state={state} onChange={(patch) => update(patch)} />}
+                />
+              )}
               {load.status === 'ok' && view === 'compare' && (
                 <CompareView
                   qa={qa}
@@ -281,6 +303,7 @@ export function App() {
             </main>
             {view === 'quarter' && load.status === 'ok' && (
               <DetailPanel
+                byId={byId}
                 {...(selected ? { item: selected } : {})}
                 state={state}
                 search={search}
@@ -289,15 +312,17 @@ export function App() {
                 onSelect={select}
               />
             )}
-            {view === 'timeline' && load.status === 'ok' && (
+            {(view === 'timeline' || view === 'topics' || view === 'relations') && load.status === 'ok' && (
               <DetailPanel
+                byId={byId}
                 {...(timelineItem ? { item: timelineItem } : {})}
                 state={state}
                 search={search}
                 today={today}
                 onChange={(patch) => update(patch)}
                 onSelect={select}
-                onTimeline
+                onTimeline={view === 'timeline'}
+                pickWhat="a feature"
               />
             )}
           </>

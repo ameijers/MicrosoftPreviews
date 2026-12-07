@@ -12,13 +12,14 @@ import { familyValues, isEmpty, passes, type FacetGroup, type Tri } from './face
  * Everything the user can set, shared by every view and kept in the URL (design/DESIGN.md §2.6), so
  * a view can be saved and shared. The view itself is the path.
  */
-export const VIEWS = ['quarter', 'compare', 'timeline', 'relations', 'watchlist'] as const;
+export const VIEWS = ['quarter', 'compare', 'timeline', 'topics', 'relations', 'watchlist'] as const;
 export type View = (typeof VIEWS)[number];
 
 export const VIEW_PATHS: Record<View, string> = {
   quarter: '/',
   compare: '/compare',
   timeline: '/timeline',
+  topics: '/topics',
   relations: '/relations',
   watchlist: '/watchlist',
 };
@@ -64,6 +65,10 @@ export interface ViewState {
   zoom: Zoom;
   /** The selected item (detail panel). */
   item?: string;
+  /** The open topic (Topics view). */
+  topic?: string;
+  /** Relations: the experimental 3D map instead of the neighbourhood. */
+  map?: '3d';
 }
 
 /** The axis of the timeline and the quarters you can page through. */
@@ -74,6 +79,8 @@ export const DATA_TO = '2028-12-31';
 
 const ISO_QUARTER = /^(\d{4})-(0[147]|10)-01$/;
 const ITEM_ID = /^[0-9a-f]{16}$/;
+/** Topic ids: "t" and hex, with an "x" added in the rare case two ids collide. */
+const TOPIC_ID = /^t[0-9a-f]{11}x*$/;
 
 const todayIso = (now: Date) => now.toISOString().slice(0, 10);
 
@@ -117,6 +124,7 @@ const validFam = (v: string) => v.length <= 200;
 export function parseState(search: string, now = new Date()): ViewState {
   const p = new URLSearchParams(search);
   const item = p.get('item') ?? '';
+  const topic = p.get('topic') ?? '';
   return {
     st: readGroup(p, 'st', validStage),
     fam: readGroup(p, 'fam', validFam),
@@ -137,6 +145,8 @@ export function parseState(search: string, now = new Date()): ViewState {
     lanes: p.get('lanes') === 'status' ? 'status' : 'family',
     zoom: parseZoom(p.get('zoom')),
     ...(ITEM_ID.test(item) ? { item } : {}),
+    ...(TOPIC_ID.test(topic) ? { topic } : {}),
+    ...(p.get('map') === '3d' ? { map: '3d' as const } : {}),
   };
 }
 
@@ -156,6 +166,8 @@ export function serializeState(s: ViewState, now = new Date()): string {
   if (s.lanes !== 'family') p.set('lanes', s.lanes);
   if (s.zoom !== ZOOM_DEFAULT) p.set('zoom', String(s.zoom));
   if (s.item) p.set('item', s.item);
+  if (s.topic) p.set('topic', s.topic);
+  if (s.map) p.set('map', s.map);
   const out = p.toString().replace(/%3A/g, ':');
   return out ? `?${out}` : '';
 }

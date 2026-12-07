@@ -67,6 +67,7 @@ http('related', 'items/{id}/related', (svc, req) => svc.related(req.params.id ??
 http('resources', 'items/{id}/resources', (svc, req) => svc.resources(req.params.id ?? ''));
 http('resourceIndex', 'resources', (svc) => svc.resourceIndex());
 http('graph', 'graph', (svc) => svc.graph());
+http('topics', 'topics', (svc) => svc.topics());
 http('products', 'products', (svc) => svc.products());
 http('changes', 'changes', (svc, req) => svc.changes(req.query));
 http('sources', 'sources', (svc) => svc.sources());

@@ -69,6 +69,7 @@ const routes: [RegExp, (m: RegExpMatchArray, q: URLSearchParams) => Promise<ApiR
   [/^\/api\/items\/([^/]+)$/, (m) => api.item(decodeURIComponent(m[1]!))],
   [/^\/api\/resources\/?$/, () => api.resourceIndex()],
   [/^\/api\/graph\/?$/, () => api.graph()],
+  [/^\/api\/topics\/?$/, () => api.topics()],
   [/^\/api\/products\/?$/, () => api.products()],
   [/^\/api\/changes\/?$/, (_m, q) => api.changes(q)],
   [/^\/api\/sources\/?$/, () => api.sources()],

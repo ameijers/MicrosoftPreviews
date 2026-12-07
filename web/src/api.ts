@@ -7,6 +7,7 @@ import type {
   ResourceIndex,
   ResourcesResponse,
   SourcesResponse,
+  TopicsResponse,
 } from '@radar/shared';
 
 export interface ItemsResponse {
@@ -45,6 +46,8 @@ export const fetchChanges = (days: number, signal?: AbortSignal) =>
 export const fetchSources = (signal?: AbortSignal) => getJson<SourcesResponse>('/api/sources', signal);
 
 export const fetchGraph = (signal?: AbortSignal) => getJson<RelationsGraph>('/api/graph', signal);
+
+export const fetchTopics = (signal?: AbortSignal) => getJson<TopicsResponse>('/api/topics', signal);
 
 export const fetchRelated = (id: string, signal?: AbortSignal) =>
   getJson<{ available: boolean; generatedAt?: string; items: RelatedItem[] }>(

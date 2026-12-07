@@ -30,14 +30,22 @@ const MORE_STEP = 50;
 
 const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? '' : 's'}`;
 
-function describe(r: TimelineRow): string {
+export function describe(r: TimelineRow): string {
   const parts = r.milestones.map(
     (m) => `${STAGE_SHORT[m.stage] ?? m.stage}${m.planned ? ' planned for' : ''} ${monthDate(m.date)}`,
   );
   return `${r.item.title}: ${parts.join(', ')}`;
 }
 
-function Track({ r, selected, onSelect }: { r: TimelineRow; selected: boolean; onSelect: () => void }) {
+export function Track({
+  r,
+  selected,
+  onSelect,
+}: {
+  r: TimelineRow;
+  selected: boolean;
+  onSelect: () => void;
+}) {
   return (
     // The name button is the accessible control for the row; the track is a larger mouse target.
     <div className={`trk${selected ? ' sel' : ''}`} aria-hidden="true" onClick={onSelect}>

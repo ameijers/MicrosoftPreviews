@@ -70,6 +70,18 @@ export const RelationsIcon = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
+/** Topics: three groups of dots. */
+export const TopicsIcon = ({ size = 16 }: { size?: number }) => (
+  <svg {...svg(size)} viewBox="0 0 16 16">
+    <circle cx="4.5" cy="4.5" r="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    <circle cx="11.5" cy="5.5" r="2.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    <circle cx="7" cy="11.5" r="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
+    <circle cx="4.5" cy="4.5" r="0.9" fill="currentColor" />
+    <circle cx="11.5" cy="5.5" r="0.9" fill="currentColor" />
+    <circle cx="7" cy="11.5" r="0.9" fill="currentColor" />
+  </svg>
+);
+
 export const BellIcon = () => (
   <svg {...svg(16)} viewBox="0 0 16 16">
     <path

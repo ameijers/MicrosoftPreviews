@@ -6,3 +6,4 @@ export * from './filter.js';
 export * from './milestone.js';
 export * from './relations.js';
 export * from './resources.js';
+export * from './words.js';

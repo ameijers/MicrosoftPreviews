@@ -16,6 +16,7 @@ import type { ViewState } from '../state';
 import { Link } from './common';
 import { ExternalIcon, HideIcon, RelationsIcon, TimelineIcon } from './icons';
 import { PanelResizer } from './PanelResizer';
+import { SimilarFeatures } from './SimilarFeatures';
 import { WatchButton } from './WatchButton';
 
 const formatDate = (iso: string) =>
@@ -197,10 +198,24 @@ interface Props {
   onSelect: (id: string) => void;
   /** Shown beside the timeline: no "Show on timeline" button. */
   onTimeline?: boolean;
+  /** Every feature the app shows, for the similar features list. */
+  byId?: Map<string, ItemSummary>;
+  /** What the empty panel asks you to pick. */
+  pickWhat?: string;
 }
 
 /** The selected feature (design/screens/Main.dc.html, right panel). */
-export function DetailPanel({ item, state, search, today, onChange, onSelect, onTimeline }: Props) {
+export function DetailPanel({
+  item,
+  state,
+  search,
+  today,
+  onChange,
+  onSelect,
+  onTimeline,
+  byId,
+  pickWhat = 'a milestone',
+}: Props) {
   const [full, setFull] = useState<PreviewItem | undefined>();
   useEffect(() => {
     if (!item) return;
@@ -216,9 +231,7 @@ export function DetailPanel({ item, state, search, today, onChange, onSelect, on
     return (
       <aside className="detail" aria-label="Selected feature">
         <PanelResizer panel="detail" />
-        <p className="muted">
-          Select {onTimeline ? 'a feature' : 'a milestone'} to see its lifecycle and related content.
-        </p>
+        <p className="muted">Select {pickWhat} to see its lifecycle and related content.</p>
       </aside>
     );
 
@@ -277,6 +290,8 @@ export function DetailPanel({ item, state, search, today, onChange, onSelect, on
         </Link>
         <WatchButton id={item.id} title={item.title} />
       </div>
+
+      {byId && <SimilarFeatures item={item} byId={byId} state={state} onSelect={onSelect} />}
 
       <RelatedContent id={item.id} state={state} onChange={onChange} onSelect={onSelect} />
 

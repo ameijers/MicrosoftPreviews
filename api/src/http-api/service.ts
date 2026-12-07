@@ -14,6 +14,8 @@ import {
   type ProductNode,
   type RelatedItem,
   type RelationsGraph,
+  type TopicsFile,
+  type TopicsResponse,
   type ResourceIndex,
   type ResourceLink,
   type ResourcesResponse,
@@ -302,6 +304,17 @@ export function createApiService(store: ItemStore, opts: ApiServiceOptions = {})
     return graphCache;
   }
 
+  // Topics change only after a relations run, like the graph.
+  let topicsCache: { file?: TopicsFile; at: number } | undefined;
+  async function loadTopics() {
+    const t = now().getTime();
+    if (!topicsCache || t - topicsCache.at > graphTtl) {
+      const file = await opts.relations?.loadTopics();
+      topicsCache = { ...(file ? { file } : {}), at: t };
+    }
+    return topicsCache.file;
+  }
+
   // Links change only after a resources run, so they are re-read at most every few minutes.
   let resourcesCache: { set?: ResourceSet; at: number } | undefined;
   async function loadResources() {
@@ -365,6 +378,22 @@ export function createApiService(store: ItemStore, opts: ApiServiceOptions = {})
             items: graph ? relatedItems(graph, id, byId) : [],
           },
         };
+      }),
+
+    topics: () =>
+      handle(async () => {
+        const [file, { items }] = await Promise.all([loadTopics(), summaries()]);
+        const listed = new Set(items.map((i) => i.id));
+        // Members removed since the topics were built are left out; a topic left too small goes.
+        const topics = (file?.topics ?? [])
+          .map((t) => ({ ...t, members: t.members.filter((id) => listed.has(id)) }))
+          .filter((t) => t.members.length >= 3);
+        const body: TopicsResponse = {
+          available: Boolean(file),
+          ...(file ? { generatedAt: file.generatedAt } : {}),
+          topics,
+        };
+        return { status: 200, headers: { 'Cache-Control': 'public, max-age=600' }, body };
       }),
 
     resourceIndex: () =>

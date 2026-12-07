@@ -3,7 +3,7 @@
 Preview Radar shows what Microsoft is previewing, rolling out, releasing and retiring across Azure,
 Microsoft 365, Dynamics 365, Power Platform, Security, Fabric, Windows and developer tools. It collects
 this from Microsoft's public roadmaps, update feeds and documentation, and shows it by quarter, on a
-timeline and on a 3D map of related features.
+timeline, grouped into topics, and as a map of features that read alike.
 
 This manual is for people using the site. To install or run it yourself, see the
 [README](../README.md).
@@ -16,7 +16,8 @@ This manual is for people using the site. To install or run it yourself, see the
 - [Finding your way around](#finding-your-way-around)
 - [Filters, search and saved views](#filters-search-and-saved-views)
 - [The views](#the-views): [Quarter](#quarter), [Compare](#compare), [Timeline](#timeline),
-  [Relations 3D](#relations-3d), [Watchlist](#watchlist), [Sources](#sources)
+  [Topics](#topics), [Relations](#relations), [3D map (experimental)](#3d-map-experimental),
+  [Watchlist](#watchlist), [Sources](#sources)
 - [Sharing and exporting](#sharing-and-exporting)
 - [What's kept in your browser](#whats-kept-in-your-browser)
 - [Keyboard](#keyboard)
@@ -45,13 +46,13 @@ page is right: every feature links to its source.
 
 ## When it's refreshed
 
-| What                          | How often                                                                            |
-| ----------------------------- | ------------------------------------------------------------------------------------ |
-| Features, statuses and dates  | Every 6 hours (at about 00:07, 06:07, 12:07 and 18:07 UTC)                           |
-| Features that were removed    | Once a week, a full read of each source finds features the source no longer lists    |
-| The 3D map and "similar" list | After each 6-hourly refresh, for the features that changed                           |
-| Related content               | Every hour, a batch at a time: each feature's links are looked up again every 7 days |
-| What you see in the browser   | When you open or reload the page; the site doesn't update an open page by itself     |
+| What                         | How often                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------ |
+| Features, statuses and dates | Every 6 hours (at about 00:07, 06:07, 12:07 and 18:07 UTC)                           |
+| Features that were removed   | Once a week, a full read of each source finds features the source no longer lists    |
+| Similar features and topics  | After each 6-hourly refresh, for the features that changed                           |
+| Related content              | Every hour, a batch at a time: each feature's links are looked up again every 7 days |
+| What you see in the browser  | When you open or reload the page; the site doesn't update an open page by itself     |
 
 The top bar shows when the sources were last read ("Sources synced 2 h ago"). If one failed, its dot
 turns amber; the [Sources](#sources) page says which one and why.
@@ -88,12 +89,12 @@ from the source's own status label for a few days around a milestone.
 
 ## Finding your way around
 
-- **Top bar:** the views (Quarter, Compare, Timeline, Relations 3D, Watchlist), the search box, when the
-  sources were last read, **Save view** and **Export**.
+- **Top bar:** the views (Quarter, Compare, Timeline, Topics, Relations, Watchlist), the search box,
+  when the sources were last read, **Save view** and **Export**.
 - **Filters**, on the left. On a narrow screen they fold behind a **Filters** button.
 - **The view** in the middle.
 - **Details**, on the right, for the selected feature: its lifecycle with dates, how to get access,
-  related content, its description and a link to the source.
+  similar features, related content, its description and a link to the source.
 
 **Resize the side panels** by dragging the inner edge of the filters or the details panel. A teal line
 shows when you're on it. Double-click the edge to reset it. With the keyboard, tab to the edge and use
@@ -156,14 +157,74 @@ a tick, and a line marks today.
 - Scroll sideways to move through time, or click a quarter in the overview bar below to jump there.
 - Each family shows 10 features at first, those with several stages and closest to today. **Show 50
   more** adds more; a family's name folds it away.
-- Select a feature to see its details in the panel on the right (lifecycle, how to get access, related
-  content and description), and its stages below the timeline, with links to the Quarter view and
-  Relations 3D.
+- Select a feature to see its details in the panel on the right (lifecycle, how to get access, similar
+  features, related content and description), and its stages below the timeline, with links to the
+  Quarter view and Relations.
 
-### Relations 3D
+**Similar features**, in the details panel of every view, lists the features that read most like the
+selected one, most alike first: how alike (as a percentage) and what they share ("same product: Entra
+ID", "both mention passkeys"). The first 5 show; **Show all** lists the rest. If the feature belongs to a
+topic, a link above the list opens it. Only features that pass your filters are listed.
 
-A 3D map: families orbit the centre, each feature sits beside its family, close to features that read
-alike, and the selected feature's related content sits beside it.
+### Topics
+
+Features grouped by subject, across products and families: "Entra ID · passkeys", "Azure Backup ·
+immutable vaults". Nobody files them by hand: after each refresh the radar groups features whose meaning
+is close (see [how the links are made](#how-the-links-are-made)) and names each group after the products
+and words its features share. Only features dated 2024 to 2028 are grouped. A feature belongs to one
+topic at most, and features that don't fit any group closely aren't in one.
+
+**The list**
+
+- Each card shows the topic's name, how many features it has and in which families, a bar of their
+  statuses, what happened lately ("3 milestones in the last 90 days · 2 coming in the next 90 · 1 new"),
+  and a small chart of milestones per quarter from 2024 to 2028, with a mark for today.
+- **Sort** by **Most active** (the most milestones in the 90 days either side of today; the default),
+  **Largest** or **A–Z**.
+- **Find a topic** searches names, words, products and families.
+- **Only topics across families** keeps the topics whose features come from more than one family (marked
+  **Across families**), such as identity features filed under both Security and Microsoft 365.
+- Your filters apply: a topic shows only the features that pass them, and disappears when fewer than 2
+  do.
+
+**A topic's page**
+
+- **What they share:** the products and words that name it, and how closely its features read alike.
+- Numbers: features, how many are in preview, rolling out or generally available, and milestones in the
+  last and next 90 days.
+- A timeline of its features, 2024 to 2028, earliest first. Select one to see its details on the right.
+- **‹ All topics** goes back to the list. The page's address can be shared like any other view.
+
+Topics are rebuilt after each refresh. A topic keeps its address while most of its features stay in it,
+but its name can change as features join or leave.
+
+### Relations
+
+The neighbourhood of one feature. The selected feature is in the middle. The features that read most
+like it sit around it, closer and joined by a thicker line the more alike they are. On an outer ring,
+each of those brings its own closest matches.
+
+- **Pick a feature:** select one in any other view, use **Find a feature** above the map, or start from
+  one of the features with a milestone coming up.
+- **Hover over** (or tab to) a feature to see how alike it is and what the two share. Its lines light
+  up.
+- **Click** a feature (or press Enter) to move it to the middle. **Path**, above the map, shows where
+  you've been; click a step to go back.
+- Colour is status. A line between two features on the inner ring means they read alike too (70% or
+  more).
+- Up to 8 features sit on the inner ring (60% alike or more) and up to 12 on the outer ring. Only
+  features that pass your filters are drawn; the feature in the middle stays even if it doesn't.
+- The details panel on the right shows the feature in the middle, with its full **Similar features**
+  list.
+
+### 3D map (experimental)
+
+**3D map**, in the Relations view, opens a 3D map of everything at once. It's experimental: good for a
+first look at how families and features cluster, but harder to read than the other views. **Back to the
+neighbourhood** returns to Relations.
+
+Families orbit the centre, each feature sits beside its family, close to features that read alike, and
+the selected feature's related content sits beside it.
 
 **Moving around**
 
@@ -186,7 +247,7 @@ alike, and the selected feature's related content sits beside it.
   the same product, or words both use ("both mention passkeys, entra"). Some read alike without sharing
   words. **How are these linked?**, under the name of the selected node, explains the rules.
 
-**How the links are made**
+#### How the links are made
 
 - **Similar:** a language model that runs inside the radar (nothing is sent to an outside service) reads
   each feature's title, products and summary, and turns them into a fingerprint of its meaning. Features
@@ -195,6 +256,8 @@ alike, and the selected feature's related content sits beside it.
 - **Part of:** the product family the source files the feature under.
 - **Related content:** found by searching Microsoft Learn, DevBlogs, GitHub and Stack Overflow for the
   feature, and kept only when it reads like the feature.
+- **Topics** and the **Relations** view use the same fingerprints. A topic is a group of features that
+  are closely linked to each other; Relations shows the links around one feature, from 60% alike.
 - Hover over any point to see its name. Labels that would overlap are hidden to keep the map readable.
 
 **Making it calmer or busier** (in the left panel, under **Layout**)
@@ -213,7 +276,7 @@ alike, and the selected feature's related content sits beside it.
 
 Follow the features you care about.
 
-- **Watch a feature** with the **Watch** button in its details (Quarter, Timeline or Relations 3D), or
+- **Watch a feature** with the **Watch** button in its details (in any view with the details panel), or
   search for it at the top of the Watchlist.
 - Each card shows the feature's status, its next milestone and when ("in 3 months"), or when it reached
   its latest stage. An amber warning shows when an announced date moved, and by how much.
@@ -250,26 +313,29 @@ browser:
 
 - your saved views and the last view you used;
 - the widths of the side panels;
-- Relations 3D layout: features drawn, spacing, auto-rotate and whether the legend is open;
+- how topics are sorted;
+- the 3D map's layout: features drawn, spacing, auto-rotate and whether the legend is open;
 - your watchlist, what you've read, and your alert settings.
 
 To start fresh, clear this site's data in your browser's settings (site settings, then "Clear data").
 
 ## Keyboard
 
-| Key               | Where                 | Does                                      |
-| ----------------- | --------------------- | ----------------------------------------- |
-| `/`               | Anywhere              | Jump to the search box                    |
-| Tab, Shift+Tab    | Anywhere              | Move between controls                     |
-| Arrow keys        | A panel's resize edge | Make the panel wider or narrower          |
-| Home              | A panel's resize edge | Reset its width                           |
-| Arrow keys        | Relations 3D map      | Turn (left and right) and tilt (up, down) |
-| `+` and `-`       | Relations 3D map      | Zoom in and out                           |
-| Home              | Relations 3D map      | Back to the overview                      |
-| Ctrl (⌘) + scroll | Timeline              | Zoom around the pointer                   |
+| Key               | Where                  | Does                                      |
+| ----------------- | ---------------------- | ----------------------------------------- |
+| `/`               | Anywhere               | Jump to the search box                    |
+| Tab, Shift+Tab    | Anywhere               | Move between controls                     |
+| Arrow keys        | A panel's resize edge  | Make the panel wider or narrower          |
+| Home              | A panel's resize edge  | Reset its width                           |
+| Enter             | A feature in Relations | Move it to the middle                     |
+| Arrow keys        | 3D map                 | Turn (left and right) and tilt (up, down) |
+| `+` and `-`       | 3D map                 | Zoom in and out                           |
+| Home              | 3D map                 | Back to the overview                      |
+| Ctrl (⌘) + scroll | Timeline               | Zoom around the pointer                   |
 
-Every view works with the keyboard and a screen reader. In Relations 3D, the panel on the right lists
-every connection, so you can travel the map without the mouse.
+Every view works with the keyboard and a screen reader. In Relations, every feature on the map can be
+reached with Tab and says how alike it is. In the 3D map, the panel on the right lists every connection,
+so you can travel the map without the mouse.
 
 ## Questions and problems
 
@@ -285,7 +351,16 @@ the next refresh.
 12 months, and a new feature's links take up to a day. When little is found, the panel shows links
 found for the most similar earlier features instead.
 
-**Relations 3D is slow or busy.** Set **Features drawn** to 150, raise the **Spacing**, or untick
+**A topic's name doesn't fit all its features.** Names come from the products and words most of its
+features share, so a few may not mention them. Topics are grouped by meaning, not by words.
+
+**A topic I bookmarked has gone.** Topics are rebuilt after each refresh. When most of a topic's
+features move to other topics, it gets a new address, and the old link shows the list of topics.
+
+**Relations says nothing reads closely alike.** Either no feature is 60% alike or more, or your filters
+hide the ones that are: try the **Everything** saved view.
+
+**The 3D map is slow or busy.** Set **Features drawn** to 150, raise the **Spacing**, or untick
 **Auto-rotate**. The view needs WebGL; if your browser has it turned off, the map says so.
 
 **The data looks old.** Reload the page. If "Sources synced" in the top bar says more than 6 hours ago,
