@@ -1,6 +1,6 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from 'react';
-import type { ItemSummary } from '@radar/shared';
+import type { ItemSummary, Stage } from '@radar/shared';
 import { LIFECYCLE_LABEL } from '../facets';
 import { useMeaning } from '../meaning';
 import {
@@ -13,9 +13,20 @@ import {
   type NNode,
 } from '../neighbourhood';
 import { milestonesOf } from '../quarter';
-import { STATUS_COLOR } from '../relations';
 import type { ViewState } from '../state';
 import { monthDate } from '../timeline';
+
+/** Status colours from the theme, so the map follows light and dark mode. */
+const STATUS_FILL: Record<Stage, string> = {
+  planned: 'var(--faint)',
+  'private-preview': 'var(--st-private)',
+  'public-preview': 'var(--st-public)',
+  'rolling-out': 'var(--st-rolling)',
+  ga: 'var(--st-ga)',
+  retiring: 'var(--st-retire)',
+  cancelled: 'var(--st-none)',
+  unknown: 'var(--st-none)',
+};
 import { reasonOf } from './SimilarFeatures';
 
 const SUGGEST = 8;
@@ -310,7 +321,7 @@ export function NeighbourhoodView({ items, all, state, today, onSelect, onChange
                 >
                   <title>{n.item.title}</title>
                   {n.ring === 0 && <circle r={r + 8} className="halo" />}
-                  <circle r={r} fill={STATUS_COLOR[n.item.stage]} />
+                  <circle r={r} fill={STATUS_FILL[n.item.stage]} />
                   <text x={dx} y={dy} textAnchor={anchor} className={`lbl lbl-${n.ring}`}>
                     {lines.map((line, i) => (
                       <tspan key={i} x={dx} dy={i ? lh : 0}>

@@ -28,7 +28,7 @@ export function PanelResizer({ panel }: { panel: Panel }) {
       aria-valuenow={width}
       aria-valuetext={`${width} pixels wide`}
       tabIndex={0}
-      title="Drag to resize. Double-click to reset."
+      data-tip="Drag to make this panel wider or narrower. Double-click to reset. With the keyboard: arrow keys."
       onPointerDown={(e) => {
         if (e.button !== 0) return;
         e.preventDefault();

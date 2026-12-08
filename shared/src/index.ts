@@ -8,3 +8,4 @@ export * from './milestone.js';
 export * from './relations.js';
 export * from './resources.js';
 export * from './words.js';
+export * from './areas.js';

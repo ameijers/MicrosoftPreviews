@@ -1,13 +1,16 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { NO_PRODUCT, type ProductFamily, type Stage } from '@radar/shared';
+import { NO_PRODUCT, OTHER_AREA, type ProductFamily, type Stage } from '@radar/shared';
 import {
   CLOUDS,
   cycle,
+  famDepth,
+  famKeyLabel,
   FAMILY_ORDER,
   isEmpty,
   LIFECYCLE,
   REL_TYPES,
+  STAGE_TIP,
   type FacetGroup,
   type Tri,
 } from '../facets';
@@ -24,6 +27,8 @@ export interface FacetCounts {
   cl: Record<string, number>;
   /** Per family: product key → count. */
   products: Record<string, [string, number][]>;
+  /** Per product key: area key → count, for the products that have areas. */
+  areas: Record<string, [string, number][]>;
   rel: Record<string, number>;
 }
 
@@ -54,12 +59,15 @@ function FacetRow({
   value,
   count,
   glyph,
+  tip,
   onToggle,
 }: {
   label: string;
   value: Tri | undefined;
   count: number;
   glyph?: string;
+  /** A plain-language explanation, shown as a bubble. */
+  tip?: string | undefined;
   onToggle: () => void;
 }) {
   return (
@@ -67,6 +75,7 @@ function FacetRow({
       className={`row${count === 0 && value === undefined ? ' row-zero' : ''}`}
       type="button"
       onClick={onToggle}
+      data-tip={tip}
       aria-label={`${label}${stateWord(value)}, ${count}. Activate to ${actionWord(value)}`}
     >
       <span className={`cb ${value === 1 ? 'cb-in' : value === -1 ? 'cb-ex' : ''}`}>
@@ -114,26 +123,85 @@ const productLabel = (key: string) => {
   return p === NO_PRODUCT ? 'General (no product)' : p;
 };
 
+const AREA_TIP =
+  'The source has no finer tag, so these areas come from words in the title and summary. A feature can be in more than one.';
+
+/** A product row; a large product has its areas underneath (Teams: Calling, Meetings…). */
+function ProductFacet({
+  pkey,
+  group,
+  count,
+  areas,
+  onToggle,
+}: {
+  pkey: string;
+  group: FacetGroup;
+  count: number;
+  areas: [string, number][];
+  onToggle: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(() => areas.some(([k]) => group[k] !== undefined));
+  const listId = useId();
+  const label = productLabel(pkey);
+  const row = <FacetRow label={label} value={group[pkey]} count={count} onToggle={() => onToggle(pkey)} />;
+  if (areas.length === 0) return row;
+  return (
+    <>
+      <div className="facet-family">
+        <button
+          type="button"
+          className="expander"
+          aria-expanded={open}
+          aria-controls={listId}
+          aria-label={`${open ? 'Hide' : 'Show'} ${label} areas`}
+          data-tip={
+            open ? undefined : `Split ${label} into areas, such as ${famKeyLabel(areas[0]![0], false)}.`
+          }
+          onClick={() => setOpen((o) => !o)}
+        >
+          <ChevronRight size={12} />
+        </button>
+        {row}
+      </div>
+      {open && (
+        <ul id={listId} className="facet-products facet-areas" aria-label={`${label} areas`}>
+          {areas.map(([key, n]) => (
+            <li key={key}>
+              <FacetRow
+                label={famKeyLabel(key, false)}
+                value={group[key]}
+                count={n}
+                tip={AREA_TIP}
+                onToggle={() => onToggle(key)}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
 /** A family row with its products underneath, opened with the expander. */
 function FamilyFacet({
   family,
   group,
   count,
   products,
+  areas,
   onToggle,
 }: {
   family: ProductFamily;
   group: FacetGroup;
   count: number;
   products: [string, number][];
+  areas: FacetCounts['areas'];
   onToggle: (value: string) => void;
 }) {
-  const [open, setOpen] = useState(() => products.some(([k]) => group[k] !== undefined));
-  const [find, setFind] = useState('');
+  const [open, setOpen] = useState(() =>
+    Object.keys(group).some((k) => famDepth(k) > 0 && k.startsWith(`${family}::`)),
+  );
   const listId = useId();
-  const shown = find
-    ? products.filter(([k]) => productLabel(k).toLowerCase().includes(find.toLowerCase()))
-    : products;
   return (
     <>
       <div className="facet-family">
@@ -151,33 +219,76 @@ function FamilyFacet({
         <FacetRow label={family} value={group[family]} count={count} onToggle={() => onToggle(family)} />
       </div>
       {open && (
-        <div id={listId}>
-          {products.length > 8 && (
-            <input
-              className="facet-filter"
-              type="search"
-              placeholder={`Find a ${family} product`}
-              aria-label={`Find a ${family} product`}
-              value={find}
-              onChange={(e) => setFind(e.target.value)}
-            />
-          )}
-          <ul className="facet-products" aria-label={`${family} products`}>
-            {shown.map(([key, n]) => (
-              <li key={key}>
-                <FacetRow
-                  label={productLabel(key)}
-                  value={group[key]}
-                  count={n}
-                  onToggle={() => onToggle(key)}
-                />
-              </li>
-            ))}
-            {shown.length === 0 && <li className="num">No product matches.</li>}
-          </ul>
-        </div>
+        <ul id={listId} className="facet-products" aria-label={`${family} products`}>
+          {products.map(([key, n]) => (
+            <li key={key}>
+              <ProductFacet pkey={key} group={group} count={n} areas={areas[key] ?? []} onToggle={onToggle} />
+            </li>
+          ))}
+        </ul>
       )}
     </>
+  );
+}
+
+/**
+ * "Find a product": one search over every product and area in every family, so a product filed under
+ * another family (Contact Center is Dynamics 365) is found by name.
+ */
+function ProductSearch({
+  counts,
+  group,
+  onToggle,
+}: {
+  counts: FacetCounts;
+  group: FacetGroup;
+  onToggle: (value: string) => void;
+}) {
+  const [find, setFind] = useState('');
+  const words = find.toLowerCase().split(/\s+/).filter(Boolean);
+  const all = [
+    ...Object.values(counts.products).flat(),
+    ...Object.values(counts.areas)
+      .flat()
+      .filter(([k]) => !k.endsWith(`::${OTHER_AREA}`)),
+  ];
+  const hits = words.length
+    ? all
+        .filter(([k]) => {
+          const text = `${famKeyLabel(k)} ${k.split('::')[0]}`.toLowerCase();
+          return words.every((w) => text.includes(w));
+        })
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 12)
+    : [];
+  return (
+    <div className="product-search">
+      <input
+        className="facet-filter"
+        type="search"
+        placeholder="Find a product or area…"
+        aria-label="Find a product or area"
+        data-tip="Search every product family at once. Try 'contact center', 'teams calling' or 'intune android'."
+        value={find}
+        onChange={(e) => setFind(e.target.value)}
+      />
+      {words.length > 0 && (
+        <ul className="facet-products facet-hits" aria-label="Matching products and areas">
+          {hits.map(([key, n]) => (
+            <li key={key}>
+              <FacetRow
+                label={famKeyLabel(key)}
+                tip={`In ${key.split('::')[0]}`}
+                value={group[key]}
+                count={n}
+                onToggle={() => onToggle(key)}
+              />
+            </li>
+          ))}
+          {hits.length === 0 && <li className="num facet-none">No product or area matches.</li>}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -297,6 +408,7 @@ export function FilterRail({
               key={s.id}
               label={s.label}
               glyph={s.id}
+              tip={STAGE_TIP[s.id]}
               value={state.st[s.id]}
               count={counts.st[s.id] ?? 0}
               onToggle={() => onChange({ st: cycle(state.st, s.id) })}
@@ -305,6 +417,11 @@ export function FilterRail({
         </Group>
 
         <Group title="Product family" group={state.fam} onReset={() => onChange({ fam: {} })}>
+          <ProductSearch
+            counts={counts}
+            group={state.fam}
+            onToggle={(v) => onChange({ fam: cycle(state.fam, v) })}
+          />
           {FAMILY_ORDER.map((f) => (
             <FamilyFacet
               key={f}
@@ -312,6 +429,7 @@ export function FilterRail({
               group={state.fam}
               count={counts.fam[f] ?? 0}
               products={counts.products[f] ?? []}
+              areas={counts.areas}
               onToggle={(v) => onChange({ fam: cycle(state.fam, v) })}
             />
           ))}

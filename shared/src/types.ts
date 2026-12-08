@@ -203,6 +203,8 @@ export interface ItemSummary {
   accessMethod: AccessMethod;
   publishedAt: string;
   lastModified: string;
+  /** Areas of large products ("Microsoft Teams::calling"), from areas.ts. Left out when none. */
+  areas?: string[];
 }
 
 export interface ProductNode {

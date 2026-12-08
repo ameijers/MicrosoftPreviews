@@ -1,8 +1,9 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import type { ItemSummary, ResourceIndex } from '@radar/shared';
 import { fetchItems, fetchResourceIndex } from './api';
-import { ActiveFilters } from './components/ActiveFilters';
+import { ActiveFilters, chipsOf } from './components/ActiveFilters';
 import { AppBar } from './components/AppBar';
 import { CompareView } from './components/CompareView';
 import { DetailPanel } from './components/DetailPanel';
@@ -13,9 +14,14 @@ import { QuarterView } from './components/QuarterView';
 import { RelationsView } from './components/RelationsView';
 import { SourcesPage } from './components/SourcesPage';
 import { TimelineView } from './components/TimelineView';
+import { TooltipLayer } from './components/Tooltip';
+import { Tour } from './components/Tour';
 import { WatchlistView } from './components/WatchlistView';
 import { countFacets, relatedCount } from './counts';
 import { downloadCsv } from './csv';
+import type { ExportFormat } from './components/ExportMenu';
+import { PrintReport } from './components/PrintReport';
+import { buildReport, download, toMarkdown } from './report';
 import { saveView, storedView } from './persist';
 import { milestonePasses, quarterMilestones, quarterOf } from './quarter';
 import { navigate, useLocation } from './router';
@@ -151,6 +157,40 @@ export function App() {
   const watch = useWatch();
   const watchData = useWatchData(watch.ids, watch.read, byId, state, today);
 
+  // Exports: CSV, Markdown, and a print layout for PDF. Ctrl+P prints the same report.
+  const report = useCallback(() => {
+    const scope =
+      view === 'quarter'
+        ? `Quarter view, ${quarter.label}`
+        : view === 'compare'
+          ? `Compare, ${qa.label} and ${qb.label}`
+          : 'all features that match the filters';
+    const filters = chipsOf(state)
+      .map((c) => `${c.group}: ${c.text}`)
+      .join('; ');
+    return buildReport(visibleItems, { scope, filters: filters || 'None', link: window.location.href });
+  }, [view, quarter, qa, qb, state, visibleItems]);
+  const [printing, setPrinting] = useState<ReturnType<typeof report>>();
+  const reportRef = useRef(report);
+  reportRef.current = report;
+  useEffect(() => {
+    const before = () => flushSync(() => setPrinting(reportRef.current()));
+    const after = () => setPrinting(undefined);
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, []);
+  const exportAs = (format: ExportFormat) => {
+    const stamp = todayIso();
+    if (format === 'csv') downloadCsv(visibleItems, `preview-radar-${stamp}.csv`);
+    else if (format === 'md')
+      download(toMarkdown(report()), `preview-radar-${stamp}.md`, 'text/markdown;charset=utf-8');
+    else window.print();
+  };
+
   const selected = (state.item && byId.get(state.item)) || visibleMs[0]?.item;
   // Timeline, Topics and Relations have no first milestone to fall back on: only what was picked.
   const timelineItem = state.item ? byId.get(state.item) : undefined;
@@ -194,11 +234,12 @@ export function App() {
         <div className="legacy" id="main">
           <SourcesPage />
         </div>
+        <TooltipLayer />
       </div>
     );
 
   return (
-    <div className="app">
+    <div className="app app-fit">
       <a href="#main" className="skip-link">
         Skip to results
       </a>
@@ -208,7 +249,7 @@ export function App() {
         query={query}
         onQuery={setQuery}
         onSave={() => setSaving(true)}
-        onExport={() => downloadCsv(visibleItems)}
+        onExport={exportAs}
         exportCount={visibleItems.length}
         unread={watchData.unread}
       />
@@ -344,6 +385,9 @@ export function App() {
           gives them. Not affiliated with Microsoft.
         </p>
       </footer>
+      <TooltipLayer />
+      {load.status === 'ok' && <Tour />}
+      {printing && <PrintReport report={printing} />}
     </div>
   );
 }

@@ -3,27 +3,56 @@ import { useEffect, useRef, useState } from 'react';
 import type { SourcesResponse } from '@radar/shared';
 import { fetchSources } from '../api';
 import { VIEW_PATHS, VIEWS, type View } from '../state';
+import { setTheme, useTheme } from '../theme';
 import { Link } from './common';
+import { ExportMenu, type ExportFormat } from './ExportMenu';
+import { startTour } from './Tour';
 import {
   BellIcon,
   BookmarkIcon,
+  HelpIcon,
   CompareIcon,
-  ExportIcon,
   LogoIcon,
+  MoonIcon,
   QuarterIcon,
   RelationsIcon,
   SearchIcon,
+  SunIcon,
   TimelineIcon,
   TopicsIcon,
 } from './icons';
 
-const NAV: Record<View, { label: string; icon: () => React.JSX.Element }> = {
-  quarter: { label: 'Quarter', icon: QuarterIcon },
-  compare: { label: 'Compare', icon: CompareIcon },
-  timeline: { label: 'Timeline', icon: () => <TimelineIcon /> },
-  topics: { label: 'Topics', icon: () => <TopicsIcon /> },
-  relations: { label: 'Relations', icon: () => <RelationsIcon /> },
-  watchlist: { label: 'Watchlist', icon: BellIcon },
+const NAV: Record<View, { label: string; icon: () => React.JSX.Element; tip: string }> = {
+  quarter: {
+    label: 'Quarter',
+    icon: QuarterIcon,
+    tip: 'What reaches preview, release or retirement in one quarter, month by month.',
+  },
+  compare: {
+    label: 'Compare',
+    icon: CompareIcon,
+    tip: 'Two quarters side by side: what moved on, slipped or is new.',
+  },
+  timeline: {
+    label: 'Timeline',
+    icon: () => <TimelineIcon />,
+    tip: 'Each feature as a bar from announcement to release, over several quarters.',
+  },
+  topics: {
+    label: 'Topics',
+    icon: () => <TopicsIcon />,
+    tip: 'Features grouped by subject, such as Teams Calling or Copilot, across all sources.',
+  },
+  relations: {
+    label: 'Relations',
+    icon: () => <RelationsIcon />,
+    tip: 'How one feature connects to others: same product, same topic, linked docs.',
+  },
+  watchlist: {
+    label: 'Watchlist',
+    icon: BellIcon,
+    tip: 'The features you watch, and what changed since you last looked.',
+  },
 };
 
 function ago(iso: string, now = Date.now()): string {
@@ -52,13 +81,39 @@ function SyncStatus() {
     .at(-1);
   const failing = enabled.filter((s) => s.lastError).length;
   return (
-    <Link className="sync" href="/sources">
+    <Link
+      className="sync"
+      href="/sources"
+      data-tip={
+        failing
+          ? 'Some sources could not be read last time. Open to see which, and what the radar reads.'
+          : 'The radar reads public Microsoft sources every 6 hours. Open to see which ones.'
+      }
+    >
       <span className={`sync-dot${failing ? ' warn' : ''}`} aria-hidden="true" />
       {data === undefined && 'Checking sources…'}
       {data === null && 'Sources'}
       {data && (last ? `Sources synced ${ago(last)}` : 'Sources not synced yet')}
       {failing > 0 && <span className="visually-hidden">, {failing} failing</span>}
     </Link>
+  );
+}
+
+/** Light or dark. Without a choice, the site follows the device. */
+function ThemeButton() {
+  const theme = useTheme();
+  const light = theme === 'light';
+  return (
+    <button
+      className="ibtn theme-btn"
+      type="button"
+      aria-pressed={light}
+      aria-label="Light mode"
+      data-tip={light ? 'Switch to dark mode.' : 'Switch to light mode: dark text on a light background.'}
+      onClick={() => setTheme(light ? 'dark' : 'light')}
+    >
+      {light ? <MoonIcon /> : <SunIcon />}
+    </button>
   );
 }
 
@@ -75,7 +130,7 @@ interface Props {
   query: string;
   onQuery: (q: string) => void;
   onSave?: () => void;
-  onExport?: () => void;
+  onExport?: (format: ExportFormat) => void;
   exportCount: number;
   /** Unread watchlist changes, shown as a badge on the Watchlist link. */
   unread?: number;
@@ -109,13 +164,14 @@ export function AppBar({ view, search, query, onQuery, onSave, onExport, exportC
       </Link>
       <nav className="viewnav" aria-label="Views">
         {VIEWS.map((v) => {
-          const { label, icon: Icon } = NAV[v];
+          const { label, icon: Icon, tip } = NAV[v];
           return (
             <Link
               key={v}
               className="navlink"
               href={`${VIEW_PATHS[v]}${filters}`}
               aria-current={view === v ? 'page' : undefined}
+              data-tip={tip}
             >
               <Icon />
               {label}
@@ -144,23 +200,27 @@ export function AppBar({ view, search, query, onQuery, onSave, onExport, exportC
       <div className="appbar-actions">
         <SyncStatus />
         {onSave && (
-          <button className="btn" type="button" onClick={onSave}>
+          <button
+            className="btn"
+            type="button"
+            onClick={onSave}
+            data-tip="Keep these filters under a name, to open them again in one click."
+          >
             <BookmarkIcon />
             Save view
           </button>
         )}
-        {onExport && (
-          <button
-            className="btn"
-            type="button"
-            onClick={onExport}
-            disabled={exportCount === 0}
-            aria-label={`Export ${exportCount} features as CSV`}
-          >
-            <ExportIcon />
-            Export
-          </button>
-        )}
+        {onExport && <ExportMenu count={exportCount} onExport={onExport} />}
+        <ThemeButton />
+        <button
+          className="ibtn"
+          type="button"
+          aria-label="Take the tour"
+          data-tip="A one-minute tour of the page: the views, the filters, the cards and the details."
+          onClick={startTour}
+        >
+          <HelpIcon />
+        </button>
       </div>
     </header>
   );

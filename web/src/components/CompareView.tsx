@@ -120,7 +120,7 @@ export function CompareView({ qa, qb, a, b, state, onChange, filters }: Props) {
                       <Link
                         className={`cmp-item${inBoth ? ' both' : ''}`}
                         href={href(m, q)}
-                        title={m.item.title}
+                        data-tip={m.item.title}
                       >
                         <span className="cmp-item-text">
                           <span className="cmp-item-name">
@@ -222,7 +222,7 @@ export function CompareView({ qa, qb, a, b, state, onChange, filters }: Props) {
           <ul>
             {journeys.map((j) => (
               <li key={j.item.id}>
-                <Link className="journey" href={href(j.to, late)} title={j.item.title}>
+                <Link className="journey" href={href(j.to, late)} data-tip={j.item.title}>
                   <span className="journey-name">
                     {trimProductPrefix(j.item.title, j.item.products[0] ?? '')}
                   </span>

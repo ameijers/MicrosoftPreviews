@@ -204,3 +204,35 @@ export function shortDate(d: FuzzyDate): string {
   if (d.precision === 'month') return `${m} ${d.value.slice(0, 4)}`;
   return d.label;
 }
+
+export interface LaneColumns {
+  /** Dated only to the quarter, half or year: they belong to no one month, so they get their own row. */
+  across: QuarterMilestone[];
+  /** One list per month of the quarter, by date. */
+  months: QuarterMilestone[][];
+}
+
+/**
+ * A lane's milestones per month column. Each month is listed (and shortened) on its own, so a busy
+ * month can never hide the next one; a date known only to the quarter is not pretended to be in its
+ * first month.
+ */
+export function laneColumns(items: QuarterMilestone[], q: Quarter): LaneColumns {
+  const across: QuarterMilestone[] = [];
+  const months: QuarterMilestone[][] = [[], [], []];
+  const first = Number(q.start.slice(5, 7));
+  for (const m of items) {
+    if (m.date.precision !== 'day' && m.date.precision !== 'month') {
+      across.push(m);
+      continue;
+    }
+    const i = Number(m.date.value.slice(5, 7)) - first;
+    months[Math.max(0, Math.min(2, i))]!.push(m);
+  }
+  return { across, months };
+}
+
+/** Where today's line goes in a month list: the number of milestones dated before today. */
+export function todayIndex(items: QuarterMilestone[], today: string): number {
+  return items.filter((m) => m.date.value < today).length;
+}

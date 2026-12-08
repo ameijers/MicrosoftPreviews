@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import {
+  areaLabel,
   NO_PRODUCT,
+  OTHER_AREA,
   PRODUCT_FAMILIES,
   productKey,
   type ItemSummary,
@@ -52,6 +54,18 @@ export const LIFECYCLE: { id: Stage; label: string }[] = [
   { id: 'ga', label: 'Generally available' },
   { id: 'retiring', label: 'Retiring' },
 ];
+/** Plain-language explanations of each status and its shape, for the bubbles on legends and filters. */
+export const STAGE_TIP: Partial<Record<Stage, string>> = {
+  planned: 'Dashed grey circle: announced or in development. Nobody can use it yet.',
+  'private-preview': 'Dashed purple circle: a few invited customers can try it. Not open to everyone.',
+  'public-preview':
+    'Half-filled orange circle: anyone can try it, but it is not finished. Not for everyday work yet.',
+  'rolling-out':
+    'Three-quarters blue circle: being switched on for organisations now. It may not have reached yours yet.',
+  ga: 'Filled blue circle: finished and supported. Safe for everyday work.',
+  retiring: 'Crossed grey circle: Microsoft will remove or stop supporting it on this date.',
+};
+
 export const LIFECYCLE_LABEL = Object.fromEntries(LIFECYCLE.map((s) => [s.id, s.label])) as Record<
   Stage,
   string
@@ -90,11 +104,38 @@ export const FAMILY_ORDER: ProductFamily[] = [
 // Any family added later still shows, at the end.
 for (const f of PRODUCT_FAMILIES) if (!FAMILY_ORDER.includes(f)) FAMILY_ORDER.push(f);
 
-/** The family group holds both families ("Azure") and products ("Azure::Azure Monitor"). */
-export function familyValues(item: Pick<ItemSummary, 'productFamily' | 'products'>): string[] {
+/**
+ * The family group holds families ("Azure"), products ("Azure::Azure Monitor") and areas of large products
+ * ("Microsoft 365::Microsoft Teams::calling").
+ */
+export function familyValues(item: Pick<ItemSummary, 'productFamily' | 'products' | 'areas'>): string[] {
   const products = item.products.length ? item.products : [NO_PRODUCT];
-  return [item.productFamily, ...products.map((p) => productKey(item.productFamily, p))];
+  return [
+    item.productFamily,
+    ...products.map((p) => productKey(item.productFamily, p)),
+    ...(item.areas ?? []).map((a) => productKey(item.productFamily, a)),
+  ];
 }
+
+/** How deep a family-group key goes: 0 a family, 1 a product, 2 an area. */
+export const famDepth = (key: string) => key.split('::').length - 1;
+
+/** "Microsoft 365::Microsoft Teams::calling" → "Microsoft 365::Microsoft Teams". */
+export const parentKey = (key: string) => key.slice(0, key.lastIndexOf('::'));
+
+/** A family-group key as the rail and the chips show it. */
+export function famKeyLabel(key: string, withProduct = true): string {
+  const [family, product, area] = key.split('::');
+  if (area !== undefined && product !== undefined) {
+    const label = areaLabel(product, area);
+    return withProduct && area !== OTHER_AREA ? `${shortProduct(product)} · ${label}` : label;
+  }
+  if (product !== undefined) return product === NO_PRODUCT ? `${family} (general)` : product;
+  return family ?? key;
+}
+
+/** "Microsoft Teams" → "Teams", "Microsoft Copilot (Microsoft 365)" → "Copilot". */
+export const shortProduct = (p: string) => p.replace(/^Microsoft /, '').replace(/ \(.*\)$/, '');
 
 /**
  * Related content types. The design has five; we collect no videos, so that one is left out. Our

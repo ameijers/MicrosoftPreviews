@@ -137,7 +137,7 @@ function RelatedContent({
                   <span className="rel-tag">{TAG[relTypeOf(l.kind)]}</span>
                   <span className="rel-body">
                     {/* The whole card opens the link (the anchor stretches over it in CSS). */}
-                    <a href={safeHref(l.url)} target="_blank" rel="noopener noreferrer" title={l.url}>
+                    <a href={safeHref(l.url)} target="_blank" rel="noopener noreferrer" data-tip={l.url}>
                       {l.title} <ExternalIcon />
                       <span className="visually-hidden"> (opens in a new tab)</span>
                     </a>
@@ -152,7 +152,7 @@ function RelatedContent({
                     type="button"
                     className="chipx hide-btn"
                     aria-label={`Hide every result from ${domain}`}
-                    title="Hide this source"
+                    data-tip="Hide everything from this website in related content."
                     onClick={() => onChange({ hide: [...state.hide, domain] })}
                   >
                     <HideIcon />
@@ -259,7 +259,13 @@ export function DetailPanel({
   };
 
   return (
-    <SidePanel panel="detail" label="Details" marker name={{ labelledBy: 'detail-title' }}>
+    <SidePanel
+      panel="detail"
+      label="Details"
+      marker
+      name={{ labelledBy: 'detail-title' }}
+      scrollKey={item.id}
+    >
       <div className="detail-head">
         <span className="eyebrow">
           {item.productFamily}
@@ -298,12 +304,20 @@ export function DetailPanel({
 
       <div className="detail-actions">
         {!onTimeline && (
-          <Link className="btn" href={withItem('/timeline')}>
+          <Link
+            className="btn"
+            data-tip="See this feature as a bar from announcement to release, next to related features."
+            href={withItem('/timeline')}
+          >
             <TimelineIcon size={14} />
             Show on timeline
           </Link>
         )}
-        <Link className="btn" href={withItem('/relations')}>
+        <Link
+          className="btn"
+          data-tip="See what this feature connects to: the same product, the same topic, linked docs and posts."
+          href={withItem('/relations')}
+        >
           <RelationsIcon size={14} />
           Explore relations
         </Link>

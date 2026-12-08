@@ -314,7 +314,7 @@ export function TimelineView({
                       type="button"
                       aria-pressed={isSel}
                       aria-label={describe(r)}
-                      title={r.item.title}
+                      data-tip={r.item.title}
                       onClick={() => onSelect(r.item.id)}
                     >
                       <span className={`g g-${r.item.stage}`} />
@@ -445,10 +445,18 @@ export function TimelineView({
           </ol>
           <span className="muted tl-related">{plural(related, 'related link')} indexed</span>
           <div className="tl-strip-links">
-            <Link className="btn" href={quarterHref}>
+            <Link
+              className="btn"
+              data-tip="Jump to the quarter where this feature reaches its next step."
+              href={quarterHref}
+            >
               Open in quarter view
             </Link>
-            <Link className="btn" href={relationsHref}>
+            <Link
+              className="btn"
+              data-tip="See what this feature connects to: the same product, the same topic, linked docs and posts."
+              href={relationsHref}
+            >
               Explore relations
             </Link>
             <WatchButton id={sel.item.id} title={sel.item.title} />

@@ -1,7 +1,14 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
 import { CosmosClient, type Container, type JSONObject, type OperationInput } from '@azure/cosmos';
 import type { TokenCredential } from '@azure/identity';
-import type { ChangeEvent, ItemSummary, PreviewItem, SourceId, SourceState } from '@radar/shared';
+import {
+  areasOf,
+  type ChangeEvent,
+  type ItemSummary,
+  type PreviewItem,
+  type SourceId,
+  type SourceState,
+} from '@radar/shared';
 import type { Logger } from '../adapters/types.js';
 import type { ChangeQuery, ItemStore } from './types.js';
 
@@ -75,13 +82,17 @@ export class CosmosStore implements ItemStore {
 
   async loadSummaries(): Promise<ItemSummary[]> {
     const { resources } = await this.items.items
-      .query<ItemSummary>(
+      .query<ItemSummary & { summary?: string }>(
         `SELECT c.id, c.source, c.sourceUrl, c.kind, c.title, c.productFamily, c.products, c.stage, c.dates,
-                c.clouds, c.tags, c.howToAccess.method AS accessMethod, c.publishedAt, c.lastModified
+                c.clouds, c.tags, c.howToAccess.method AS accessMethod, c.publishedAt, c.lastModified, c.summary
          FROM c WHERE NOT IS_DEFINED(c.removedAt)`,
       )
       .fetchAll();
-    return resources;
+    // The summary is read only to find the areas; it isn't part of the summary sent to the browser.
+    return resources.map(({ summary, ...s }) => {
+      const areas = areasOf({ ...s, ...(summary ? { summary } : {}) });
+      return areas.length ? { ...s, areas } : s;
+    });
   }
 
   async getItem(id: string): Promise<PreviewItem | undefined> {

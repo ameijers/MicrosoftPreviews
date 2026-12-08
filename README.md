@@ -508,18 +508,18 @@ endpoints.
 
 ## Sources
 
-| Source                     | Id                | What becomes an item                                                                                                                                                                                                     |
-| -------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Microsoft Copilot Roadmap  | `m365`            | Every roadmap item (M365, Dynamics 365, Power Platform, Security…)                                                                                                                                                       |
-| Azure Updates              | `azure`           | Every update                                                                                                                                                                                                             |
-| Fabric roadmap             | `fabric`          | Every feature (preview and GA rows merged)                                                                                                                                                                               |
-| Microsoft Learn What's new | `learn`           | Entra, Intune (+ in development), Defender XDR, Purview, Sentinel, Copilot Studio, Fabric; Microsoft 365 Copilot release notes (those without a roadmap ID); Windows deprecated features; Azure DevOps features timeline |
-| Edge Beta release notes    | `edge`            | Feature updates and announcements                                                                                                                                                                                        |
-| Windows Insider blog       | `windows-insider` | Feature posts (not the weekly build posts)                                                                                                                                                                               |
-| GitHub changelog           | `github`          | Every post                                                                                                                                                                                                               |
-| Microsoft Lifecycle        | `lifecycle`       | Each product on this year's and next year's "Ending support" pages, with its date                                                                                                                                        |
-| Microsoft Graph changelog  | `graph`           | Each API change entry of the last 12 months (beta = preview, v1.0 = GA)                                                                                                                                                  |
-| Message Center (optional)  | `message-center`  | Your tenant's posts, via Microsoft Graph; off by default                                                                                                                                                                 |
+| Source                     | Id                | What becomes an item                                                                                                                                                                                                                                                            |
+| -------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Microsoft Copilot Roadmap  | `m365`            | Every roadmap item (M365, Dynamics 365, Power Platform, Security…)                                                                                                                                                                                                              |
+| Azure Updates              | `azure`           | Every update                                                                                                                                                                                                                                                                    |
+| Fabric roadmap             | `fabric`          | Every feature (preview and GA rows merged)                                                                                                                                                                                                                                      |
+| Microsoft Learn What's new | `learn`           | Entra, Intune (+ in development), Defender XDR, Purview, Sentinel, Copilot Studio, Fabric; Microsoft 365 Copilot release notes (those without a roadmap ID); Windows deprecated features; Windows message center (not the routine update posts); Azure DevOps features timeline |
+| Edge Beta release notes    | `edge`            | Feature updates and announcements                                                                                                                                                                                                                                               |
+| Windows Insider blog       | `windows-insider` | Feature posts (not the weekly build posts)                                                                                                                                                                                                                                      |
+| GitHub changelog           | `github`          | Every post                                                                                                                                                                                                                                                                      |
+| Microsoft Lifecycle        | `lifecycle`       | Each product on this year's and next year's "Ending support" pages, with its date                                                                                                                                                                                               |
+| Microsoft Graph changelog  | `graph`           | Each API change entry of the last 12 months (beta = preview, v1.0 = GA)                                                                                                                                                                                                         |
+| Message Center (optional)  | `message-center`  | Your tenant's posts, via Microsoft Graph; off by default                                                                                                                                                                                                                        |
 
 [`docs/sources.md`](docs/sources.md) covers each source in detail: URLs, formats, quirks, stage and date
 mapping, and where the implementation differs from the spec.
@@ -535,12 +535,28 @@ fetch markers.
 
 The look and layout follow the Claude Design hand-off in [`design/`](design/): `DESIGN.md` (rules),
 `tokens.css` (colours, type, spacing; imported as is), `screens/*.dc.html` (mockups) and
-`REDESIGN-ISSUES.md` (the order of the work). It is dark only, and every status has a shape as well as
-a colour.
+`REDESIGN-ISSUES.md` (the order of the work). Every status has a shape as well as a colour.
+
+**Product areas** (`shared/src/areas.ts`): keyword rules that split a few large products (Teams,
+Copilot, Outlook, Purview, Entra, Intune) into areas, because no source tags anything finer than the
+product. The API adds `areas` ("Microsoft Teams::calling") to each item summary from the title and
+summary; the summary itself isn't sent. In the filters an area is a third level of the family group
+(`fam=Microsoft 365::Microsoft Teams::calling`). To add a product, add its rules and a test in
+`shared/test/areas.test.ts`.
+
+**Tour** (`web/src/components/Tour.tsx`): six steps, opened once per browser on the first visit
+(`radar.tour.done`) and from the **?** button. It doesn't open by itself in automated browsers
+(`navigator.webdriver`), so the end-to-end tests aren't blocked by it.
+
+**Light mode.** The design is dark; light mode overrides the tokens under `:root[data-theme='light']` at
+the end of `web/src/ui.css`, plus the few rules that used fixed colours. `web/src/theme.ts` sets
+`data-theme` before the first render: the stored choice (`radar.theme`), otherwise the device's
+`prefers-color-scheme`. The 3D map keeps its dark colours in both modes. The axe tests run every page in
+both themes.
 
 ### Layout, filters and views
 
-**Layout:** a top bar (views, search with the `/` shortcut, source sync status, Save view, Export CSV),
+**Layout:** a top bar (views, search with the `/` shortcut, source sync status, Save view, Export, light/dark, the tour),
 a filter rail on the left, the view, and a detail panel for the selected feature. The three never wrap:
 each side panel folds to a strip at its edge (`SidePanel.tsx`; the choice is kept in this browser as
 `radar.panels.open`). Below 1,100 px both start folded and open as a drawer over the view (Escape or a
@@ -561,7 +577,7 @@ group's filter. Every filter shows as a removable chip.
 
 | Path                | View                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                 | **Quarter:** every milestone (preview, rollout, GA, retirement) in one quarter, in lanes by family or by status, on a month grid with a line for today. A milestone known only to the month spans that month. Future milestones are dashed (planned).                                                                                                                                                                                                                             |
+| `/`                 | **Quarter:** every milestone (preview, rollout, GA, retirement) in one quarter, in lanes by family or by status, with a column per month and a line for today. A milestone dated only to the quarter, half or year goes in a "Sometime in" row above the months; a busy month shows its first milestones and "+N more". Comfortable or Compact text. Future milestones are dashed (planned). Bubbles explain buttons, views and status shapes on hover and keyboard focus.        |
 | `/timeline`         | **Timeline:** 2024 to 2028, one row per feature grouped by family (groups fold), a bar segment per stage, a tick for retirement and a line for today. It opens on today. A zoom slider shows 5 years down to 6 months (`zoom=` months; Ctrl + wheel zooms around the pointer); an overview of milestones per quarter scrolls the track. Each family first shows 10 features, those with several stages and closest to today.                                                      |
 | `/topics`           | **Topics:** features grouped by subject across products and families, named after the products and words they share. Cards show size, families, a status bar, milestones in the 90 days either side of today and a sparkline per quarter; sort by most active, largest or A–Z (kept in this browser), search, and "only topics across families". A topic's page (`topic=`) shows what its features share, counts and their timeline.                                              |
 | `/relations`        | **Relations:** the neighbourhood of the selected feature in 2D. Up to 8 features at least 60% alike sit around it (closer and thicker when more alike), and up to 12 of their own matches on an outer ring; hover says what two features share, clicking moves a feature to the middle, and a path records where you have been. Find a feature, or start from one with a milestone coming up.                                                                                     |

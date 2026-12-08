@@ -280,4 +280,27 @@ describe('facet counts', () => {
     expect(c.rel).toEqual({ docs: 1, community: 1 });
     expect(countFacets(rows, [a], index, { ...s, ms: true }, [a, b]).rel).toEqual({ docs: 1 });
   });
+
+  it('counts areas under their product, and an area filter narrows like a product', () => {
+    const call = item('1', { areas: ['Microsoft Teams::calling'] });
+    const meet = item('2', { areas: ['Microsoft Teams::meetings', 'Microsoft Teams::calling'] });
+    const chat = item('3', { areas: ['Microsoft Teams::chat'] });
+    const s = parseState('?fam=Microsoft 365::Microsoft Teams::calling', NOW);
+    expect([call, meet, chat].filter((i) => itemPasses(i, s)).map((i) => i.id.slice(-1))).toEqual(['1', '2']);
+    const rows = [call, meet, chat].map((i) => ({
+      item: i,
+      stage: i.stage,
+      passes: (skip?: 'st' | 'fam') => itemPasses(i, s, skip),
+    }));
+    const c = countFacets(rows, [call, meet], undefined, s, [call, meet, chat]);
+    // Products stay products: the area keys don't leak into the product list.
+    expect(c.products['Microsoft 365']).toEqual([['Microsoft 365::Microsoft Teams', 3]]);
+    expect(c.areas['Microsoft 365::Microsoft Teams']).toEqual([
+      ['Microsoft 365::Microsoft Teams::calling', 2],
+      ['Microsoft 365::Microsoft Teams::chat', 1],
+      ['Microsoft 365::Microsoft Teams::meetings', 1],
+    ]);
+    // An area filter survives a trip through the URL.
+    expect(serializeState(s, NOW)).toBe('?fam=Microsoft+365::Microsoft+Teams::calling');
+  });
 });

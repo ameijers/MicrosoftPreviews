@@ -16,6 +16,8 @@ interface Props {
   className?: string;
   /** The panel's accessible name: a label, or the id of its heading. */
   name: { label: string } | { labelledBy: string };
+  /** When this changes (the selected feature), the panel scrolls back to the top. */
+  scrollKey?: string;
   children: ReactNode;
 }
 
@@ -24,7 +26,7 @@ interface Props {
  * screens it sits beside the view (resizable, and folded or not as the reader left it). On narrow
  * screens it is a strip that opens as a drawer over the view, so it never drops below the content.
  */
-export function SidePanel({ panel, label, badge, marker, className = '', name, children }: Props) {
+export function SidePanel({ panel, label, badge, marker, className = '', name, scrollKey, children }: Props) {
   const { narrow, open } = usePanelsShown();
   const shown = open[panel];
   const base = `${panel === 'rail' ? 'rail' : 'detail'} ${className}`.trim();
@@ -32,6 +34,11 @@ export function SidePanel({ panel, label, badge, marker, className = '', name, c
   const aria = 'label' in name ? { 'aria-label': name.label } : { 'aria-labelledby': name.labelledBy };
   const hideRef = useRef<HTMLButtonElement>(null);
   const stripRef = useRef<HTMLButtonElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // Another feature selected: start its details at the top.
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [scrollKey]);
   const drawer = narrow && shown;
 
   // Folding gives the focus to the strip that opens it again.
@@ -61,7 +68,7 @@ export function SidePanel({ panel, label, badge, marker, className = '', name, c
       className="panel-strip"
       aria-expanded={shown}
       aria-controls={id}
-      title={`${shown ? 'Hide' : 'Show'} ${word}`}
+      data-tip={`${shown ? 'Hide' : 'Show'} ${word}`}
       onClick={() => setPanelOpen(panel, !shown)}
     >
       {panel === 'rail' ? <ChevronRight /> : <ChevronLeft />}
@@ -82,7 +89,7 @@ export function SidePanel({ panel, label, badge, marker, className = '', name, c
         aria-expanded={true}
         aria-controls={id}
         aria-label={`Hide ${word}`}
-        title={`Hide ${word}`}
+        data-tip={`Hide ${word}`}
         onClick={close}
       >
         {panel === 'rail' ? <ChevronLeft /> : <ChevronRight />}
@@ -108,11 +115,14 @@ export function SidePanel({ panel, label, badge, marker, className = '', name, c
         </aside>
       </>
     );
+  // Beside the view, the panel scrolls on its own: the resizer stays on its edge, the view stays put.
   return (
-    <aside className={base} {...aria} id={id}>
+    <aside className={`${base} panel-wide`} {...aria} id={id}>
       <PanelResizer panel={panel} />
-      {head}
-      {children}
+      <div className="panel-scroll" ref={scrollRef}>
+        {head}
+        {children}
+      </div>
     </aside>
   );
 }

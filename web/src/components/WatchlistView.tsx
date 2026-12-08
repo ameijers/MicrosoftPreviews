@@ -197,7 +197,7 @@ export function WatchlistView({ all, watch, data, state, today, onChange }: Prop
                     className="ibtn"
                     type="button"
                     aria-label={`Stop watching ${c.item.title}`}
-                    title="Stop watching"
+                    data-tip="Stop watching"
                     onClick={() => watchActions.toggle(c.item.id)}
                   >
                     <BellOffIcon />

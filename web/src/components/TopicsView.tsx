@@ -321,7 +321,7 @@ function TopicPage({
                 type="button"
                 aria-pressed={sel}
                 aria-label={describe(r)}
-                title={r.item.title}
+                data-tip={r.item.title}
                 onClick={() => onSelect(r.item.id)}
               >
                 <span className={`g g-${r.item.stage}`} />

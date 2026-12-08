@@ -31,7 +31,7 @@ test('quarter board: filters, detail panel, URL state and CSV', async ({ page })
 
   // Selecting a pill fills the detail panel and puts the feature in the URL.
   const pill = board.locator('.pill').first();
-  const title = (await pill.getAttribute('title'))!;
+  const title = (await pill.getAttribute('data-tip'))!;
   await pill.click();
   await expect(page).toHaveURL(/item=[0-9a-f]{16}/);
   const detail = page.getByRole('complementary', { name: title });
@@ -44,12 +44,13 @@ test('quarter board: filters, detail panel, URL state and CSV', async ({ page })
   await expect(page.getByRole('heading', { name: 'Q1 2027', level: 1 })).toBeVisible();
   await expect(page).toHaveURL(/quarter=2027-Q1/);
 
-  // CSV export downloads a file with a header row.
+  // CSV export, from the Export menu, downloads a dated file.
+  await page.getByRole('button', { name: /^Export \d+ features$/ }).click();
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('button', { name: /^Export \d+ features as CSV$/ }).click(),
+    page.getByRole('menuitem', { name: /CSV for Excel/ }).click(),
   ]);
-  expect(download.suggestedFilename()).toBe('preview-radar.csv');
+  expect(download.suggestedFilename()).toMatch(/^preview-radar-\d{4}-\d{2}-\d{2}\.csv$/);
 });
 
 test('the side panels resize by drag or keyboard, and keep their width', async ({ page }) => {
@@ -150,7 +151,7 @@ test('timeline: zoom, family groups, selected feature strip and overview', async
 
   // Selecting a feature fills the strip below and is kept in the URL.
   const second = timeline.locator('.namebtn').nth(1);
-  const title = (await second.getAttribute('title'))!;
+  const title = (await second.getAttribute('data-tip'))!;
   await second.click();
   await expect(page).toHaveURL(/\/timeline\?.*item=[0-9a-f]{16}/);
   await expect(second).toHaveAttribute('aria-pressed', 'true');
@@ -216,7 +217,7 @@ test('compare: quarter pickers, swap, tiles, columns and family chart', async ({
 
   // An item opens in the Quarter view, in its quarter, selected.
   const link = page.getByRole('region', { name: 'Q4 2026' }).locator('.cmp-item').first();
-  const title = (await link.getAttribute('title'))!;
+  const title = (await link.getAttribute('data-tip'))!;
   await link.click();
   await expect(page).toHaveURL(/localhost:\d+\/\?.*item=[0-9a-f]{16}/);
   await expect(page.getByRole('complementary', { name: title })).toBeVisible();
@@ -499,7 +500,7 @@ test('topics: the list, a topic page, and similar features in the details panel'
   await expect(page.getByRole('heading', { name: 'What they share' })).toBeVisible();
   const timeline = page.getByRole('region', { name: `Timeline of ${name}` });
   const row = timeline.locator('.namebtn').first();
-  const title = (await row.getAttribute('title'))!;
+  const title = (await row.getAttribute('data-tip'))!;
   await row.click();
   await expect(page).toHaveURL(/item=[0-9a-f]{16}/);
 
@@ -565,21 +566,50 @@ const A11Y_PAGES = [
   { name: 'watchlist', url: '/watchlist', ready: 'complementary' },
 ] as const;
 
-// The redesign is dark only (design/DESIGN.md).
-for (const { name, url, ready } of A11Y_PAGES)
-  test(`no serious accessibility violations (${name})`, async ({ page }) => {
-    await page.goto(url);
-    await expect(page.getByRole(ready).first()).toBeVisible();
-    if (name.startsWith('quarter')) await expect(page.locator('.pill').first()).toBeVisible();
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
-    const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-    expect(
-      serious.map(
-        (v) =>
-          `${v.id}: ${v.nodes
-            .map((n) => n.target.join(' '))
-            .slice(0, 3)
-            .join(' | ')}`,
-      ),
-    ).toEqual([]);
-  });
+// Both themes: dark (the design's default) and light.
+for (const theme of ['dark', 'light'] as const)
+  for (const { name, url, ready } of A11Y_PAGES)
+    test(`no serious accessibility violations (${name}, ${theme})`, async ({ page }) => {
+      await page.addInitScript((t) => localStorage.setItem('radar.theme', t), theme);
+      await page.goto(url);
+      await expect(page.getByRole(ready).first()).toBeVisible();
+      if (name.startsWith('quarter')) await expect(page.locator('.pill').first()).toBeVisible();
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+      expect(
+        serious.map(
+          (v) =>
+            `${v.id}: ${v.nodes
+              .map((n) => n.target.join(' '))
+              .slice(0, 3)
+              .join(' | ')}`,
+        ),
+      ).toEqual([]);
+    });
+
+test('explanation bubbles: on hover and on keyboard focus', async ({ page }) => {
+  await page.goto(`/?${Q}`);
+  await expect(page.locator('.pill').first()).toBeVisible();
+  const tip = page.getByRole('tooltip');
+
+  // Hover: the bubble explains the view, and the link is described by it.
+  const topics = page.getByRole('navigation', { name: 'Views' }).getByRole('link', { name: 'Topics' });
+  await topics.hover();
+  await expect(tip).toContainText('grouped by subject');
+  await expect(topics).toHaveAttribute('aria-describedby', 'app-tip');
+  await page.keyboard.press('Escape');
+  await expect(tip).toBeHidden();
+  await expect(topics).not.toHaveAttribute('aria-describedby', /app-tip/);
+
+  // The status legend explains each shape in plain words.
+  await page.getByRole('list', { name: 'Legend' }).getByText('Public preview').hover();
+  await expect(tip).toContainText('anyone can try it');
+  await page.mouse.move(0, 0);
+  await expect(tip).toBeHidden();
+
+  // Keyboard: tabbing onto a button shows its bubble straight away.
+  await page.getByRole('button', { name: 'Comfortable' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Compact' })).toBeFocused();
+  await expect(tip).toContainText('more features fit');
+});

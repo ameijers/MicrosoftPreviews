@@ -14,7 +14,13 @@ export function WatchButton({ id, title }: { id: string; title: string }) {
       aria-pressed={on}
       aria-label={`Watch ${title}`}
       disabled={full}
-      title={full ? `You can watch up to ${MAX_WATCHED} features` : undefined}
+      data-tip={
+        full
+          ? `You watch ${MAX_WATCHED} features, the most there is room for. Stop watching one to add this.`
+          : on
+            ? 'Stop following this feature.'
+            : 'Follow this feature: the Watchlist shows when its dates or status change.'
+      }
       onClick={() => watchActions.toggle(id)}
     >
       {on ? <BellOffIcon /> : <BellIcon />}

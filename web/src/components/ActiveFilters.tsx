@@ -1,6 +1,13 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
-import { NO_PRODUCT } from '@radar/shared';
-import { CLOUD_LABEL, LIFECYCLE_LABEL, REL_TYPES, setValue, type FacetGroup, type Tri } from '../facets';
+import {
+  CLOUD_LABEL,
+  famKeyLabel,
+  LIFECYCLE_LABEL,
+  REL_TYPES,
+  setValue,
+  type FacetGroup,
+  type Tri,
+} from '../facets';
 import { noFilters, type ViewState } from '../state';
 import { CheckIcon, CloseIcon, MinusIcon } from './icons';
 
@@ -14,13 +21,6 @@ interface Chip {
 }
 
 const REL_LABEL = Object.fromEntries(REL_TYPES.map((t) => [t.id, t.label]));
-
-const famLabel = (v: string) => {
-  const i = v.indexOf('::');
-  if (i === -1) return v;
-  const p = v.slice(i + 2);
-  return p === NO_PRODUCT ? `${v.slice(0, i)} (general)` : p;
-};
 
 /** Every applied filter as a removable chip (design/DESIGN.md §2.4). */
 export function chipsOf(s: ViewState): Chip[] {
@@ -37,7 +37,7 @@ export function chipsOf(s: ViewState): Chip[] {
     });
   const groups: [keyof Pick<ViewState, 'st' | 'fam' | 'rel' | 'cl'>, string, (v: string) => string][] = [
     ['st', 'Status', (v) => LIFECYCLE_LABEL[v as keyof typeof LIFECYCLE_LABEL] ?? v],
-    ['fam', 'Family', famLabel],
+    ['fam', 'Family', (v) => famKeyLabel(v)],
     ['cl', 'Cloud', (v) => CLOUD_LABEL[v] ?? v],
     ['rel', 'Content', (v) => REL_LABEL[v] ?? v],
   ];

@@ -1,4 +1,5 @@
 // Copyright (c) 2026 Alexander Meijers. All rights reserved. See LICENSE.
+import { areasOf } from './areas.js';
 import { itemSpan, spanOverlaps } from './span.js';
 import type { AccessMethod, ItemSummary, PreviewItem, ProductFamily, SourceId, Stage } from './types.js';
 
@@ -60,6 +61,7 @@ export function matchesFilter(item: ItemSummary, f: ItemFilter): boolean {
 }
 
 export function toSummary(item: PreviewItem): ItemSummary {
+  const areas = areasOf(item);
   return {
     id: item.id,
     source: item.source,
@@ -75,5 +77,6 @@ export function toSummary(item: PreviewItem): ItemSummary {
     accessMethod: item.howToAccess.method,
     publishedAt: item.publishedAt,
     lastModified: item.lastModified,
+    ...(areas.length ? { areas } : {}),
   };
 }

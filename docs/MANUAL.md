@@ -27,17 +27,17 @@ This manual is for people using the site. To install or run it yourself, see the
 
 Everything comes from public Microsoft sources. Nothing needs a sign-in, and nothing is added by hand.
 
-| Source                    | What it contributes                                                                                                                                                                                |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Microsoft Copilot Roadmap | The Microsoft 365 roadmap: Microsoft 365, Dynamics 365, Power Platform, Security…                                                                                                                  |
-| Azure Updates             | Azure previews, general availability and retirements                                                                                                                                               |
-| Fabric roadmap            | Microsoft Fabric features, planned and released                                                                                                                                                    |
-| Microsoft Learn           | What's new for Entra, Intune, Defender XDR, Purview, Sentinel, Copilot Studio and Fabric; the Microsoft 365 Copilot release notes; Windows deprecated features; the Azure DevOps features timeline |
-| Edge Beta release notes   | Microsoft Edge features and announcements                                                                                                                                                          |
-| Windows Insider blog      | Windows features being tested with Insiders                                                                                                                                                        |
-| GitHub changelog          | GitHub features and changes                                                                                                                                                                        |
-| Microsoft Lifecycle       | Products and versions that retire or reach the end of support this year and next                                                                                                                   |
-| Microsoft Graph changelog | Changes to the Microsoft Graph API in the last 12 months                                                                                                                                           |
+| Source                    | What it contributes                                                                                                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Microsoft Copilot Roadmap | The Microsoft 365 roadmap: Microsoft 365, Dynamics 365, Power Platform, Security…                                                                                                                                              |
+| Azure Updates             | Azure previews, general availability and retirements                                                                                                                                                                           |
+| Fabric roadmap            | Microsoft Fabric features, planned and released                                                                                                                                                                                |
+| Microsoft Learn           | What's new for Entra, Intune, Defender XDR, Purview, Sentinel, Copilot Studio and Fabric; the Microsoft 365 Copilot release notes; Windows deprecated features; the Windows message center; the Azure DevOps features timeline |
+| Edge Beta release notes   | Microsoft Edge features and announcements                                                                                                                                                                                      |
+| Windows Insider blog      | Windows features being tested with Insiders                                                                                                                                                                                    |
+| GitHub changelog          | GitHub features and changes                                                                                                                                                                                                    |
+| Microsoft Lifecycle       | Products and versions that retire or reach the end of support this year and next                                                                                                                                               |
+| Microsoft Graph changelog | Changes to the Microsoft Graph API in the last 12 months                                                                                                                                                                       |
 
 Each feature also gets **related content**: Microsoft Learn documentation and training, Microsoft code
 samples, Microsoft DevBlogs posts, GitHub repositories and answered Stack Overflow questions. Each link
@@ -92,13 +92,29 @@ from the source's own status label for a few days around a milestone.
 ## Finding your way around
 
 - **Top bar:** the views (Quarter, Compare, Timeline, Topics, Relations, Watchlist), the search box,
-  when the sources were last read, **Save view** and **Export**.
+  when the sources were last read, **Save view**, **Export** and the light/dark switch.
 - **Filters**, on the left.
 - **The view** in the middle.
 - **Details**, on the right, for the selected feature: its lifecycle with dates, how to get access,
   similar features, related content, its description and a link to the source.
 
-The three always sit side by side: the side panels never move below the view.
+The three always sit side by side: the side panels never move below the view. On screens at least 1,100
+pixels wide, each of the three scrolls by itself: scroll down a long quarter and the details stay where
+they are. Selecting another feature brings the details back to the top.
+
+**The tour.** On your first visit a six-step tour points out the views, the filters, the cards, the
+details and the buttons at the top. Skip it with Escape or **Skip the tour**; take it again any time with
+the **?** button at the top right.
+
+**Light or dark.** The sun button at the top right switches to light mode (dark text on a light
+background), the moon button back to dark. Until you pick one, the site follows your device's setting.
+The 3D map stays dark in both.
+
+**Explanation bubbles.** Rest the mouse on a button, a view name, a status shape in a legend or a filter
+for a moment, and a bubble explains it in plain words, such as "Half-filled orange circle: anyone can try
+it, but it is not finished." With the keyboard, tabbing onto it shows the bubble straight away. Escape, a
+click or scrolling closes it. On a milestone or a feature name, the bubble gives the full name when the
+card shortens it.
 
 **Fold a side panel away** to give the view more room: the **‹** button at the top of the filters folds
 them to the left edge, the **›** button at the top of the details folds them to the right edge. A folded
@@ -122,12 +138,32 @@ minus), and a third time to clear it. Within a group, included values combine wi
 value always wins. Different groups combine with "and". The number next to each value is how many
 features you'd see if you picked it.
 
-| Group            | What it filters                                                                         |
-| ---------------- | --------------------------------------------------------------------------------------- |
-| Lifecycle status | Planned, private preview, public preview, rolling out, generally available, retiring    |
-| Product family   | A family, or one product within it (open the family with its arrow)                     |
-| Cloud            | Commercial, GCC, GCC High, DoD, or **Not stated** (only the Microsoft 365 roadmap says) |
-| Related content  | Docs, blogs, code and community links, and **Microsoft sources only**                   |
+| Group            | What it filters                                                                                 |
+| ---------------- | ----------------------------------------------------------------------------------------------- |
+| Lifecycle status | Planned, private preview, public preview, rolling out, generally available, retiring            |
+| Product family   | A family, one product within it (open the family with its arrow), or an area of a large product |
+| Cloud            | Commercial, GCC, GCC High, DoD, or **Not stated** (only the Microsoft 365 roadmap says)         |
+| Related content  | Docs, blogs, code and community links, and **Microsoft sources only**                           |
+
+**Find a product or area**, at the top of Product family, searches every family at once. A product is
+filed under one family, which isn't always the one you'd guess: Contact Center is under Dynamics 365.
+Type "contact center", "teams calling" or "intune android" and click the result.
+
+**Areas** split a few large products more finely. Open a product with its arrow to see them:
+
+| Product                           | Areas                                                                                                                                                                                       |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Microsoft Teams                   | Calling & phone (including queues and contact centres), Meetings & events, Chat & channels, Rooms & devices, Copilot & agents, Apps & workflows, Admin & governance                         |
+| Microsoft Copilot (Microsoft 365) | Copilot Chat, Agents, In Word, Excel, PowerPoint, Outlook, Teams, Search & knowledge, Admin & control                                                                                       |
+| Outlook                           | Calendar & scheduling, Mail, Copilot in Outlook                                                                                                                                             |
+| Microsoft Purview                 | Data loss prevention, Labels & information protection, eDiscovery & audit, Insider risk & communication compliance, Retention & records, AI and Copilot security, Data governance & catalog |
+| Microsoft Entra                   | ID Governance, Sign-in & Conditional Access, External ID & guests, Agent ID, Private & Internet Access, Apps & workload identities                                                          |
+| Microsoft Intune                  | Windows, Apple, Android, App management, Security & compliance, Updates                                                                                                                     |
+
+The sources don't tag these areas: the Microsoft 365 roadmap says only "Microsoft Teams". The radar
+places a feature in an area by the words in its title and summary ("call", "PSTN", "queue" for Calling),
+so a feature can be in more than one area, and one that matches none is in **Other**. Treat the areas as
+a good first cut, not as Microsoft's own grouping.
 
 Every active filter, and the search, shows as a chip above the view. Remove one with its ×, or **Clear all**.
 A product the other filters leave nothing of stays listed at 0, so the list never loses one. **Reset all
@@ -146,18 +182,28 @@ filters and use **Save view** in the top bar. Saved views are kept in this brows
 
 ### Quarter
 
-Every milestone (preview, rollout, general availability, retirement) that falls in one quarter, on a
-month grid with a line for today.
+Every milestone (preview, rollout, general availability, retirement) that falls in one quarter, with a
+column per month.
 
 ![The Quarter view: Q4 2026 with lanes per family, and a feature selected in the details panel](images/quarter.png)
 
 _Above: Q4 2026, in lanes by family. Each card is one milestone: its shape and colour give the stage,
-and the line marked **Today** splits what happened from what's planned. A family shows its first
-milestones; **Show all** lists the rest. The selected feature is on the right, with its lifecycle and
-its similar features._
+and the line marked **Today** splits what happened from what's planned. The selected feature is on the
+right, with its lifecycle and its similar features._
 
 - Move between quarters with the arrows beside the title (2024 to 2028). It opens on the current quarter.
 - **Group lanes by** family or by status.
+- **Each lane has three columns, one per month.** A milestone sits in the month its date falls in, sorted
+  by date. The current month is tinted and marked **Today**, with a line in it between what happened and
+  what's coming.
+- **"Sometime in Q4 2026"**, at the top of a lane, holds milestones the source dates only to the quarter,
+  the half year or the year. They can land any time in the quarter, so they don't sit in a month.
+- A busy month shows its first milestones, then **+12 more in November**: click it to list the rest of
+  that month, and **Show fewer** to fold them again. Every month and the "Sometime" row fold on their own.
+- **Text: Comfortable or Compact.** Comfortable (the default) uses larger text and full names, with 4
+  milestones per month before "+ more". Compact uses smaller cards and shows 8. The site remembers your
+  choice.
+- On a narrow screen the board scrolls sideways, so the months keep their width.
 - Click a milestone to see the feature in the details panel.
 
 ### Compare
@@ -378,7 +424,16 @@ was last read. **Up to date** means the last read worked._
 
 - **The address is the view.** Filters, the quarter, the zoom and the selected feature are all in the
   link, so copy the address bar to share exactly what you see.
-- **Export** downloads the features in the current view as a CSV file you can open in Excel.
+- **Export** downloads the features in the current view. In the Quarter view that's the features with a
+  milestone in the quarter; in Compare, those of both quarters; elsewhere, every feature that matches the
+  filters. Pick a format from the menu:
+  - **CSV for Excel:** one row per feature, with every date in its own column.
+  - **Markdown:** a readable list per product family, with the status, the dates and a link to the
+    source. Paste it into a wiki, a Teams post or an email. At the top: what it covers, the filters, the
+    date, and a link that opens the same view.
+  - **PDF or print:** the same report in black on white, ready to print. To get a PDF, choose "Save as
+    PDF" (or "Microsoft Print to PDF") as the printer. Printing the page any other way (Ctrl+P) gives the
+    same report.
 - The home page reopens the last view you used.
 
 ## What's kept in your browser
@@ -389,6 +444,9 @@ browser:
 - your saved views and the last view you used;
 - the widths of the side panels, and which ones you folded away;
 - how topics are sorted;
+- the Quarter view's text size (Comfortable or Compact);
+- light or dark mode, once you've picked one;
+- that you've seen the tour;
 - the 3D map's layout: features drawn, spacing, auto-rotate and whether the legend is open;
 - your watchlist, what you've read, and your alert settings.
 
@@ -400,6 +458,7 @@ To start fresh, clear this site's data in your browser's settings (site settings
 | ----------------- | ---------------------- | ----------------------------------------- |
 | `/`               | Anywhere               | Jump to the search box                    |
 | Tab, Shift+Tab    | Anywhere               | Move between controls                     |
+| Escape            | Anywhere               | Close an explanation bubble               |
 | Arrow keys        | A panel's resize edge  | Make the panel wider or narrower          |
 | Home              | A panel's resize edge  | Reset its width                           |
 | Enter             | A feature in Relations | Move it to the middle                     |

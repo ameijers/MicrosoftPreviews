@@ -679,7 +679,11 @@ export function RelationsView({ items, state, index, today, onChange, renderRail
               >
                 Open in quarter view
               </Link>
-              <Link className="btn" href={`/timeline${serializeState({ ...state, item: item.id })}`}>
+              <Link
+                className="btn"
+                data-tip="See this feature as a bar from announcement to release, next to related features."
+                href={`/timeline${serializeState({ ...state, item: item.id })}`}
+              >
                 Show on timeline
               </Link>
               <WatchButton id={item.id} title={item.title} />
