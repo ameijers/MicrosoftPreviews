@@ -18,6 +18,7 @@ const LEARN_LABELS: Record<string, string> = {
   'm365-copilot': 'Microsoft 365 Copilot release notes',
   'windows-deprecated': 'Windows deprecated features',
   'azure-devops': 'Azure DevOps features timeline',
+  'windows-message-center': 'Windows message center',
 };
 
 const learnEndpoint = (p: LearnPage): Endpoint => ({

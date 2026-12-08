@@ -76,6 +76,37 @@ export interface LearnTable {
   requireDate?: boolean;
   /** One entry per line of the feature cell (lifecycle pages list several products per row). */
   splitLines?: boolean;
+  /** The bold text in the feature cell is the title, the rest of the cell the description. */
+  boldTitle?: boolean;
+  /** Rows whose title matches are skipped (routine posts such as monthly update notices). */
+  skipTitle?: RegExp;
+  /** The stage read from the title, when the table's stage isn't the same for every row. */
+  stageOf?: (title: string) => Stage;
+  /** The feature cell's id is the row's anchor (and identifies it, so a retitled row stays one item). */
+  cellAnchor?: boolean;
+}
+
+/** Windows message center: what a routine post looks like (updates, office hours, recaps, reminders). */
+export const WINDOWS_MC_ROUTINE =
+  /security update is (now )?available|non-security preview update|out-of-band|office hours|news you can use|^\d+-day reminder|^reminder:|time ?zone|daylight saving|outage|^it resources|^what's new and what's next|^how to get|\bblog\b|\bguide\b|guidance|best practices/i;
+
+/** Windows message center: the stage a post's title implies. */
+export function windowsMessageStage(title: string): Stage {
+  if (/\bprivate preview\b/i.test(title)) return 'private-preview';
+  if (/\bpublic preview\b|\bin preview\b/i.test(title)) return 'public-preview';
+  if (
+    /\b(retire|retiring|retirement|deprecat|removal of|removing|end of (updates|support|servicing|mainstream)|reached end|reach end)/i.test(
+      title,
+    )
+  )
+    return 'retiring';
+  if (
+    /^(take action|action recommended|prepare for|plan for)\b|\bhardening\b|\benforcement\b|\bbecoming\b|\brotation\b/i.test(
+      title,
+    )
+  )
+    return 'planned';
+  return 'ga';
 }
 
 export const LEARN_PAGES: LearnPage[] = [
@@ -186,6 +217,28 @@ export const LEARN_PAGES: LearnPage[] = [
         featureColumn: 0,
         dateColumn: 2,
         requireDate: true,
+      },
+    ],
+  },
+  {
+    key: 'windows-message-center',
+    url: 'https://learn.microsoft.com/en-us/windows/release-health/windows-message-center',
+    family: 'Windows',
+    products: ['Windows'],
+    mode: 'table',
+    defaultStage: 'ga',
+    tables: [
+      // "Recent announcements": Message (bold title, then the post) | Date ("2026-12-07 10:00 PT").
+      {
+        heading: /^recent-announcements/,
+        stage: 'ga',
+        featureColumn: 0,
+        dateColumn: 1,
+        boldTitle: true,
+        cellAnchor: true,
+        requireDate: true,
+        skipTitle: WINDOWS_MC_ROUTINE,
+        stageOf: windowsMessageStage,
       },
     ],
   },
@@ -470,7 +523,12 @@ function tableEntries(
 ): LearnEntry[] {
   const out: LearnEntry[] = [];
   const headers = table.querySelectorAll('thead th').map((th) => clean(th.text));
-  const columns = Math.max(headers.length, 1);
+  // Without a <thead> (the Windows message center), the widest row says how many columns there are.
+  const columns = Math.max(
+    headers.length,
+    ...table.querySelectorAll('tbody tr').map((r) => r.querySelectorAll('td').length),
+    1,
+  );
   const spanning: { cell: HTMLElement; rows: number }[] = [];
   for (const row of table.querySelectorAll('tbody tr')) {
     const own = row.querySelectorAll('td');
@@ -492,19 +550,30 @@ function tableEntries(
     if (!feature) continue;
     const dateText = spec.dateColumn !== undefined ? clean(cells[spec.dateColumn]?.text ?? '') : '';
     // "December 1, 2026", or a quarter ("2026 Q4") on the DevOps timeline.
-    const rowDate = dateText ? (headingDate(dateText) ?? parseFuzzyDate(dateText)) : undefined;
+    const rowDate = dateText
+      ? (headingDate(dateText) ?? isoDay(dateText) ?? parseFuzzyDate(dateText))
+      : undefined;
     if (spec.requireDate && !rowDate) continue;
     const when = spec.when ?? 'announced';
     const detail = cells[spec.detailColumn ?? spec.featureColumn + 1];
     const tag = spec.tagColumn !== undefined ? clean(cells[spec.tagColumn]?.text ?? '') : '';
-    for (const name of spec.splitLines ? cellLines(feature) : [{ text: clean(feature.text), el: feature }]) {
+    const bold = spec.boldTitle ? feature.querySelector('b, strong') : null;
+    const names = spec.splitLines
+      ? cellLines(feature)
+      : [{ text: clean(bold ? bold.text : feature.text), el: bold ? parse('') : feature }];
+    for (const name of names) {
       if (!name.text) continue;
+      if (spec.skipTitle?.test(name.text)) continue;
       const preview = /\((public |private )?preview\)/i.test(name.text);
       const href =
         name.el.querySelector('a')?.getAttribute('href') ??
         (name.el.tagName === 'A' ? name.el.getAttribute('href') : undefined);
-      const title = stripPreviewSuffix(name.text.replace(/\s*\(generally available\)\s*$/i, ''));
-      let stage = spec.stage;
+      const title = stripPreviewSuffix(
+        name.text
+          .replace(/\s*\(generally available\)\s*$/i, '')
+          .replace(/^\(updated\)\s*|^updated:\s*|\s*\(updated\)$/i, ''),
+      );
+      let stage = spec.stageOf ? spec.stageOf(title) : spec.stage;
       // A planned preview whose quarter has begun is in preview (as on the Copilot Roadmap).
       if (when === 'target' && preview && rowDate && fuzzyDateHasStarted(rowDate, now))
         stage = 'public-preview';
@@ -512,10 +581,19 @@ function tableEntries(
       if (when === 'target' && /^(retire|deprecate|remove)\b/i.test(title)) stage = 'retiring';
       out.push({
         page,
-        ...(anchor ? { anchor } : {}),
+        ...(spec.cellAnchor && feature.getAttribute('id')
+          ? { anchor: feature.getAttribute('id')! }
+          : anchor
+            ? { anchor }
+            : {}),
         title,
-        html:
-          detail && detail !== feature
+        html: bold
+          ? // The title is the bold text: the description is the rest of the cell.
+            feature.innerHTML.replace(
+              /^[\s\S]*?<\/(b|strong)>(\s*<a [^>]*heading-anchor[^>]*><\/a>)?(\s*<br\s*\/?>)?/i,
+              '',
+            )
+          : detail && detail !== feature
             ? detail.innerHTML
             : spec.splitLines && spec.dateColumn !== undefined
               ? // Lifecycle rows have no details: say what the date is ("End of Support: January 13, 2026").
@@ -541,6 +619,12 @@ function cellLines(cell: HTMLElement): { text: string; el: HTMLElement }[] {
     .split(/<br\s*\/?>/i)
     .map((part) => parse(part))
     .map((el) => ({ text: clean(el.text), el: (el.querySelector('a') as HTMLElement | null) ?? el }));
+}
+
+/** "2026-12-07 10:00 PT" → 7 Dec 2026. */
+function isoDay(text: string): FuzzyDate | undefined {
+  const m = /^(\d{4})-(\d{2})-(\d{2})\b/.exec(text);
+  return m ? dayDate(Number(m[1]), Number(m[2]), Number(m[3])) : undefined;
 }
 
 const escapeText = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -587,7 +671,7 @@ export function mapLearnEntry(source: SourceId, entry: LearnEntry): MappedItem {
   // Bullets have no anchor of their own: identify them by page section and title.
   const key = page.idByTitle
     ? hash(entry.title.toLowerCase())
-    : page.mode === 'heading' && entry.anchor
+    : (page.mode === 'heading' || page.tables?.some((t) => t.cellAnchor)) && entry.anchor
       ? entry.anchor
       : `${entry.anchor ?? ''}:${hash(entry.title.toLowerCase())}`;
   const sourceId = `${page.idPrefix ?? page.key}:${key}`;

@@ -53,6 +53,7 @@ export const LEARN_SAMPLE_FILES: Record<string, string> = {
   'm365-copilot': 'learn-m365-copilot-release-notes.sample.html',
   'windows-deprecated': 'learn-windows-deprecated.sample.html',
   'azure-devops': 'learn-azure-devops-timeline.sample.html',
+  'windows-message-center': 'learn-windows-message-center.sample.html',
 };
 
 /** Wraps adapters so fetch() returns the saved sample instead of calling the source. */

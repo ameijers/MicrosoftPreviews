@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html><head>
+<meta name="ms.date" content="2026-12-07T00:00:00Z" >
+<meta name="updated_at" content="2026-12-07T18:12:00Z" >
+<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/windows-release-pr/blob/live/windows/release-information/windows-message-center.md" >
+</head><body>
+<main id="main" role="main" lang="en-us">
+<div class="content"><ul class="grid has-margin-top-large has-margin-left-none"><li class="grid-item"><article class="card is-horizontal "><div class="card-header" aria-hidden="true"><div>
+<img src="/en-us/office/media/icons/device-desktop-download-blue.png" alt="device desktop download blue" data-linktype="absolute-path"></div></div>
+<div class="card-content has-padding-right-none padding-inline-none"><a class="card-content-title stretched-link" href="https://aka.ms/how-to-get-26H2" data-bi-name="recommendation-item-0" data-linktype="external">
+How to get the Windows 11 2026 Update</a><p class="card-content-description has-three-lines"></p></div></article></li><li class="grid-item"><article class="card is-horizontal has-padding-right-none"><div class="card-header" aria-hidden="true"><div>
+<img src="/en-us/office/media/icons/deploy-blue.png" alt="deploy blue" data-linktype="absolute-path"></div></div>
+<div class="card-content has-padding-right-none padding-inline-none"><a class="card-content-title stretched-link" href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/secure-boot-playbook-for-certificates-expiring-in-2026/4469235" data-bi-name="recommendation-item-0" data-linktype="external">
+Secure Boot client playbook for certificates expiring in 2026</a><p class="card-content-description has-three-lines"></p></div></article></li></ul><ul class="grid has-margin-top-large has-margin-left-none"><li class="grid-item"><article class="card is-horizontal "><div class="card-header" aria-hidden="true"><div>
+<img src="/en-us/office/media/icons/whats-new-megaphone-blue.png" alt="whats new megaphone blue" data-linktype="absolute-path"></div></div>
+<div class="card-content has-padding-right-none padding-inline-none"><a class="card-content-title stretched-link" href="https://aka.ms/26H2-for-IT-pros" data-bi-name="recommendation-item-0" data-linktype="external">
+An IT pro’s guide to Windows 11, version 26H2</a><p class="card-content-description has-three-lines"></p></div></article></li><li class="grid-item"><article class="card is-horizontal has-padding-right-none"><div class="card-header" aria-hidden="true"><div>
+<img src="/en-us/office/media/icons/deploy-blue.png" alt="deploy blue" data-linktype="absolute-path"></div></div>
+<div class="card-content has-padding-right-none padding-inline-none"><a class="card-content-title stretched-link" href="https://aka.ms/SecureBootForServer" data-bi-name="recommendation-item-0" data-linktype="external">
+Windows Server Secure Boot playbook for certificates expiring in 2026</a><p class="card-content-description has-three-lines"></p></div></article></li></ul><ul class="grid has-margin-top-large has-margin-left-none"></ul>
+<h2 id="recent-announcements">Recent announcements</h2>
+<table border="0"><tbody><tr><td width="80%">Message</td><td width="20%">Date</td></tr>
+      <tr><td id="5115"><a href="/en-us/windows/iot/iot-enterprise/ai-windows-iot-enterprise/run-ai-edge-windows-iot-enterprise" target="_blank" data-linktype="absolute-path"><b>New guidance for running AI at the edge on Windows IoT Enterprise</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5115" href="#5115" data-linktype="self-bookmark"></a><br><div>Microsoft has published new guidance for running AI locally at the edge. It's meant for developers, device makers, and IT admins building or managing AI-enabled Windows IoT Enterprise devices. The guidance covers Windows ML, Foundry Local, and Windows AI APIs. It helps organizations choose the right approach for their models, hardware, performance, and deployment needs, including offline scenarios. No AI functionality is automatically enabled, and no action is required unless your organization is planning an edge AI solution. Learn more: <a href="/en-us/windows/iot/iot-enterprise/ai-windows-iot-enterprise/run-ai-edge-windows-iot-enterprise" rel="noopener noreferrer" target="_blank" data-linktype="absolute-path">Run AI at the edge on Windows IoT Enterprise</a>.</div></td><td class="has-no-wrap">2026-12-07 <br>10:00 PT</td></tr>
+      <tr><td id="5114"><b>Action recommended: Prepare for five-digit Windows 11 build revisions</b><a class="docon docon-link heading-anchor" aria-labelledby="5114" href="#5114" data-linktype="self-bookmark"></a><br><div>Windows 11 build revision numbers have naturally incremented past 9999 and now have five digits for some Windows versions. The build revision number is the last part of the OS version number, for example, 10075 in 26300.10075. The November 2026 non-security preview update (<a href="https://support.microsoft.com/servicing/os/windows-11/2026/11/kb5132057-windows-11-25h2-26h2-update" rel="noopener noreferrer" target="_blank" data-linktype="external">KB5132057</a>) introduced the first five-digit build revision numbers for Windows 11, versions 26H2 and 25H2. The December 2026 security update will be the first security update with five-digit build revision numbers for Windows 11, versions 26H2, 25H2, and 24H2.</div><div><br></div><div>Windows update behavior stays the same. However, device compliance policies, filters, scripts, reports, or device management, security, or reporting solutions that assume a build revision number never exceeds four digits might not work as expected. For example, devices might be marked as noncompliant if a policy sets a maximum OS version with a build revision of 9999 (for example, 10.0.26200.9999).</div><div><br></div><div>Review your policies, filters, and scripts for any maximum OS version or comparison value that uses 9999 as the build revision number and update them to use the highest value that your device management solution supports. Check with your solution providers to confirm that their solutions support five-digit build revision numbers. If you use Microsoft Intune, see <a href="/en-us/intune/device-security/compliance/ref-windows-settings#device-properties" rel="noopener noreferrer" target="_blank" data-linktype="absolute-path">Device compliance settings for Windows in Intune</a>. You don't need to change your Windows update policies.</div></td><td class="has-no-wrap">2026-12-04 <br>10:00 PT</td></tr>
+      <tr><td id="5098"><a href="https://support.microsoft.com/servicing/os/windows/docs/2026/12/kb5138362-retirement-of-windows-autopatch-client-broker" target="_blank" data-linktype="external"><b>Windows Autopatch: Client Broker retirement and optional removal</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5098" href="#5098" data-linktype="self-bookmark"></a><br><div>Windows Autopatch no longer requires Client Broker, which is now retiring. No action is required to keep Windows Autopatch working. An optional removal experience is now temporarily available to remove Client Broker from Microsoft Intune. A future app auto-update mechanism will remove Client Broker from devices completely in or after February 2027. Learn more in <a href="https://support.microsoft.com/servicing/os/windows/docs/2026/12/kb5138362-retirement-of-windows-autopatch-client-broker" rel="noopener noreferrer" target="_blank" data-linktype="external">Windows Autopatch Client Broker retirement and removal</a>.</div></td><td class="has-no-wrap">2026-12-02 <br>11:00 PT</td></tr>
+      <tr><td id="5107"><a href="https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/windows-news-you-can-use-november-2026/4552397" target="_blank" data-linktype="external"><b>Windows news you can use: November 2026</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5107" href="#5107" data-linktype="self-bookmark"></a><br><div>November brought new Windows management and security announcements, Windows 11 improvements, and a first look at Windows Server 2028. Explore enhancements to Windows Autopatch, application updates, device recovery, and passwordless authentication. Catch up on new Windows 11 features, including File Explorer improvements, accessibility updates, and more. Plus, find guidance on update deployment, upcoming lifecycle deadlines, and capabilities to prepare for in the months ahead. To learn more, read <a href="https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/windows-news-you-can-use-november-2026/4552397" rel="noopener noreferrer" target="_blank" data-linktype="external">Windows news you can use: November 2026</a>.</div></td><td class="has-no-wrap">2026-12-01 <br>15:00 PT</td></tr>
+      <tr><td id="5101"><a href="/en-us/windows/deployment/windows-autopatch/monitor/net-framework-updates-report" target="_blank" data-linktype="absolute-path"><b>New Windows Autopatch report: .NET Framework updates</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5101" href="#5101" data-linktype="self-bookmark"></a><br><div>If you use Windows Autopatch to manage device updates at your organization, a new .NET Framework updates report is now available. This report provides a per-device view of the deployment status of a selected .NET Framework release. Use it to watch the deployment progress of an update across your tenant, see&nbsp;which devices the update applies to, and identify&nbsp;which devices need attention. The report is available&nbsp;for Windows 11 devices assigned to a Windows quality update policy. Learn more at <a href="/en-us/windows/deployment/windows-autopatch/monitor/net-framework-updates-report" rel="noopener noreferrer" target="_blank" data-linktype="absolute-path">.NET Framework updates report</a>.</div></td><td class="has-no-wrap">2026-12-01 <br>10:00 PT</td></tr>
+      <tr><td id="5099"><a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/maintenance-windows-for-cloud-managed-systems/4508203" target="_blank" data-linktype="external"><b>Maintenance windows for cloud-managed systems</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5099" href="#5099" data-linktype="self-bookmark"></a><br><div>If you manage critical infrastructure, maintenance windows are designed for you. Earlier in the year, you gained the ability to configure maintenance windows policies through Group Policy. Now, an improved configuration experience is also available in Microsoft Intune. Your userless and critical-use devices can remain available and performant while downloading all the updates from Windows Update during a time window you control. Learn more about these native Windows 11 capabilities in <a href="https://techcommunity.microsoft.com/blog/windows-itpro-blog/maintenance-windows-for-cloud-managed-systems/4508203" rel="noopener noreferrer" target="_blank" data-linktype="external">Maintenance windows for cloud-managed systems.</a></div></td><td class="has-no-wrap">2026-11-30 <br>10:00 PT</td></tr>
+      <tr><td id="5100"><a href="/en-us/windows/configuration/custom-logon/?tabs=GPO#configure-the-nfc-tap-location-indicator-on-the-lock-screen" target="_blank" data-linktype="absolute-path"><b>Configure security key sign-in experience for display-based NFC readers</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5100" href="#5100" data-linktype="self-bookmark"></a><br><div>An improved security key sign-in experience is available on Windows 11 devices with display-based Near Field Communication (NFC) readers. A new on-screen indicator now shows where to tap your security key during sign-in. The indicator adjusts to the device's screen orientation, making it easier to locate the NFC reader. Install the <a href="https://support.microsoft.com/servicing/os/windows-11/2026/11/kb5132057-windows-11-25h2-26h2-update" rel="noopener noreferrer" target="_blank" data-linktype="external">November 2026 Windows non-security update</a> to take advantage of this experience and a simpler appearance. See new <a href="/en-us/windows/configuration/custom-logon/?tabs=intune-csp#configure-the-nfc-tap-location-indicator-on-the-lock-screen" rel="noopener noreferrer" target="_blank" data-linktype="absolute-path">IT guidance</a> and the updated <a href="/en-us/windows-hardware/customize/desktop/nfc-tap-location-indicator" rel="noopener noreferrer" target="_blank" data-linktype="absolute-path">device maker guidance</a> on how to configure this experience.</div></td><td class="has-no-wrap">2026-11-25 <br>13:00 PT</td></tr>
+      <tr><td id="5097"><a href="https://support.microsoft.com/help/5138318" target="_blank" data-linktype="external"><b>Out-of-band hotpatch update addresses stop error 0x139 on Windows Server 2025</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5097" href="#5097" data-linktype="self-bookmark"></a><br><div>Microsoft has released a new <a href="/en-us/windows/deployment/update/windows-oob-updates" rel="noopener noreferrer" target="_blank" data-linktype="absolute-path">Windows out-of-band (OOB) update</a> today, November 25, 2026, to address an issue affecting a limited number of Windows Servers with Router Advertisement (RA) enabled that receive time-bound IPv6 routes. Affected devices might stop unexpectedly with stop error 0x139 (KERNEL_SECURITY_CHECK_FAILURE) when a route timer expires. This issue affects some Windows Server 2025 devices after installing the November 2026 Windows security hotpatch update.</div><div>&nbsp;</div><div>This non-security OOB update is available through Windows Update for Windows Server 2025 devices enrolled in hotpatch updates. It downloads and installs automatically and takes effect without requiring a restart.</div><div>&nbsp;</div><div>For complete guidance and installation instructions, see <a href="https://support.microsoft.com/help/5138318" rel="noopener noreferrer" target="_blank" data-linktype="external">KB5138318</a>.</div></td><td class="has-no-wrap">2026-11-25 <br>10:00 PT</td></tr>
+      <tr><td id="5094"><a href="https://techcommunity.microsoft.com/blog/windowsservernewsandbestpractices/windows-server-2028-a-trusted-foundation-for-an-evolving-enterprise/4574112" target="_blank" data-linktype="external"><b>Windows Server 2028 is now available in public preview</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5094" href="#5094" data-linktype="self-bookmark"></a><br><div>Windows Server 2028 is now available in public preview. This upcoming release introduces improvements to security, performance, and management, including a hardened Server Core configuration, new storage capabilities, and expanded management options with Microsoft Intune.</div><div><br></div><div>IT admins can explore these features through the Windows Server Insider Program and provide feedback as development continues. Learn more at <a href="https://techcommunity.microsoft.com/blog/windowsservernewsandbestpractices/windows-server-2028-a-trusted-foundation-for-an-evolving-enterprise/4574112" rel="noopener noreferrer" target="_blank" data-linktype="external">Windows Server 2028: A trusted foundation for an evolving enterprise</a>.</div></td><td class="has-no-wrap">2026-11-24 <br>15:00 PT</td></tr>
+      <tr><td id="5077"><a href="https://support.microsoft.com/help/5135557" target="_blank" data-linktype="external"><b>(Updated) NTLM signing security improvements in Windows</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5077" href="#5077" data-linktype="self-bookmark"></a><br><div>(Updated 11-24-2026: <a href="https://support.microsoft.com/help/5135557" rel="noopener noreferrer" target="_blank" data-linktype="external">KB5135557</a> has been updated with a Known issue section about compatibility issues affecting some third-party apps and devices using NTLM authentication, including authentication proxy servers and single sign-on (SSO) solutions.)</div><div><br></div><div>If you manage security for Windows client and server devices for your organization, new NTLM signing security improvements address <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118737" rel="noopener noreferrer" target="_blank" data-linktype="external">CVE-2026-118737</a>.</div><div><br></div><div>Windows security updates released on November 10, 2026 and later enable clients to offer NTLM message signing by default for non-anonymous connections. This change helps reduce exposure to NTLM relay attacks and provides auditing to identify connections that aren’t using signing. To learn more and prepare for the next phase coming in May of 2027, see <a href="https://support.microsoft.com/help/5135557" rel="noopener noreferrer" target="_blank" data-linktype="external">NTLM signing security improvements in Windows</a>.</div></td><td class="has-no-wrap">2026-11-24 <br>15:00 PT</td></tr>
+      <tr><td id="5084"><a href="https://support.microsoft.com/help/5132057" target="_blank" data-linktype="external"><b>The November 2026 Windows non-security preview update is now available</b></a><a class="docon docon-link heading-anchor" aria-labelledby="5084" href="#5084" data-linktype="self-bookmark"></a><br><div>The November 2026 non-security preview update is now available for Windows 11, versions 26H2, 26H1, and 25H2. Information about the contents of this update is available in the release notes, which are accessible from the <a href="https://support.microsoft.com/servicing/os/windows-11/2026/09/windows-11-version-26h2-update-history" rel="noopener noreferrer" target="_blank" data-linktype="external">Windows 11</a> update history page. For instructions on how to install this update on your home device, see the <a href="https://support.microsoft.com/windows/update-windows-3c5ae7fc-9fb6-9af1-1984-b5e0412c556a" rel="noopener noreferrer" target="_blank" data-linktype="external">Update Windows</a> article. To learn more about the different types of monthly quality updates, see <a href="https://aka.ms/Windows/MonthlyUpdates" rel="noopener noreferrer" target="_blank" data-linktype="external">Understanding Windows monthly updates</a>. To stay informed about the latest updates and releases, follow <a href="https://x.com/WindowsUpdate" rel="noopener noreferrer" target="_blank" data-linktype="external">@WindowsUpdate</a> on X.</div><div>&nbsp;</div><div><strong>Highlights for the Windows 11, version 26H2 update:</strong></div><ul><li>Windows Search has a streamlined design with a single results list, file previews, and inline actions that let you change settings or arrange windows directly from search.</li><li>Windows Hello facial recognition can now temporarily brighten your screen to help you sign in when you're in a dark or dimly lit room.</li><li>Search from This PC in File Explorer is now indexer-based, making it much faster and consistent with search from File Explorer Home.</li><li>Gaming Task View in XBOX&nbsp;mode adds access to the full set of taskbar Quick settings without leaving XBOX&nbsp;mode.</li><li>A new Pointer indicator makes it easier to locate and use the mouse pointer.</li><li>The <a href="https://devblogs.microsoft.com/commandline/the-new-run-dialog-faster-cleaner-and-more-capable/" rel="noopener noreferrer" target="_blank" data-linktype="external">Run dialog</a> has a more modern design and improved usability, available by turning on <strong>New Run dialog</strong> in <strong>Settings </strong>&gt;<strong> System </strong>&gt;<strong> Advanced</strong>.</li></ul><div></div><div>IMPORTANT: Because of minimal operations during the Western holidays and the upcoming new year, there will be no December 2026 non-security preview update in the second part of the month. Normal monthly servicing for both security and non-security preview updates will resume in January 2027.</div><div><br></div><div>Note: With recent and upcoming Windows updates over the next few months, a limited number of consumer and business devices might experience one additional restart during installation. This one‑time restart occurs after a Secure Boot certificate update is applied as part of the <a href="https://support.microsoft.com/topic/windows-secure-boot-certificate-expiration-and-ca-updates-7ff40d33-95dc-4c3c-8725-a9b95457578e" rel="noopener noreferrer" target="_blank" data-linktype="external">Secure Boot update process</a>.</div></td><td class="has-no-wrap">2026-11-19 <br>10:00 PT</td></tr>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      </tbody></table>
+
+<!-- trimmed -->
+</div>
+</main>
+</body></html>

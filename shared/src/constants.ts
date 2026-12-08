@@ -77,7 +77,7 @@ export const SOURCES: Record<
     label: "Microsoft Learn — What's new",
     homepage: 'https://learn.microsoft.com/',
     description:
-      'Pages on Microsoft Learn: "What\'s new" for security, management and data products, the Microsoft 365 Copilot release notes, the Windows deprecated features and the Azure DevOps features timeline. They cover previews, releases and deprecations that the roadmaps don\'t list.',
+      'Pages on Microsoft Learn: "What\'s new" for security, management and data products, the Microsoft 365 Copilot release notes, the Windows deprecated features, the Windows message center and the Azure DevOps features timeline. They cover previews, releases and deprecations that the roadmaps don\'t list.',
     method: 'html',
   },
   'windows-insider': {

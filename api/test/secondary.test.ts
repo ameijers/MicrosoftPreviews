@@ -24,6 +24,7 @@ import {
   learnStage,
   lifecycleAdapter,
   lifecycleFamily,
+  windowsMessageStage,
   splitLabel,
 } from '../src/adapters/learn.js';
 import { mapMessage, messageStage } from '../src/adapters/messageCenter.js';
@@ -92,6 +93,7 @@ describe('Learn adapter on the saved pages', () => {
         'm365-copilot',
         'windows-deprecated',
         'azure-devops',
+        'windows-message-center',
       ].sort(),
     );
   });
@@ -192,6 +194,50 @@ describe('Learn release notes, deprecations and timelines', () => {
       'https://learn.microsoft.com/en-us/azure/devops/release-notes/roadmap/2026/ghazdo/autofix-dependency-scanning',
     );
     expect(devops.find((i) => i.title.startsWith('MCP Server, elicitation'))?.stage).toBe('planned');
+  });
+});
+
+describe('Windows message center', () => {
+  const items = learnAdapter
+    .map(SAMPLE_RAW.learn!() as never, ctx)
+    .filter((i) => i.sourceId.startsWith('windows-message-center:'));
+
+  it('keeps announcements, with the bold title, the post as description and the day', () => {
+    const preview = items.find((i) => i.title === 'Windows Server 2028 is now available in public preview')!;
+    expect(preview).toMatchObject({
+      stage: 'public-preview',
+      productFamily: 'Windows',
+      products: ['Windows'],
+    });
+    expect(preview.dates.previewStart?.precision).toBe('day');
+    const action = items.find((i) => i.title.startsWith('Action recommended: Prepare for five-digit'))!;
+    expect(action.stage).toBe('planned');
+    expect(action.sourceUrl).toBe(
+      'https://learn.microsoft.com/en-us/windows/release-health/windows-message-center#5114',
+    );
+    expect(action.sourceId).toBe('windows-message-center:5114'); // the post's id: a retitled post stays one item
+    expect(action.summary.startsWith('Windows 11 build revision numbers')).toBe(true);
+  });
+
+  it('skips the header row and routine posts: monthly updates, office hours, recaps, reminders', () => {
+    expect(items.some((i) => i.title === 'Message')).toBe(false);
+    expect(items.some((i) => /security update|news you can use|office hours|reminder/i.test(i.title))).toBe(
+      false,
+    );
+    expect(items.length).toBeGreaterThan(4);
+  });
+
+  it('reads the stage from the title', () => {
+    expect(windowsMessageStage('Windows Autopatch: Client Broker retirement and optional removal')).toBe(
+      'retiring',
+    );
+    expect(windowsMessageStage('Windows Server 2022 has reached end of mainstream support')).toBe('retiring');
+    expect(windowsMessageStage('Prepare for the removal of WMIC from Windows 11')).toBe('retiring');
+    expect(
+      windowsMessageStage('Policy-based in-box app removal extended to multi-session environments'),
+    ).toBe('ga');
+    expect(windowsMessageStage('Hardening changes for ReFS volumes on removable media')).toBe('planned');
+    expect(windowsMessageStage('Point-in-time restore for Windows is generally available')).toBe('ga');
   });
 });
 
