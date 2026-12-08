@@ -66,6 +66,7 @@ export function restoreView(loc: Location = window.location, history: History = 
   if (loc.search || loc.pathname !== '/') return;
   const view = storedView();
   if (!view) return;
-  const url = view.startsWith('/') ? view : `/${view}`;
+  // The site always opens in the full view, also for a simple page stored by an earlier version.
+  const url = (view.startsWith('/') ? view : `/${view}`).replace(/^\/simple\/?/, '/');
   if (url !== '/') history.replaceState(history.state, '', `${url}${loc.hash}`);
 }

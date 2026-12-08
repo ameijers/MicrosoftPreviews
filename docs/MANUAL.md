@@ -152,8 +152,8 @@ chips you see all products. Filters you set in the full view carry over. If any 
 a line under My products names them, with **Clear these**.
 
 The search box, **Export** and light/dark work as in the full view. Export gives the three lists, each
-feature with its sentence. **Full** takes you back with the same products picked. The site reopens the
-interface you used last, and a link to `/simple` always opens the simple view.
+feature with its sentence. **Full** takes you back with the same products picked. The site always
+opens in the full view, with the products you picked; a link to `/simple` opens the simple view.
 
 ## Filters, search and saved views
 
@@ -465,7 +465,8 @@ was last read. **Up to date** means the last read worked._
 These are stored in your browser's local storage, not on the server, and only on this computer and
 browser:
 
-- your saved views and the last view you used, including whether it was the simple view;
+- your saved views and the last view you used (the simple view's filters too, but the site always opens
+  in the full view);
 - the widths of the side panels, and which ones you folded away;
 - how topics are sorted;
 - the Quarter view's text size (Comfortable or Compact);

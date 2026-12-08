@@ -558,8 +558,8 @@ feature's milestones into three lists:
 - retiring in the next 12 months.
 
 Each feature appears once per list, with a plain sentence from `sentenceOf()`. "My products" sets `fam`
-include filters. Export and print use `simpleReport()`. The last route is saved with the view, so the
-site reopens in the interface used last. New visitors get the full view.
+include filters. Export and print use `simpleReport()`. The simple page saves only its filters, and
+`restoreView()` drops a stored `/simple` path, so the site always opens in the full view.
 
 **Light mode.** The design is dark; light mode overrides the tokens under `:root[data-theme='light']` at
 the end of `web/src/ui.css`, plus the few rules that used fixed colours. `web/src/theme.ts` sets

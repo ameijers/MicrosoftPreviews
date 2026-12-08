@@ -41,14 +41,17 @@ test('simple view: three lists, my products, details, and back to full', async (
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
 
-  // The site reopens the interface used last.
-  await page.goto('/');
-  await expect(page).toHaveURL(/\/simple\?/);
-
   // Full again, with the product still picked.
   await page.getByRole('navigation', { name: 'Interface' }).getByRole('link', { name: 'Full' }).click();
   await expect(page.getByRole('navigation', { name: 'Views' })).toBeVisible();
   await expect(page).toHaveURL(/fam=Azure/);
+
+  // Reopening the site always gives the full view, with the products picked in the simple view.
+  await page.goto('/simple?fam=Azure');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("What's changing in Microsoft products");
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Views' })).toBeVisible();
+  await expect(page).toHaveURL(/^[^?]*\/\?fam=Azure$/);
 });
 
 test('simple view: export and print use the three lists', async ({ page }) => {

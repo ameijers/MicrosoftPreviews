@@ -46,6 +46,13 @@ describe('restoreView', () => {
     }
   });
 
+  it('always opens the full view, keeping the filters of a stored simple page', () => {
+    window.history.replaceState(null, '', '/');
+    saveView('/simple?fam=Azure');
+    restoreView();
+    expect(window.location.pathname + window.location.search).toBe('/?fam=Azure');
+  });
+
   it('stores an all-defaults view as empty', () => {
     saveView('');
     expect(storedView()).toBe('');

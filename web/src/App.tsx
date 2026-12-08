@@ -99,8 +99,8 @@ export function App() {
   // Remember the last view (filters and path) for the next visit.
   useEffect(() => {
     if (view) saveView(path === '/' ? search : `${path}${search}`);
-    // The simple page is remembered the same way, so the site reopens the interface used last.
-    else if (onSimple) saveView(`/simple${search}`);
+    // The site always opens in the full view: the simple page keeps only its filters.
+    else if (onSimple) saveView(search);
   }, [view, onSimple, path, search]);
 
   const all = useMemo(() => (load.status === 'ok' ? load.items : []), [load]);
