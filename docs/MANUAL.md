@@ -14,6 +14,7 @@ This manual is for people using the site. To install or run it yourself, see the
 - [When it's refreshed](#when-its-refreshed)
 - [Reading statuses and dates](#reading-statuses-and-dates)
 - [Finding your way around](#finding-your-way-around)
+- [The simple view](#the-simple-view)
 - [Filters, search and saved views](#filters-search-and-saved-views)
 - [The views](#the-views): [Quarter](#quarter), [Compare](#compare), [Timeline](#timeline),
   [Topics](#topics), [Relations](#relations), [3D map (experimental)](#3d-map-experimental),
@@ -92,7 +93,7 @@ from the source's own status label for a few days around a milestone.
 ## Finding your way around
 
 - **Top bar:** the views (Quarter, Compare, Timeline, Topics, Relations, Watchlist), the search box,
-  when the sources were last read, **Save view**, **Export** and the light/dark switch.
+  the **Simple / Full** switch, when the sources were last read, **Save view**, **Export** and the light/dark switch.
 - **Filters**, on the left.
 - **The view** in the middle.
 - **Details**, on the right, for the selected feature: its lifecycle with dates, how to get access,
@@ -130,6 +131,29 @@ a feature opens the details by themselves (except in Relations, where clicking m
 **Resize the side panels** by dragging the inner edge of the filters or the details panel. A teal line
 shows when you're on it. Double-click the edge to reset it. With the keyboard, tab to the edge and use
 the arrow keys (Shift moves faster); Home resets. This works on screens at least 1,100 pixels wide.
+
+## The simple view
+
+If the full view is too much, choose **Simple** at the top. It has no boards, timelines or side panels,
+just three lists. Each feature gets one sentence about where it stands.
+
+- **New in the last 30 days:** previews that started and features that became available. A date known
+  only to the quarter or year doesn't count as new.
+- **Coming in the next 3 months:** previews and releases Microsoft expects soon. Dates can move.
+- **Going away in the next 12 months:** features and products Microsoft will retire.
+
+Each list shows the first 8, and **Show all** shows the rest. Click a feature to open it. You'll see its
+full title, its status now, all its dates and a link to the source. **See it in the full view** opens
+the same feature in the Quarter view.
+
+**My products.** Type in **Add a product** (for example "Teams" or "Teams calling") and pick from the
+list. The product becomes a chip, and the lists show only its features. Remove a chip with its ×. With no
+chips you see all products. Filters you set in the full view carry over. If any of them aren't products,
+a line under My products names them, with **Clear these**.
+
+The search box, **Export** and light/dark work as in the full view. Export gives the three lists, each
+feature with its sentence. **Full** takes you back with the same products picked. The site reopens the
+interface you used last, and a link to `/simple` always opens the simple view.
 
 ## Filters, search and saved views
 
@@ -441,7 +465,7 @@ was last read. **Up to date** means the last read worked._
 These are stored in your browser's local storage, not on the server, and only on this computer and
 browser:
 
-- your saved views and the last view you used;
+- your saved views and the last view you used, including whether it was the simple view;
 - the widths of the side panels, and which ones you folded away;
 - how topics are sorted;
 - the Quarter view's text size (Comfortable or Compact);

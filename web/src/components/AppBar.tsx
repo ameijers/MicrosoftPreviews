@@ -6,6 +6,7 @@ import { VIEW_PATHS, VIEWS, type View } from '../state';
 import { setTheme, useTheme } from '../theme';
 import { Link } from './common';
 import { ExportMenu, type ExportFormat } from './ExportMenu';
+import { ModeSwitch, withoutItem } from './ModeSwitch';
 import { startTour } from './Tour';
 import {
   BellIcon,
@@ -100,7 +101,7 @@ function SyncStatus() {
 }
 
 /** Light or dark. Without a choice, the site follows the device. */
-function ThemeButton() {
+export function ThemeButton() {
   const theme = useTheme();
   const light = theme === 'light';
   return (
@@ -115,13 +116,6 @@ function ThemeButton() {
       {light ? <MoonIcon /> : <SunIcon />}
     </button>
   );
-}
-
-function withoutItem(search: string): string {
-  const p = new URLSearchParams(search);
-  p.delete('item');
-  const out = p.toString().replace(/%3A/g, ':');
-  return out ? `?${out}` : '';
 }
 
 interface Props {
@@ -198,6 +192,7 @@ export function AppBar({ view, search, query, onQuery, onSave, onExport, exportC
         <kbd aria-hidden="true">/</kbd>
       </label>
       <div className="appbar-actions">
+        <ModeSwitch simple={false} search={search} />
         <SyncStatus />
         {onSave && (
           <button

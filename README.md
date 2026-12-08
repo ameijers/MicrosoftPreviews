@@ -548,6 +548,19 @@ summary; the summary itself isn't sent. In the filters an area is a third level 
 (`radar.tour.done`) and from the **?** button. It doesn't open by itself in automated browsers
 (`navigator.webdriver`), so the end-to-end tests aren't blocked by it.
 
+**Simple view** (`/simple`: `web/src/simple.ts`, `web/src/components/SimpleView.tsx` and
+`ModeSwitch.tsx`) is for people who find the full view too much. It uses the same filtered items and URL
+state as the full view, so the **Simple / Full** switch keeps the filters. `simpleSections()` turns each
+feature's milestones into three lists:
+
+- new in the last 30 days, with a day or month date;
+- coming in the next 3 months;
+- retiring in the next 12 months.
+
+Each feature appears once per list, with a plain sentence from `sentenceOf()`. "My products" sets `fam`
+include filters. Export and print use `simpleReport()`. The last route is saved with the view, so the
+site reopens in the interface used last. New visitors get the full view.
+
 **Light mode.** The design is dark; light mode overrides the tokens under `:root[data-theme='light']` at
 the end of `web/src/ui.css`, plus the few rules that used fixed colours. `web/src/theme.ts` sets
 `data-theme` before the first render: the stored choice (`radar.theme`), otherwise the device's

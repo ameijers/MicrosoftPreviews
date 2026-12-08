@@ -22,6 +22,8 @@ import { downloadCsv } from './csv';
 import type { ExportFormat } from './components/ExportMenu';
 import { PrintReport } from './components/PrintReport';
 import { buildReport, download, toMarkdown } from './report';
+import { simpleReport, simpleSections } from './simple';
+import { SimpleView } from './components/SimpleView';
 import { saveView, storedView } from './persist';
 import { milestonePasses, quarterMilestones, quarterOf } from './quarter';
 import { navigate, useLocation } from './router';
@@ -57,6 +59,7 @@ export function App() {
   const state = useMemo(() => parseState(search), [search]);
   const view: View | undefined = viewOf(path);
   const onSources = path === '/sources' || path === '/sources/';
+  const onSimple = path === '/simple' || path === '/simple/';
   const today = todayIso();
 
   const [load, setLoad] = useState<Load>({ status: 'loading' });
@@ -96,7 +99,9 @@ export function App() {
   // Remember the last view (filters and path) for the next visit.
   useEffect(() => {
     if (view) saveView(path === '/' ? search : `${path}${search}`);
-  }, [view, path, search]);
+    // The simple page is remembered the same way, so the site reopens the interface used last.
+    else if (onSimple) saveView(`/simple${search}`);
+  }, [view, onSimple, path, search]);
 
   const all = useMemo(() => (load.status === 'ok' ? load.items : []), [load]);
   const byId = useMemo(() => new Map(all.map((i) => [i.id, i])), [all]);
@@ -158,7 +163,20 @@ export function App() {
   const watchData = useWatchData(watch.ids, watch.read, byId, state, today);
 
   // Exports: CSV, Markdown, and a print layout for PDF. Ctrl+P prints the same report.
+  // The simple view: three plain lists of the features that pass the filters.
+  const sections = useMemo(
+    () => (onSimple && load.status === 'ok' ? simpleSections(filtered, today) : undefined),
+    [onSimple, load.status, filtered, today],
+  );
+  const simpleExport = useCallback(() => {
+    const filters = chipsOf(state)
+      .map((c) => `${c.group}: ${c.text}`)
+      .join('; ');
+    return simpleReport(sections ?? [], { filters: filters || 'None', link: window.location.href });
+  }, [sections, state]);
+
   const report = useCallback(() => {
+    if (onSimple) return simpleExport().report;
     const scope =
       view === 'quarter'
         ? `Quarter view, ${quarter.label}`
@@ -169,7 +187,7 @@ export function App() {
       .map((c) => `${c.group}: ${c.text}`)
       .join('; ');
     return buildReport(visibleItems, { scope, filters: filters || 'None', link: window.location.href });
-  }, [view, quarter, qa, qb, state, visibleItems]);
+  }, [onSimple, simpleExport, view, quarter, qa, qb, state, visibleItems]);
   const [printing, setPrinting] = useState<ReturnType<typeof report>>();
   const reportRef = useRef(report);
   reportRef.current = report;
@@ -185,7 +203,8 @@ export function App() {
   }, []);
   const exportAs = (format: ExportFormat) => {
     const stamp = todayIso();
-    if (format === 'csv') downloadCsv(visibleItems, `preview-radar-${stamp}.csv`);
+    if (format === 'csv')
+      downloadCsv(onSimple ? simpleExport().items : visibleItems, `preview-radar-${stamp}.csv`);
     else if (format === 'md')
       download(toMarkdown(report()), `preview-radar-${stamp}.md`, 'text/markdown;charset=utf-8');
     else window.print();
@@ -223,6 +242,26 @@ export function App() {
       {...(top ? { top } : {})}
     />
   );
+
+  if (onSimple)
+    return (
+      <>
+        <SimpleView
+          sections={sections}
+          allItems={all}
+          state={state}
+          search={search}
+          query={query}
+          onQuery={setQuery}
+          onChange={(patch) => update(patch)}
+          onExport={exportAs}
+          exportCount={sections ? simpleExport().items.length : 0}
+          {...(load.status === 'error' ? { error: load.message } : {})}
+        />
+        <TooltipLayer />
+        {printing && <PrintReport report={printing} />}
+      </>
+    );
 
   if (onSources)
     return (

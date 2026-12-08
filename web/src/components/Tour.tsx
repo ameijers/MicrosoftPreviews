@@ -18,7 +18,7 @@ interface Step {
 const STEPS: Step[] = [
   {
     title: 'Welcome to Preview Radar',
-    text: 'It shows what Microsoft is previewing, releasing and retiring, read every 6 hours from public Microsoft sources. This tour takes six short steps.',
+    text: "It shows what Microsoft is previewing, releasing and retiring, read every 6 hours from public Microsoft sources. This tour takes six short steps. Want less on screen? Choose 'Simple' at the top for three plain lists: new, coming and going.",
   },
   {
     title: 'Six ways to look',

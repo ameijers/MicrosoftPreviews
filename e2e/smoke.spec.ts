@@ -564,6 +564,7 @@ const A11Y_PAGES = [
   { name: 'relations', url: '/relations', ready: 'complementary' },
   { name: 'relations 3D', url: '/relations?map=3d', ready: 'complementary' },
   { name: 'watchlist', url: '/watchlist', ready: 'complementary' },
+  { name: 'simple', url: '/simple', ready: 'main' },
 ] as const;
 
 // Both themes: dark (the design's default) and light.
